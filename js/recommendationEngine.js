@@ -25,6 +25,7 @@ const SUBCATEGORY_MATCHERS = {
     grilled: (meta) => hasAnyTag(meta, ['grilled', 'bbq']),
     sweet: (meta) => hasAnyTag(meta, ['sweet', 'dessert']),
     spicy: (meta) => hasAnyTag(meta, ['spicy']),
+    mixed: (meta) => hasAnyTag(meta, ['mixed', 'roll', 'salad']),
     any: () => true,
   },
   'Đồ uống': {

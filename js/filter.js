@@ -37,6 +37,7 @@ const QUESTION_FLOW = {
         { id: 'grilled', label: '🌮 Nướng' },
         { id: 'sweet', label: '🍡 Ngọt' },
         { id: 'spicy', label: '🌶 Cay' },
+        { id: 'mixed', label: '🥗 Trộn / Cuốn' },
         { id: 'any', label: '🎲 Gì cũng được' },
       ],
     },
