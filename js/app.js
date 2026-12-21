@@ -1,6 +1,13 @@
 import { getFoods } from './foodData.js';
 import { filterFoods, getAnswerSummary, getQuestionsForCategory } from './filter.js';
 import { escapeHtml, getFoodImage } from './foodVisuals.js';
+import {
+  buildPaginationTokens,
+  formatExactDateTime,
+  formatRelativeTime,
+  HISTORY_PAGE_SIZE,
+  paginateItems,
+} from './historyUtils.js';
 import { getMealPeriod, MEAL_PERIODS, detectMealPeriod, isValidMealPeriod } from './mealPeriods.js';
 import { getFoodMeta } from './recommendationEngine.js';
 import { createSwipeController } from './tinder.js';
@@ -22,7 +29,8 @@ const state = {
   foodsById: new Map(),
   loadError: false,
   currentScreen: 'screen-home',
-  historyReturnScreen: 'screen-swipe',
+  historyReturnScreen: 'screen-home',
+  historyPage: 1,
   currentCategory: null,
   mealPeriod: detectMealPeriod(),
   mealPeriodMenuOpen: false,
@@ -44,6 +52,7 @@ const refs = {
   status: qs('#app-status'),
   mealPeriodSelector: qs('#meal-period-selector'),
   startButton: qs('#btn-start'),
+  homeHistoryButton: qs('#btn-home-history'),
   themeToggle: qs('#theme-toggle'),
   greetingIcon: qs('#greeting-icon'),
   greetingTitle: qs('#greeting-title'),
@@ -71,12 +80,14 @@ const refs = {
   foodBuddyMessage: qs('#food-buddy-message'),
   historyBack: qs('#btn-history-back'),
   historyClear: qs('#btn-history-clear'),
+  historySection: qs('#history-section'),
+  historySummary: qs('#history-summary'),
   historyViewed: qs('#history-viewed'),
+  historyPagination: qs('#history-pagination'),
   historyEmpty: qs('#history-empty'),
   endTitle: qs('#end-title'),
   endSubtitle: qs('#end-subtitle'),
   reshuffleButton: qs('#btn-reshuffle'),
-  endHistoryButton: qs('#btn-end-history'),
   endFiltersButton: qs('#btn-end-filters'),
   selectedPopup: qs('#selected-popup'),
   selectedPopupFoodName: qs('#selected-popup-food-name'),
@@ -84,6 +95,9 @@ const refs = {
   selectedPopupEmoji: qs('#selected-popup-emoji'),
   selectedPopupMessage: qs('#selected-popup-message'),
   closeSelectedPopupButton: qs('#btn-close-selected-popup'),
+  confirmClearPopup: qs('#confirm-clear-popup'),
+  cancelClearHistoryButton: qs('#btn-cancel-clear-history'),
+  confirmClearHistoryButton: qs('#btn-confirm-clear-history'),
 };
 
 init();
@@ -124,6 +138,7 @@ function registerServiceWorker() {
 
 function bindStaticEvents() {
   refs.startButton.addEventListener('click', handleStart);
+  refs.homeHistoryButton?.addEventListener('click', () => openHistory('screen-home'));
   refs.themeToggle.addEventListener('click', handleThemeToggle);
 
   document.addEventListener('click', (event) => {
@@ -151,11 +166,30 @@ function bindStaticEvents() {
   refs.shuffleButton.addEventListener('click', handleAnotherSuggestion);
   refs.selectButton.addEventListener('click', handleSelectFood);
   refs.historyBack.addEventListener('click', closeHistory);
-  refs.historyClear?.addEventListener('click', handleClearHistory);
+  refs.historyClear?.addEventListener('click', openConfirmClearPopup);
+  refs.cancelClearHistoryButton?.addEventListener('click', closeConfirmClearPopup);
+  refs.confirmClearHistoryButton?.addEventListener('click', handleConfirmClearHistory);
   refs.reshuffleButton.addEventListener('click', handleAnotherSuggestion);
-  refs.endHistoryButton.addEventListener('click', () => openHistory('screen-end'));
   refs.endFiltersButton.addEventListener('click', () => showScreen('screen-step1', { focus: '.category-card' }));
   refs.closeSelectedPopupButton.addEventListener('click', () => closeSelectedPopup({ goHomeAfterClose: true }));
+
+  refs.historyViewed.addEventListener('click', (event) => {
+    const timeBtn = event.target.closest('.history-time');
+    if (!timeBtn) return;
+    const showingExact = timeBtn.classList.toggle('is-exact');
+    timeBtn.textContent = showingExact ? timeBtn.dataset.exact : timeBtn.dataset.relative;
+    timeBtn.setAttribute('aria-pressed', String(showingExact));
+  });
+
+  refs.historyPagination?.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-page]');
+    if (!btn || btn.disabled) return;
+    const nextPage = Number(btn.dataset.page);
+    if (!Number.isFinite(nextPage) || nextPage === state.historyPage) return;
+    state.historyPage = nextPage;
+    renderHistoryLists();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   refs.selectedPopup.addEventListener('click', (event) => {
     if (event.target.classList.contains('selected-popup__backdrop')) {
@@ -163,8 +197,17 @@ function bindStaticEvents() {
     }
   });
 
+  refs.confirmClearPopup?.addEventListener('click', (event) => {
+    if (event.target.hasAttribute('data-close-confirm')) {
+      closeConfirmClearPopup();
+    }
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isSelectedPopupOpen()) {
+    if (event.key !== 'Escape') return;
+    if (isConfirmClearPopupOpen()) {
+      closeConfirmClearPopup();
+    } else if (isSelectedPopupOpen()) {
       closeSelectedPopup({ goHomeAfterClose: true });
     }
   });
@@ -576,7 +619,6 @@ function advanceDeck() {
   const currentFoodId = state.filteredIds[state.deckCursor];
   if (!currentFoodId) return;
 
-  addHistory(currentFoodId);
   state.seenIdsInFilter.add(currentFoodId);
 
   state.deckCursor += 1;
@@ -589,7 +631,6 @@ function advanceDeck() {
   }
 
   renderStack();
-  renderHistoryLists();
 }
 
 function rotateStackCards() {
@@ -616,63 +657,174 @@ function showEnd(mode) {
     refs.reshuffleButton.textContent = 'Món khác';
   }
 
-  renderHistoryLists();
   showScreen('screen-end', { focus: '#btn-reshuffle' });
 }
 
 function openHistory(fromScreen) {
-  state.historyReturnScreen = fromScreen === 'screen-end' ? 'screen-end' : 'screen-swipe';
+  state.historyReturnScreen = fromScreen === 'screen-swipe' ? 'screen-swipe' : 'screen-home';
+  state.historyPage = 1;
+  closeConfirmClearPopup();
   renderHistoryLists();
-  showScreen('screen-history', { focus: '.history-card' });
+  showScreen('screen-history', { focus: '#btn-history-back' });
 }
 
 function closeHistory() {
-  if (state.historyReturnScreen === 'screen-end') {
-    showEnd(state.endMode);
+  closeConfirmClearPopup();
+  if (state.historyReturnScreen === 'screen-swipe' && state.filteredIds.length) {
+    renderSwipeScreen();
     return;
   }
 
-  renderSwipeScreen();
+  showScreen('screen-home', { focus: '#btn-home-history' });
 }
 
-function handleClearHistory() {
+function openConfirmClearPopup() {
+  if (!getHistory().length || !refs.confirmClearPopup) return;
+  refs.confirmClearPopup.classList.add('open');
+  refs.confirmClearPopup.setAttribute('aria-hidden', 'false');
+  refs.cancelClearHistoryButton?.focus();
+}
+
+function closeConfirmClearPopup() {
+  if (!refs.confirmClearPopup) return;
+  refs.confirmClearPopup.classList.remove('open');
+  refs.confirmClearPopup.setAttribute('aria-hidden', 'true');
+}
+
+function isConfirmClearPopupOpen() {
+  return Boolean(refs.confirmClearPopup?.classList.contains('open'));
+}
+
+function handleConfirmClearHistory() {
   clearHistory();
+  state.historyPage = 1;
+  closeConfirmClearPopup();
   renderHistoryLists();
-  announce('Đã xóa lịch sử món ăn');
+  announce('Đã xóa toàn bộ lịch sử món ăn');
 }
 
 function renderHistoryLists() {
-  const historyFoods = getHistory()
-    .map((id) => state.foodsById.get(id))
+  const allEntries = getHistory()
+    .map((entry) => {
+      const food = state.foodsById.get(entry.id);
+      return food ? { ...entry, food } : null;
+    })
     .filter(Boolean);
 
-  refs.historyViewed.innerHTML = historyFoods.length ? historyFoods.map(renderHistoryCard).join('') : '';
-  refs.historyEmpty.hidden = Boolean(historyFoods.length);
-  if (refs.historyClear) {
-    refs.historyClear.disabled = !historyFoods.length;
+  const hasItems = allEntries.length > 0;
+  if (refs.historySection) {
+    refs.historySection.hidden = !hasItems;
   }
+  refs.historyEmpty.hidden = hasItems;
+  if (refs.historyClear) {
+    refs.historyClear.disabled = !hasItems;
+  }
+
+  if (!hasItems) {
+    refs.historyViewed.innerHTML = '';
+    if (refs.historySummary) refs.historySummary.textContent = '';
+    if (refs.historyPagination) {
+      refs.historyPagination.innerHTML = '';
+      refs.historyPagination.hidden = true;
+    }
+    return;
+  }
+
+  const pageData = paginateItems(allEntries, state.historyPage, HISTORY_PAGE_SIZE);
+  state.historyPage = pageData.currentPage;
+
+  const now = Date.now();
+  if (refs.historySummary) {
+    refs.historySummary.textContent = pageData.totalPages > 1
+      ? `Trang ${pageData.currentPage}/${pageData.totalPages} · ${pageData.totalItems} món`
+      : `${pageData.totalItems} món`;
+  }
+
+  refs.historyViewed.innerHTML = pageData.items
+    .map((entry) => renderHistoryCard(entry, now))
+    .join('');
+
+  renderHistoryPagination(pageData.currentPage, pageData.totalPages);
 }
 
-function renderHistoryCard(food) {
+function renderHistoryCard(entry, now) {
+  const { food, count, lastSelectedAt } = entry;
   const meta = getFoodMeta(food);
-  const topicTags = [...meta.tags].slice(0, 3).map((tag) => `#${tag}`).join(' · ');
   const safeName = escapeHtml(food.name);
   const safeCategory = escapeHtml(food.category);
-  const safeTags = escapeHtml(topicTags || '#recommended');
   const safeMealLabels = escapeHtml(meta.mealTagLabels.join(' · '));
+  const relativeTime = escapeHtml(formatRelativeTime(lastSelectedAt, now));
+  const exactTime = escapeHtml(formatExactDateTime(lastSelectedAt));
+
   return `
     <article class="history-card" data-food-id="${escapeHtml(food.id)}">
       <img class="history-card__img" src="${getFoodImage(food)}" alt="${safeName}">
       <div class="history-card__content">
         <div class="history-card__meta">
           <span class="history-card__badge">${safeCategory}</span>
-          <span class="history-card__price">${safeTags}</span>
+          <span class="history-count-badge">Đã chọn ${count} lần</span>
         </div>
         <h3>${safeName}</h3>
         <p>${safeMealLabels}</p>
-        <div class="history-card__tags">${meta.mealTags.map((periodId) => `<span class="history-tag">${escapeHtml(getMealPeriod(periodId).shortLabel)}</span>`).join('')}</div>
+        <div class="history-card__stats">
+          <button
+            type="button"
+            class="history-time"
+            data-relative="🕒 ${relativeTime}"
+            data-exact="📅 ${exactTime}"
+            title="Chọn gần nhất: ${exactTime}"
+            aria-label="Chọn gần nhất ${relativeTime}, bấm để xem ngày giờ chính xác"
+            aria-pressed="false"
+          >🕒 ${relativeTime}</button>
+        </div>
       </div>
     </article>
+  `;
+}
+
+function renderHistoryPagination(currentPage, totalPages) {
+  if (!refs.historyPagination) return;
+
+  if (totalPages <= 1) {
+    refs.historyPagination.innerHTML = '';
+    refs.historyPagination.hidden = true;
+    return;
+  }
+
+  const tokens = buildPaginationTokens(currentPage, totalPages);
+  const isFirst = currentPage <= 1;
+  const isLast = currentPage >= totalPages;
+
+  const pageButtons = tokens
+    .map((token) => {
+      if (typeof token !== 'number') {
+        return '<span class="pagination-ellipsis" aria-hidden="true">…</span>';
+      }
+      const active = token === currentPage;
+      return `
+        <button
+          type="button"
+          class="pagination-btn${active ? ' active' : ''}"
+          data-page="${token}"
+          aria-label="Trang ${token}"
+          ${active ? 'aria-current="page"' : ''}
+        >${token}</button>
+      `;
+    })
+    .join('');
+
+  refs.historyPagination.hidden = false;
+  refs.historyPagination.innerHTML = `
+    <div class="pagination-nav-group pagination-nav-group--prev">
+      <button type="button" class="pagination-btn" data-page="1" aria-label="Trang đầu" ${isFirst ? 'disabled' : ''}>«</button>
+      <button type="button" class="pagination-btn" data-page="${currentPage - 1}" aria-label="Trang trước" ${isFirst ? 'disabled' : ''}>‹</button>
+    </div>
+    <div class="pagination-pages">${pageButtons}</div>
+    <span class="pagination-page-label">Trang ${currentPage}/${totalPages}</span>
+    <div class="pagination-nav-group pagination-nav-group--next">
+      <button type="button" class="pagination-btn" data-page="${currentPage + 1}" aria-label="Trang sau" ${isLast ? 'disabled' : ''}>›</button>
+      <button type="button" class="pagination-btn" data-page="${totalPages}" aria-label="Trang cuối" ${isLast ? 'disabled' : ''}>»</button>
+    </div>
   `;
 }
 
@@ -712,10 +864,12 @@ function showScreen(id, { focus } = {}) {
     screen.setAttribute('aria-hidden', String(!active));
   });
 
+  window.scrollTo(0, 0);
+
   if (focus) {
     window.requestAnimationFrame(() => {
       const target = qs(focus);
-      target?.focus();
+      target?.focus({ preventScroll: true });
     });
   }
 }
@@ -729,9 +883,11 @@ function goHome() {
   state.filteredIds = [];
   state.seenIdsInFilter.clear();
   state.deckCursor = 0;
-  state.historyReturnScreen = 'screen-swipe';
+  state.historyReturnScreen = 'screen-home';
+  state.historyPage = 1;
   state.endMode = 'done';
   closeSelectedPopup();
+  closeConfirmClearPopup();
   setBuddyReaction(REACTION_STATES.WELCOME);
   markSelectedCategory();
   clearSession();

@@ -7,7 +7,7 @@ const KEYS = {
   RECENT_RECOMMENDATIONS: 'angi_recent_recommendations',
 };
 
-const MAX_HISTORY_ITEMS = 60;
+const MAX_HISTORY_ITEMS = 500;
 
 export function getLiked() {
   return readJSON(KEYS.LIKED, []);
@@ -34,11 +34,39 @@ export function toggleLiked(id) {
 }
 
 export function getHistory() {
-  return readJSON(KEYS.HISTORY, []);
+  const raw = readJSON(KEYS.HISTORY, []);
+  if (!Array.isArray(raw)) return [];
+
+  const normalized = raw
+    .filter((entry) => entry && typeof entry === 'object' && entry.id !== undefined)
+    .map((entry) => ({
+      id: entry.id,
+      count: Math.max(1, Number(entry.count) || 1),
+      lastSelectedAt: Number(entry.lastSelectedAt) || Date.now(),
+    }))
+    .sort((left, right) => right.lastSelectedAt - left.lastSelectedAt);
+
+  if (normalized.length !== raw.length) {
+    writeJSON(KEYS.HISTORY, normalized);
+  }
+
+  return normalized;
 }
 
-export function addHistory(id) {
-  const next = dedupeRecent(getHistory(), id).slice(0, MAX_HISTORY_ITEMS);
+export function addHistory(id, timestamp = Date.now()) {
+  const current = getHistory();
+  const existing = current.find((entry) => entry.id === id);
+  const updatedEntry = {
+    id,
+    count: existing ? existing.count + 1 : 1,
+    lastSelectedAt: timestamp,
+  };
+
+  const next = [
+    updatedEntry,
+    ...current.filter((entry) => entry.id !== id),
+  ].slice(0, MAX_HISTORY_ITEMS);
+
   writeJSON(KEYS.HISTORY, next);
   return next;
 }

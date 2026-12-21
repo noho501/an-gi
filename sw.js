@@ -1,4 +1,4 @@
-const CACHE_NAME = 'an-gi-static-v1';
+const CACHE_NAME = 'an-gi-static-v2';
 
 const APP_SHELL = [
   './',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './js/filter.js',
   './js/foodData.js',
   './js/foodVisuals.js',
+  './js/historyUtils.js',
   './js/mealPeriods.js',
   './js/reactionData.js',
   './js/ReactionEngine.js',

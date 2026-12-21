@@ -68,6 +68,7 @@
 
       <div class="home-cta">
         <button id="btn-start" class="btn-primary" aria-label="Bắt đầu chọn món">Bắt đầu 🚀</button>
+        <button id="btn-home-history" class="btn-secondary" aria-label="Xem lịch sử món đã chọn">🕘 Xem lịch sử</button>
       </div>
     </section>
 
@@ -153,24 +154,28 @@
       </div>
     </section>
 
-    <section id="screen-history" class="screen" aria-label="Lịch sử món ăn" aria-hidden="true">
+    <section id="screen-history" class="screen" aria-label="Lịch sử món đã chọn" aria-hidden="true">
       <header class="screen-header">
         <button class="icon-btn" id="btn-history-back" aria-label="Quay lại">←</button>
         <div class="screen-header__center">
-          <span class="screen-header__eyebrow">Đã xem</span>
+          <span class="screen-header__eyebrow">Đã chọn</span>
           <h2 class="screen-header__title">Lịch sử món ăn</h2>
         </div>
         <button class="icon-btn" id="btn-history-clear" aria-label="Xóa lịch sử món ăn" title="Xóa lịch sử">🗑️</button>
       </header>
 
-      <div class="history-section">
-        <h3 class="history-section__title">🕘 Đã xem</h3>
+      <div id="history-section" class="history-section" hidden>
+        <div class="history-section__head">
+          <h3 class="history-section__title">🕘 Món đã chọn</h3>
+          <span id="history-summary" class="history-section__summary"></span>
+        </div>
         <div id="history-viewed" class="history-list"></div>
+        <nav id="history-pagination" class="history-pagination" aria-label="Phân trang lịch sử" hidden></nav>
       </div>
 
       <div id="history-empty" class="history-empty">
         <div class="history-empty__icon" aria-hidden="true">🍽️</div>
-        <p>Chưa có món nào trong lịch sử của bạn.</p>
+        <p>Bạn chưa chọn món nào trong lịch sử.</p>
       </div>
     </section>
 
@@ -183,7 +188,6 @@
       <div class="end-actions">
         <button id="btn-reshuffle" class="btn-secondary">Món khác</button>
         <button id="btn-end-filters" class="btn-secondary">Đổi danh mục</button>
-        <button id="btn-end-history" class="btn-secondary">Xem lịch sử</button>
       </div>
     </section>
 
@@ -196,6 +200,19 @@
         <div id="selected-popup-emoji" class="selected-popup__emoji" aria-hidden="true">🥳</div>
         <p id="selected-popup-message" class="selected-popup__message">Chúc bạn ăn ngon miệng 😋</p>
         <button id="btn-close-selected-popup" class="btn-secondary">❌ Đóng</button>
+      </div>
+    </div>
+
+    <div id="confirm-clear-popup" class="selected-popup confirm-popup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+      <div class="selected-popup__backdrop" data-close-confirm></div>
+      <div class="selected-popup__sheet confirm-popup__sheet" role="document">
+        <div class="confirm-popup__icon" aria-hidden="true">🗑️</div>
+        <h3 id="confirm-clear-title" class="confirm-popup__title">Xóa toàn bộ lịch sử?</h3>
+        <p class="confirm-popup__message">Tất cả các món đã chọn và số lần chọn sẽ bị xóa khỏi thiết bị này.</p>
+        <div class="confirm-popup__actions">
+          <button id="btn-cancel-clear-history" class="btn-secondary" type="button">Hủy</button>
+          <button id="btn-confirm-clear-history" class="btn-danger" type="button">Xóa lịch sử</button>
+        </div>
       </div>
     </div>
   </div>
