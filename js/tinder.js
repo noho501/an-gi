@@ -1,9 +1,12 @@
-const SWIPE_DISTANCE = 110;
 const SWIPE_VELOCITY = 0.55;
 const MAX_ROTATION = 18;
 const RELEASE_DURATION = 280;
 const RETURN_DURATION = 220;
 const DRAG_SCALE = 1.02;
+
+function getSwipeDistance() {
+  return Math.min(110, Math.max(72, Math.round(window.innerWidth * 0.25)));
+}
 
 export function createSwipeController(card, { onLike, onSkip, onDetail }) {
   let pointerId = null;
@@ -172,8 +175,9 @@ export function createSwipeController(card, { onLike, onSkip, onDetail }) {
   }
 
   function showHints(value) {
-    const likeOpacity = value > 0 ? Math.min(Math.abs(value) / SWIPE_DISTANCE, 1) : 0;
-    const skipOpacity = value < 0 ? Math.min(Math.abs(value) / SWIPE_DISTANCE, 1) : 0;
+    const swipeDistance = getSwipeDistance();
+    const likeOpacity = value > 0 ? Math.min(Math.abs(value) / swipeDistance, 1) : 0;
+    const skipOpacity = value < 0 ? Math.min(Math.abs(value) / swipeDistance, 1) : 0;
     card.style.setProperty('--like-opacity', likeOpacity.toFixed(3));
     card.style.setProperty('--skip-opacity', skipOpacity.toFixed(3));
   }
@@ -205,7 +209,7 @@ export function createSwipeController(card, { onLike, onSkip, onDetail }) {
     }
 
     const shouldSwipe = shouldRelease
-      && (Math.abs(currentX) > SWIPE_DISTANCE || (Math.abs(velocityX) > SWIPE_VELOCITY && Math.abs(currentX) > 24));
+      && (Math.abs(currentX) > getSwipeDistance() || (Math.abs(velocityX) > SWIPE_VELOCITY && Math.abs(currentX) > 24));
 
     if (shouldSwipe) {
       swipe(currentX > 0 ? 'right' : 'left');
