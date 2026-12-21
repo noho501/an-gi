@@ -101,8 +101,8 @@ function wrapText(text, maxLength, maxLines) {
   return lines.slice(0, maxLines);
 }
 
-function escapeHtml(value) {
-  return String(value)
+export function escapeHtml(value) {
+  return String(value ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
