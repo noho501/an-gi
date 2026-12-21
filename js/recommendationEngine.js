@@ -53,6 +53,7 @@ export function filterFoods(foods, { mealPeriod, category, answers = {}, exclude
         return null;
       }
 
+      const isMealMatch = !mealPeriod || meta.mealTags.includes(mealPeriod);
       const score =
         getMealScore(meta, mealPeriod, category)
         + getCategoryBonus(meta, category)
@@ -63,21 +64,29 @@ export function filterFoods(foods, { mealPeriod, category, answers = {}, exclude
       return {
         food,
         score,
+        isMealMatch,
         random: Math.random(),
       };
     })
-    .filter(Boolean)
-    .sort((left, right) => {
-      if (right.score !== left.score) return right.score - left.score;
-      return left.random - right.random;
-    })
-    .map((entry) => entry.food);
+    .filter(Boolean);
 
-  if (matched.length <= MAX_RECOMMENDATIONS) {
-    return matched;
+  const primary = matched.filter((entry) => entry.isMealMatch);
+  const secondary = matched.filter((entry) => !entry.isMealMatch);
+
+  if (primary.length >= MAX_RECOMMENDATIONS) {
+    return shuffleList(primary)
+      .slice(0, MAX_RECOMMENDATIONS)
+      .map((entry) => entry.food);
   }
 
-  return shuffleList(matched).slice(0, MAX_RECOMMENDATIONS);
+  const rankedSecondary = secondary.sort((left, right) => {
+    if (right.score !== left.score) return right.score - left.score;
+    return left.random - right.random;
+  });
+
+  return [...shuffleList(primary), ...rankedSecondary]
+    .slice(0, MAX_RECOMMENDATIONS)
+    .map((entry) => entry.food);
 }
 
 export function getFoodMeta(food) {
@@ -127,9 +136,9 @@ export function getRelatedFoods(foods, currentFood, context = {}, limit = 4) {
 }
 
 function getSelectedSubcategory(category, answers = {}) {
-  const firstAnswer = Object.values(answers)[0];
+  const subcategory = answers?.subcategory;
   const matchers = SUBCATEGORY_MATCHERS[category];
-  return matchers && firstAnswer && matchers[firstAnswer] ? firstAnswer : 'any';
+  return matchers && subcategory && matchers[subcategory] ? subcategory : 'any';
 }
 
 function matchesSubcategory(meta, category, subcategoryId) {

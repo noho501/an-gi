@@ -64,7 +64,7 @@ export function getQuestionsForCategory(category) {
   return QUESTION_FLOW[category] || [];
 }
 
-export function getAnswerLabel(category, questionId, optionId) {
+function getAnswerLabel(category, questionId, optionId) {
   const question = getQuestionsForCategory(category).find((entry) => entry.id === questionId);
   return question?.options.find((option) => option.id === optionId)?.label || '';
 }
@@ -91,15 +91,4 @@ export function filterFoods(foods, category, answers = {}, mealPeriod, excludeId
     answers,
     excludeIds,
   });
-}
-
-export function shuffle(items) {
-  const next = [...items];
-
-  for (let index = next.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [next[index], next[swapIndex]] = [next[swapIndex], next[index]];
-  }
-
-  return next;
 }

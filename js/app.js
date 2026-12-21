@@ -1,6 +1,6 @@
 import { getFoods } from './foodData.js';
 import { filterFoods, getAnswerSummary, getQuestionsForCategory } from './filter.js';
-import { getFoodImage } from './foodVisuals.js';
+import { escapeHtml, getFoodImage } from './foodVisuals.js';
 import { getMealPeriod, MEAL_PERIODS, detectMealPeriod, isValidMealPeriod } from './mealPeriods.js';
 import { getFoodMeta } from './recommendationEngine.js';
 import { createSwipeController } from './tinder.js';
@@ -9,7 +9,6 @@ import { REACTION_STATES } from './reactionData.js';
 import {
   addHistory,
   clearHistory,
-  clearLiked,
   clearMealPeriodPreference,
   clearRecentRecommendations,
   clearSession,
@@ -21,14 +20,16 @@ import {
 const state = {
   allFoods: [],
   foodsById: new Map(),
+  loadError: false,
   currentScreen: 'screen-home',
-  previousScreen: 'screen-home',
+  historyReturnScreen: 'screen-swipe',
   currentCategory: null,
   mealPeriod: detectMealPeriod(),
   mealPeriodMenuOpen: false,
   questionIndex: 0,
   answers: {},
   filteredIds: [],
+  seenIdsInFilter: new Set(),
   deckCursor: 0,
   endMode: 'done',
   topController: null,
@@ -69,6 +70,7 @@ const refs = {
   foodBuddyEmoji: qs('#food-buddy-emoji'),
   foodBuddyMessage: qs('#food-buddy-message'),
   historyBack: qs('#btn-history-back'),
+  historyClear: qs('#btn-history-clear'),
   historyViewed: qs('#history-viewed'),
   historyEmpty: qs('#history-empty'),
   endTitle: qs('#end-title'),
@@ -89,14 +91,39 @@ init();
 async function init() {
   applyTheme();
   bindStaticEvents();
-  state.allFoods = await getFoods();
-  state.foodsById = new Map(state.allFoods.map((food) => [food.id, food]));
+  registerServiceWorker();
   createStackCards();
+  await loadFoods();
   startFreshSession();
 }
 
+async function loadFoods() {
+  try {
+    const foods = await getFoods();
+    state.allFoods = Array.isArray(foods) ? foods : [];
+    state.foodsById = new Map(state.allFoods.map((food) => [food.id, food]));
+    state.loadError = false;
+    return true;
+  } catch (error) {
+    console.error('Không thể tải dữ liệu món ăn:', error);
+    state.allFoods = [];
+    state.foodsById = new Map();
+    state.loadError = true;
+    return false;
+  }
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  });
+}
+
 function bindStaticEvents() {
-  refs.startButton.addEventListener('click', () => showScreen('screen-step1', { focus: '.category-card' }));
+  refs.startButton.addEventListener('click', handleStart);
   refs.themeToggle.addEventListener('click', handleThemeToggle);
 
   document.addEventListener('click', (event) => {
@@ -124,6 +151,7 @@ function bindStaticEvents() {
   refs.shuffleButton.addEventListener('click', handleAnotherSuggestion);
   refs.selectButton.addEventListener('click', handleSelectFood);
   refs.historyBack.addEventListener('click', closeHistory);
+  refs.historyClear?.addEventListener('click', handleClearHistory);
   refs.reshuffleButton.addEventListener('click', handleAnotherSuggestion);
   refs.endHistoryButton.addEventListener('click', () => openHistory('screen-end'));
   refs.endFiltersButton.addEventListener('click', () => showScreen('screen-step1', { focus: '.category-card' }));
@@ -142,12 +170,23 @@ function bindStaticEvents() {
   });
 }
 
+async function handleStart() {
+  if (state.loadError || !state.allFoods.length) {
+    const loaded = await loadFoods();
+    renderGreeting();
+    if (!loaded || !state.allFoods.length) {
+      announce('Không thể tải danh sách món ăn. Vui lòng thử lại.');
+      return;
+    }
+  }
+
+  showScreen('screen-step1', { focus: '.category-card' });
+}
+
 function startFreshSession() {
   clearSession();
   clearRecentRecommendations();
   clearMealPeriodPreference();
-  clearHistory();
-  clearLiked();
 
   state.currentCategory = null;
   state.mealPeriod = detectMealPeriod();
@@ -155,6 +194,7 @@ function startFreshSession() {
   state.questionIndex = 0;
   state.answers = {};
   state.filteredIds = [];
+  state.seenIdsInFilter.clear();
   state.deckCursor = 0;
   state.endMode = 'done';
   closeSelectedPopup();
@@ -175,9 +215,9 @@ function renderMealPeriodSelector() {
       class="meal-period-menu-toggle"
       aria-haspopup="menu"
       aria-expanded="${String(state.mealPeriodMenuOpen)}"
-      aria-label="Chọn khung giờ ăn: ${activePeriod.label}"
+      aria-label="Chọn khung giờ ăn: ${escapeHtml(activePeriod.label)}"
     >
-      <span class="meal-period-menu-toggle__icon" aria-hidden="true">${activePeriod.icon}</span>
+      <span class="meal-period-menu-toggle__icon" aria-hidden="true">${escapeHtml(activePeriod.icon)}</span>
       <span class="meal-period-menu-toggle__caret" aria-hidden="true">▾</span>
     </button>
     <div class="meal-period-menu" role="menu" aria-label="Khung giờ ăn">
@@ -189,10 +229,10 @@ function renderMealPeriodSelector() {
             class="meal-period-menu-item${active ? ' active' : ''}"
             role="menuitemradio"
             aria-checked="${String(active)}"
-            data-meal-period="${period.id}"
+            data-meal-period="${escapeHtml(period.id)}"
           >
-            <span class="meal-period-menu-item__icon" aria-hidden="true">${period.icon}</span>
-            <span class="meal-period-menu-item__label">${period.label}</span>
+            <span class="meal-period-menu-item__icon" aria-hidden="true">${escapeHtml(period.icon)}</span>
+            <span class="meal-period-menu-item__label">${escapeHtml(period.label)}</span>
           </button>
         `;
       }).join('')}
@@ -226,12 +266,12 @@ function changeMealPeriod(periodId) {
 
   state.mealPeriod = periodId;
   state.mealPeriodMenuOpen = false;
+  state.seenIdsInFilter.clear();
   renderMealPeriodSelector();
   renderGreeting();
   markSelectedCategory();
 
   if (!state.currentCategory) {
-    persistSession();
     announce(`Đã chuyển sang ${getMealPeriod(periodId).label.toLowerCase()}`);
     return;
   }
@@ -250,7 +290,9 @@ function renderGreeting() {
   const welcomeReaction = state.reactionEngine.pick(REACTION_STATES.WELCOME);
   refs.greetingIcon.textContent = mealPeriod.icon;
   refs.greetingTitle.textContent = mealPeriod.greetingTitle;
-  refs.greetingSubtitle.textContent = welcomeReaction.message || mealPeriod.greetingSubtitle;
+  refs.greetingSubtitle.textContent = state.loadError
+    ? 'Không thể tải danh sách món ăn. Bấm Bắt đầu để thử lại.'
+    : (welcomeReaction.message || mealPeriod.greetingSubtitle);
   refs.greetingMeta.textContent = `${mealPeriod.label} · ${mealPeriod.timeLabel}`;
 }
 
@@ -258,6 +300,7 @@ function selectCategory(category) {
   state.currentCategory = category;
   state.answers = {};
   state.filteredIds = [];
+  state.seenIdsInFilter.clear();
   state.deckCursor = 0;
   state.questionIndex = 0;
   state.endMode = 'done';
@@ -294,10 +337,10 @@ function showQuestions(index) {
         <button
           type="button"
           class="question-option${active ? ' active' : ''}"
-          data-option-id="${option.id}"
+          data-option-id="${escapeHtml(option.id)}"
           aria-pressed="${String(active)}"
         >
-          ${option.label}
+          ${escapeHtml(option.label)}
         </button>
       `;
     })
@@ -309,7 +352,7 @@ function showQuestions(index) {
   refs.questionOptions.querySelectorAll('.question-option').forEach((button) => {
     button.addEventListener('click', () => {
       state.answers[question.id] = button.dataset.optionId;
-      persistSession('screen-questions');
+      state.seenIdsInFilter.clear();
       showQuestions(state.questionIndex);
       state.questionTimer = window.setTimeout(() => {
         handleQuestionNext();
@@ -340,40 +383,24 @@ function handleSwipeBack() {
 }
 
 function handleSwipeClose() {
-  window.clearTimeout(state.questionTimer);
-  destroyTopController();
-
-  const previousScreen = state.previousScreen || 'screen-step1';
-
-  if (previousScreen === 'screen-history') {
-    closeHistory();
-    return;
-  }
-
-  if (previousScreen === 'screen-questions') {
-    showScreen('screen-questions', { focus: '.question-option' });
-    return;
-  }
-
-  if (previousScreen === 'screen-step1') {
-    showScreen('screen-step1', { focus: '.category-card' });
-    return;
-  }
-
-  if (previousScreen === 'screen-end') {
-    showEnd(state.endMode);
-    return;
-  }
-
-  if (state.currentCategory) {
-    showQuestions(0);
-  } else {
-    showScreen('screen-step1', { focus: '.category-card' });
-  }
+  goHome();
 }
 
-function rebuildDeck(resetCursor) {
-  const foods = filterFoods(state.allFoods, state.currentCategory, state.answers, state.mealPeriod);
+function rebuildDeck(resetCursor, { excludeSeen = false } = {}) {
+  let foods = filterFoods(
+    state.allFoods,
+    state.currentCategory,
+    state.answers,
+    state.mealPeriod,
+    excludeSeen ? [...state.seenIdsInFilter] : []
+  );
+
+  if (excludeSeen && !foods.length && state.seenIdsInFilter.size > 0) {
+    state.seenIdsInFilter.clear();
+    foods = filterFoods(state.allFoods, state.currentCategory, state.answers, state.mealPeriod, []);
+    announce('Đã bắt đầu vòng gợi ý mới');
+  }
+
   state.filteredIds = foods.map((food) => food.id);
   state.deckCursor = resetCursor ? 0 : clamp(state.deckCursor, 0, state.filteredIds.length);
   state.endMode = state.filteredIds.length ? 'done' : 'empty';
@@ -392,7 +419,7 @@ function rebuildDeck(resetCursor) {
 
 function reshuffleCurrentDeck() {
   if (!state.currentCategory) return;
-  rebuildDeck(true);
+  rebuildDeck(true, { excludeSeen: true });
 }
 
 function handleAnotherSuggestion() {
@@ -412,7 +439,7 @@ function handleAnotherSuggestion() {
     return;
   }
 
-  advanceDeck('left');
+  advanceDeck();
 }
 
 function renderSwipeScreen(options = {}) {
@@ -420,8 +447,6 @@ function renderSwipeScreen(options = {}) {
   renderSwipeHeader();
   renderSwipeSummary();
   renderStack(options);
-  const fromScreen = state.currentScreen === 'screen-swipe' ? state.previousScreen : state.currentScreen;
-  state.previousScreen = fromScreen || 'screen-step1';
   showScreen('screen-swipe', { focus: '.food-card.is-top' });
 }
 
@@ -439,9 +464,9 @@ function renderSwipeSummary() {
   const mealPeriod = getMealPeriod(state.mealPeriod);
   const summary = getAnswerSummary(state.currentCategory, state.answers);
   const chips = [
-    `<span class="summary-chip summary-chip--category">${state.currentCategory}</span>`,
-    `<span class="summary-chip summary-chip--period">${mealPeriod.icon} ${mealPeriod.shortLabel}</span>`,
-    ...summary.map((item) => `<span class="summary-chip">${item.label}</span>`),
+    `<span class="summary-chip summary-chip--category">${escapeHtml(state.currentCategory)}</span>`,
+    `<span class="summary-chip summary-chip--period">${escapeHtml(mealPeriod.icon)} ${escapeHtml(mealPeriod.shortLabel)}</span>`,
+    ...summary.map((item) => `<span class="summary-chip">${escapeHtml(item.label)}</span>`),
   ];
   refs.swipeSummary.innerHTML = chips.join('');
 }
@@ -455,6 +480,8 @@ function createStackCards() {
     card.className = 'food-card';
     card.hidden = true;
     card.innerHTML = `
+      <span class="hint-like" aria-hidden="true">CHỐT 👍</span>
+      <span class="hint-skip" aria-hidden="true">BỎ QUA ✕</span>
       <div class="card-body">
         <div class="card-meta">
           <span class="card-category-badge"></span>
@@ -515,8 +542,8 @@ function renderStack({ reactionState = '', reactionParams = {} } = {}) {
   }
 
   state.topController = createSwipeController(topCard, {
-    onLike: () => advanceDeck('right'),
-    onSkip: () => advanceDeck('left'),
+    onLike: () => handleSelectFood(),
+    onSkip: () => advanceDeck(),
   });
 
   renderSwipeHeader();
@@ -525,14 +552,13 @@ function renderStack({ reactionState = '', reactionParams = {} } = {}) {
   } else {
     renderBuddyByRemaining();
   }
-  persistSession('screen-swipe');
 }
 
 function hydrateCard(card, food, stackIndex) {
   const meta = getFoodMeta(food);
   const tagMarkup = meta.mealTags
     .slice(0, 3)
-    .map((periodId) => `<span class="card-tag">${getMealPeriod(periodId).shortLabel}</span>`)
+    .map((periodId) => `<span class="card-tag">${escapeHtml(getMealPeriod(periodId).shortLabel)}</span>`)
     .join('');
   const topicTags = [...meta.tags].slice(0, 3).map((tag) => `#${tag}`).join(' · ');
 
@@ -542,15 +568,16 @@ function hydrateCard(card, food, stackIndex) {
   card.querySelector('.card-price').textContent = topicTags || '#recommended';
   card.querySelector('.card-name').textContent = food.name;
   card.querySelector('.card-desc').textContent = meta.mealTagLabels.join(' · ');
-  card.querySelector('.card-tags').innerHTML = tagMarkup || `<span class="card-tag">${getMealPeriod(state.mealPeriod).shortLabel}</span>`;
+  card.querySelector('.card-tags').innerHTML = tagMarkup || `<span class="card-tag">${escapeHtml(getMealPeriod(state.mealPeriod).shortLabel)}</span>`;
   card.setAttribute('aria-label', `${food.name}. ${food.category}. ${meta.mealTagLabels.join(', ')}`);
 }
 
-function advanceDeck(direction) {
+function advanceDeck() {
   const currentFoodId = state.filteredIds[state.deckCursor];
   if (!currentFoodId) return;
 
   addHistory(currentFoodId);
+  state.seenIdsInFilter.add(currentFoodId);
 
   state.deckCursor += 1;
   rotateStackCards();
@@ -581,42 +608,37 @@ function showEnd(mode) {
 
   if (mode === 'empty') {
     refs.endTitle.textContent = `Chưa có món hợp ${mealPeriod.shortLabel.toLowerCase()}`;
-    refs.endSubtitle.innerHTML = 'Đổi khung giờ, chỉnh câu trả lời hoặc chọn danh mục khác để ra món sát hơn.';
+    refs.endSubtitle.textContent = 'Đổi khung giờ, chỉnh câu trả lời hoặc chọn danh mục khác để ra món sát hơn.';
     refs.reshuffleButton.textContent = 'Đổi danh mục';
   } else {
     refs.endTitle.textContent = 'Hết món rồi!';
-    refs.endSubtitle.innerHTML = `Bạn đã vuốt hết danh sách hợp ${mealPeriod.label.toLowerCase()}.<br>Món khác hoặc đổi bộ lọc để chọn tiếp.`;
+    refs.endSubtitle.innerHTML = `Bạn đã vuốt hết danh sách hợp ${escapeHtml(mealPeriod.label.toLowerCase())}.<br>Món khác hoặc đổi bộ lọc để chọn tiếp.`;
     refs.reshuffleButton.textContent = 'Món khác';
   }
 
   renderHistoryLists();
   showScreen('screen-end', { focus: '#btn-reshuffle' });
-  persistSession('screen-end');
-}
-
-function handleEndShuffle() {
-  if (state.endMode === 'empty') {
-    showScreen('screen-step1', { focus: '.category-card' });
-    return;
-  }
-
-  reshuffleCurrentDeck();
 }
 
 function openHistory(fromScreen) {
-  state.previousScreen = fromScreen;
+  state.historyReturnScreen = fromScreen === 'screen-end' ? 'screen-end' : 'screen-swipe';
   renderHistoryLists();
   showScreen('screen-history', { focus: '.history-card' });
-  persistSession('screen-history');
 }
 
 function closeHistory() {
-  if (state.previousScreen === 'screen-end') {
+  if (state.historyReturnScreen === 'screen-end') {
     showEnd(state.endMode);
     return;
   }
 
   renderSwipeScreen();
+}
+
+function handleClearHistory() {
+  clearHistory();
+  renderHistoryLists();
+  announce('Đã xóa lịch sử món ăn');
 }
 
 function renderHistoryLists() {
@@ -626,22 +648,29 @@ function renderHistoryLists() {
 
   refs.historyViewed.innerHTML = historyFoods.length ? historyFoods.map(renderHistoryCard).join('') : '';
   refs.historyEmpty.hidden = Boolean(historyFoods.length);
+  if (refs.historyClear) {
+    refs.historyClear.disabled = !historyFoods.length;
+  }
 }
 
 function renderHistoryCard(food) {
   const meta = getFoodMeta(food);
   const topicTags = [...meta.tags].slice(0, 3).map((tag) => `#${tag}`).join(' · ');
+  const safeName = escapeHtml(food.name);
+  const safeCategory = escapeHtml(food.category);
+  const safeTags = escapeHtml(topicTags || '#recommended');
+  const safeMealLabels = escapeHtml(meta.mealTagLabels.join(' · '));
   return `
-    <article class="history-card" data-food-id="${food.id}">
-      <img class="history-card__img" src="${getFoodImage(food)}" alt="${food.name}">
+    <article class="history-card" data-food-id="${escapeHtml(food.id)}">
+      <img class="history-card__img" src="${getFoodImage(food)}" alt="${safeName}">
       <div class="history-card__content">
         <div class="history-card__meta">
-          <span class="history-card__badge">${food.category}</span>
-          <span class="history-card__price">${topicTags || '#recommended'}</span>
+          <span class="history-card__badge">${safeCategory}</span>
+          <span class="history-card__price">${safeTags}</span>
         </div>
-        <h3>${food.name}</h3>
-        <p>${meta.mealTagLabels.join(' · ')}</p>
-        <div class="history-card__tags">${meta.mealTags.map((periodId) => `<span class="history-tag">${getMealPeriod(periodId).shortLabel}</span>`).join('')}</div>
+        <h3>${safeName}</h3>
+        <p>${safeMealLabels}</p>
+        <div class="history-card__tags">${meta.mealTags.map((periodId) => `<span class="history-tag">${escapeHtml(getMealPeriod(periodId).shortLabel)}</span>`).join('')}</div>
       </div>
     </article>
   `;
@@ -675,10 +704,6 @@ function markSelectedCategory() {
     : `${mealPeriod.icon} ${mealPeriod.label} · Chọn một danh mục để bắt đầu.`;
 }
 
-function persistSession(screen = state.currentScreen) {
-  return screen;
-}
-
 function showScreen(id, { focus } = {}) {
   state.currentScreen = id;
   refs.screens.forEach((screen) => {
@@ -686,8 +711,6 @@ function showScreen(id, { focus } = {}) {
     screen.classList.toggle('active', active);
     screen.setAttribute('aria-hidden', String(!active));
   });
-
-  persistSession(id);
 
   if (focus) {
     window.requestAnimationFrame(() => {
@@ -704,8 +727,9 @@ function goHome() {
   state.questionIndex = 0;
   state.answers = {};
   state.filteredIds = [];
+  state.seenIdsInFilter.clear();
   state.deckCursor = 0;
-  state.previousScreen = 'screen-home';
+  state.historyReturnScreen = 'screen-swipe';
   state.endMode = 'done';
   closeSelectedPopup();
   setBuddyReaction(REACTION_STATES.WELCOME);
@@ -717,6 +741,9 @@ function goHome() {
 function handleSelectFood() {
   const currentFood = getCurrentFood();
   if (!currentFood) return;
+
+  addHistory(currentFood.id);
+  state.seenIdsInFilter.add(currentFood.id);
 
   const reaction = setBuddyReaction(REACTION_STATES.SELECTED);
   refs.selectedPopupFoodName.textContent = currentFood.name;

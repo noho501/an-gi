@@ -11,43 +11,49 @@
 
 | Feature | Details |
 |---|---|
-| 🕐 Time-aware greeting | Morning / Lunch / Dinner / Late-night messages |
-| 🍚 4 food categories | Ăn no · Ăn nhẹ · Ăn vặt · Đồ uống |
-| ⚡ Fast question flow | Each category asks up to 2 quick questions before loading cards |
-| 👆 Tinder-style swipe | Swipe right to ❤️ like, swipe left to ✕ skip |
-| 🗂 Better stack & history | Reused 3-card stack, restart/shuffle controls, liked/history screens |
-| 📖 Food detail sheet | Ingredients, calories, price in a bottom sheet |
-| 🌙 Dark / Light mode | Follows system preference, manually toggleable |
-| 💾 Persistence | Liked foods, history, current category and filter answers restore after refresh |
-| ♿ Accessible | ARIA labels, keyboard navigation, large touch targets |
-| 📱 PWA ready | Installable, offline-capable icon, manifest included |
-| 🚀 No build step | Plain HTML + CSS + Vanilla JS ES6 modules |
+| 🕐 Meal-period aware | Auto-detects Bữa sáng / Bữa trưa / Bữa tối / Ăn khuya (with manual switcher) and prioritizes dishes matching the active meal period |
+| 🍚 4 food categories | Ăn no · Ăn nhẹ · Ăn vặt · Đồ uống (413 curated Vietnamese dishes) |
+| ⚡ Fast 1-step filter | Quick subcategory question per category (auto-advances on tap) |
+| 👆 Tinder-style swipe | Swipe right to **CHỐT 👍** (confirm dish), swipe left to **BỎ QUA ✕** (next dish), with live visual hints & keyboard arrows |
+| 🤖 Food Buddy reactions | Context-aware Vietnamese emoji & witty messages reacting to search results, remaining cards, and selected dish |
+| 🗂 Reusable stack & history | Reused 3-card DOM stack, anti-repeat reshuffle (`excludeIds`), persistent viewed history with clear action |
+| 🌙 Dark / Light mode | Follows system preference, manually toggleable & saved in `localStorage` |
+| ♿ Accessible & responsive | Fluid mobile-first layout (`320px` to `440px+`), safe-area support, ARIA live regions, reduced-motion support |
+| 📱 Offline-capable PWA | Relative `manifest.json` (`./`), SVG icon, and static Service Worker (`sw.js`) |
+| 🚀 No build step | Plain HTML5 + CSS3 + Vanilla JS ES6 modules |
 
 ---
 
 ## 📁 Folder Structure
 
-```
+```text
 /
-├── index.html          ← Single-page application shell
-├── manifest.json       ← PWA manifest
+├── index.html                  ← Single-page application shell (6 screens + confirm popup)
+├── manifest.json               ← PWA manifest (subpath-safe with "./")
+├── sw.js                       ← Cache-first Service Worker for offline shell
 ├── README.md
 ├── .gitignore
 │
+├── assets/
+│   └── logo.svg                ← App icon (SVG, works as favicon & PWA icon)
+│
 ├── css/
-│   └── style.css       ← All styles (glassmorphism, dark mode, animations)
+│   └── style.css               ← Fluid responsive styles (glassmorphism, dark mode, animations)
 │
 ├── js/
-│   ├── app.js          ← Main orchestrator, screen routing, deck state
-│   ├── foodData.js     ← ~100 Vietnamese food objects (API-ready)
-│   ├── filter.js       ← Question config + isolated filtering logic
-│   ├── foodVisuals.js  ← SVG card artwork + image preloading
-│   ├── tinder.js       ← Pointer/touch swipe mechanics
-│   └── storage.js      ← LocalStorage persistence layer
+│   ├── app.js                  ← Main orchestrator, screen routing, deck & event handlers
+│   ├── foodData.js             ← 413 curated Vietnamese food & drink items (API-ready)
+│   ├── mealPeriods.js          ← 4 meal periods & automatic time detection
+│   ├── filter.js               ← Category question config & filter adapter
+│   ├── recommendationEngine.js ← Tag matching, meal-period prioritization & scoring engine
+│   ├── foodVisuals.js          ← Dynamic SVG illustration generator + HTML escaper
+│   ├── tinder.js               ← Pointer/touch swipe mechanics with adaptive threshold
+│   ├── ReactionEngine.js       ← Anti-repeat Food Buddy reaction engine
+│   ├── reactionData.js         ← Emoji & Vietnamese message packs (9 states)
+│   └── storage.js              ← LocalStorage persistence layer
 │
-└── assets/
-    ├── logo.svg        ← App icon (SVG, works as PWA icon)
-    └── images/         ← (reserved for future local images)
+└── scripts/
+    └── validate-data.mjs       ← Zero-dependency dataset & recommendation engine check
 ```
 
 ---
@@ -71,13 +77,19 @@ npx serve .
 
 > ⚠️ ES6 modules require an HTTP server. Opening `index.html` directly as a `file://` URL will not work in most browsers.
 
+### Validate Data & Filtering Logic
+
+```bash
+node scripts/validate-data.mjs
+```
+
 ---
 
 ## 🌐 Deploy on GitHub Pages
 
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**.
-3. Under *Branch*, select `main` (or `master`) and `/ (root)`.
+3. Under *Branch*, select `master` (or `main`) and `/ (root)`.
 4. Click **Save**.
 5. Your app will be live at `https://<username>.github.io/<repo-name>/` in ~60 seconds.
 
@@ -108,28 +120,16 @@ export async function getFoods() {
 }
 ```
 
-`app.js` already calls `await getFoods()` on startup — no other changes required.
-
----
-
-## 🗺 Future Roadmap
-
-- [ ] Real food photos via a Vietnamese food API
-- [ ] Service Worker for full offline support
-- [ ] Share a liked food card via Web Share API
-- [ ] "Nearby restaurants" via a maps/places API
-- [ ] Personalised recommendations based on history
-- [ ] Multi-language support (EN / VI)
-- [ ] Animated onboarding for first-time users
+`app.js` already calls `await getFoods()` inside a `try/catch` on startup with retry support and HTML escaping.
 
 ---
 
 ## 🛠 Tech Stack
 
 - **HTML5** – Semantic markup, ARIA accessibility
-- **CSS3** – Custom properties, glassmorphism, `@media`, `@keyframes`
+- **CSS3** – Fluid `clamp()` design tokens, glassmorphism, `@media`, `@keyframes`
 - **Vanilla JS (ES6 Modules)** – No framework, no bundler
-- **LocalStorage** – Client-side persistence
+- **LocalStorage & Service Worker** – Theme/history persistence & offline app shell
 
 ---
 
