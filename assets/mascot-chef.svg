@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 152" width="160" height="152" fill="none" role="img" aria-label="Mèo đầu bếp">
+  <defs>
+    <!-- Head + ears clip (compact horizontal mochi ratio matching reference) -->
+    <clipPath id="cat-body-clip">
+      <path d="M32 84 C29 70 32 54 41 51 C49 49 58 55 64 60 C74 56.5 87 56.5 98 61 C105 55 114 50 122 52 C131 54 133 70 129 85 C136 93 139 102 138 112 C136 125 126 134 114 137 H46 C34 134 24 125 22 112 C21 102 24 93 32 84 Z"/>
+    </clipPath>
+
+    <!-- Unified chef hat clip (starts slightly inside head so outline never leaks) -->
+    <clipPath id="hat-clip">
+      <path d="M62 64 L64 46 C53 45 47 38 49 29 C51 20 60 17 69 20 C74 11 87 9 96 15 C101 18 103 22 104 26 C113 25 120 31 119 40 C118 47 111 52 102 51 L100 65 Z"/>
+    </clipPath>
+
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb0b4" stop-opacity="0.74"/>
+      <stop offset="68%" stop-color="#ffbbbe" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffbbbe" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Unified Chef Hat (drawn BEHIND head contour so brim joins head seamlessly with ZERO leak) -->
+  <g>
+    <g clip-path="url(#hat-clip)">
+      <!-- Base soft shadow tone -->
+      <rect x="44" y="6" width="80" height="62" fill="#e5dcd6"/>
+
+      <!-- Band main bright white body (subtle right-side shading like reference) -->
+      <path d="M60 44 C73 41 91 41 104 45 L101 66 H59 Z" fill="#ffffff"/>
+      <path d="M90 43 C97 43.5 102 44.5 106 46 L102 66 H91 C92 58 92 50 90 43 Z" fill="#e3dad3" opacity="0.82"/>
+      <!-- Soft underside shadow cast by cloud puff onto top of band -->
+      <path d="M60 43 C74 39.5 91 40 105 45 L104 51 C90 46 74 45.5 61 48.5 Z" fill="#dcd3cc"/>
+
+      <!-- 3 plump white cloud puffs overlapping the shadow base to create authentic puffy volume -->
+      <!-- Left puff -->
+      <ellipse cx="64" cy="30" rx="15" ry="11.5" fill="#ffffff"/>
+      <!-- Right puff -->
+      <ellipse cx="104" cy="35" rx="14" ry="10.5" fill="#ffffff"/>
+      <!-- Center tall puff -->
+      <ellipse cx="85" cy="25" rx="17" ry="14" fill="#ffffff"/>
+      <!-- Blend soft highlight across puff tops -->
+      <path d="M52 29 C53 20 62 18 70 21 C75 12 87 10 95 16 C100 19 102 23 103 27 C111 26 117 31 116 37 C110 40 103 40 97 37 C91 41 79 41 72 37 C65 40 56 38 52 29 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Crisp hat outer contour stopping cleanly AT the head brim (never protrudes into forehead) -->
+    <path d="M63.5 59.5 L64 46 C53 45 47 38 49 29 C51 20 60 17 69 20 C74 11 87 9 96 15 C101 18 103 22 104 26 C113 25 120 31 119 40 C118 47 111 52 102 51 L99.5 60.5" stroke="#4e2112" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle little dark tuck notches where puff meets band -->
+    <path d="M64 46 C65.5 45 67 44.3 68.5 44" stroke="#4e2112" stroke-width="2" stroke-linecap="round"/>
+    <path d="M102 51 C100.5 50.2 99.2 49.5 98 49" stroke="#4e2112" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 2. Visible orange body hip peeking cleanly beside right paw (matching Hình 3) -->
+  <path d="M118 121 L127.5 121 C132 127 135 133 136 139.5 H117 Z" fill="#ffb559" stroke="#4e2112" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- 3. Head & Chubby Mochi Body -->
+  <g clip-path="url(#cat-body-clip)">
+    <!-- Base golden-peach fur -->
+    <rect x="16" y="44" width="128" height="100" fill="#ffc26c"/>
+
+    <!-- Short tapered rounded-tip cheek tabby marks (higher up, cleanly inside orange fur, never touching white mask) -->
+    <path d="M23 91 C27 90 31.5 90.8 33.5 92.2 C34.5 92.9 34.4 94.3 33.2 94.6 C30.5 95.3 26.5 95.2 22.5 94.4 Z" fill="#ef933e" opacity="0.72"/>
+    <path d="M137 92 C133 91 128.5 91.8 126.5 93.2 C125.5 93.9 125.6 95.3 126.8 95.6 C129.5 96.3 133.5 96.2 137.5 95.4 Z" fill="#ef933e" opacity="0.72"/>
+
+    <!-- 3 tapered rounded-tip forehead tabby stripes (clear gap above white face peak) -->
+    <path d="M64.8 57.5 H71.2 C71.2 63.5 70.6 68.2 69.5 70.4 C68.8 71.7 67.2 71.7 66.5 70.4 C65.4 68.2 64.8 63.5 64.8 57.5 Z" fill="#ee923e"/>
+    <path d="M76.8 56 H83.2 C83.2 62 82.6 66.4 81.5 68.6 C80.8 69.8 79.2 69.8 78.5 68.6 C77.4 66.4 76.8 62 76.8 56 Z" fill="#ee923e"/>
+    <path d="M88.8 57.5 H95.2 C95.2 63.5 94.6 68.6 93.5 70.8 C92.8 72.1 91.2 72.1 90.5 70.8 C89.4 68.6 88.8 63.5 88.8 57.5 Z" fill="#ee923e"/>
+
+    <!-- Soft coral inner ears -->
+    <path d="M37 80 C36 69 38 60 44 59 C50 58 56 64 59 69 C51 71 43 75 37 80 Z" fill="#ff9c90"/>
+    <path d="M38 68 C39 62 42 59 46 59 C50 60 55 64 58 69 C52 67 44 67 38 68 Z" fill="#e97b71"/>
+
+    <path d="M124 81 C125 70 123 61 117 60 C111 59 105 65 102 70 C110 72 118 76 124 81 Z" fill="#ff9c90"/>
+    <path d="M123 69 C122 63 119 60 115 60 C111 61 106 65 103 70 C109 68 117 68 123 69 Z" fill="#e97b71"/>
+
+    <!-- Smooth rounded-peak white face mask (starts cleanly BELOW center tabby stripe) -->
+    <path d="M20 105 C35 101 49 97 60 90 C69 84 75 76 80 73.5 C85 76 91 84 100 90 C111 97 125 102 140 106 L142 142 H18 Z" fill="#ffffff"/>
+
+    <!-- Soft warm-cream lower shading -->
+    <path d="M23 116 C29 127 44 132 80 132 C116 132 131 127 137 116 L139 142 H21 Z" fill="#e7ded8" opacity="0.68"/>
+  </g>
+
+  <!-- Crisp outer contour of head & ears (drawn OVER hat base for seamless brim) -->
+  <path d="M32 84 C29 70 32 54 41 51 C49 49 58 55 64 60 C74 56.5 87 56.5 98 61 C105 55 114 50 122 52 C131 54 133 70 129 85 C136 93 139 102 138 112 C136 125 126 134 114 137 H46 C34 134 24 125 22 112 C21 102 24 93 32 84 Z" stroke="#4e2112" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 4. Whiskers matching Hình 1: tiny upper nub + tapered lower whisker starting inside cheek -->
+  <g fill="#4e2112">
+    <!-- Left cheek -->
+    <path d="M23 102.5 L19.2 103.5 C18.2 103.8 18.2 105.2 19.3 105.5 L23 106 Z"/>
+    <path d="M35.5 108.2 L19.5 111.5 C18.6 111.7 18.8 113.1 19.8 113.1 L24 112.6 L35.5 109.1 Z"/>
+    <!-- Right cheek -->
+    <path d="M137 103.5 L140.8 104.5 C141.8 104.8 141.8 106.2 140.7 106.5 L137 107 Z"/>
+    <path d="M124.5 109.2 L140.5 112.5 C141.4 112.7 141.2 114.1 140.2 114.1 L136 113.6 L124.5 110.1 Z"/>
+  </g>
+
+  <!-- 5. Soft pink cheeks -->
+  <ellipse cx="41" cy="105" rx="12" ry="7" fill="url(#blush)"/>
+  <ellipse cx="119" cy="106" rx="12" ry="7" fill="url(#blush)"/>
+
+  <!-- 6. Balanced glossy chocolate eyes (smaller highlight inset cleanly from rim) -->
+  <g>
+    <ellipse cx="59" cy="96" rx="6.8" ry="7.3" fill="#471e11"/>
+    <circle cx="57.4" cy="94.1" r="2" fill="#ffffff"/>
+    <ellipse cx="101" cy="97.5" rx="6.8" ry="7.3" fill="#471e11"/>
+    <circle cx="99.4" cy="95.6" r="2" fill="#ffffff"/>
+  </g>
+
+  <!-- 7. Small bean nose & neat :3 cat smile -->
+  <g>
+    <path d="M76.6 99.6 C76.6 98 83.4 98 83.4 99.6 C83.4 101.4 80 103.3 80 103.3 C80 103.3 76.6 101.4 76.6 99.6 Z" fill="#4c2113"/>
+    <path d="M80 102.6 V105.8" stroke="#4c2113" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M70.8 105.8 C72.5 110.2 78.8 110 80 105.6 C81.2 110 87.5 110.2 89.2 105.8" stroke="#4c2113" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 8. Two chubby cartoon cat paws with 3 plump rounded toes -->
+  <g stroke="#4e2112" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left paw -->
+    <path d="M30 135 C28.5 123.5 36.5 116 48 116 C59.5 116 67 124 65.5 135.5 C64.8 141 58.5 143 54.5 139.5 C52 144 44 144 41.5 139.5 C37.2 143 30.8 140.8 30 135 Z" fill="#ffffff" stroke-width="2.4"/>
+    <path d="M32.5 134.5 C34.5 138.5 38.8 138.8 41.5 136.8 C44.2 140.6 51.5 140.6 54.5 136.8 C57.2 138.8 61.5 138.5 63.2 134.5 C62.2 139.6 57.5 141 54.5 138.3 C51.5 142.2 44.2 142.2 41.5 138.3 C38.2 141 33.2 139.5 32.5 134.5 Z" fill="#e8ded7" stroke="none"/>
+    <path d="M41.5 139.5 C40.3 137 40.3 134 41.1 131.5" stroke-width="1.9"/>
+    <path d="M54.5 139.5 C55.7 137 55.7 134 54.9 131.5" stroke-width="1.9"/>
+
+    <!-- Right paw -->
+    <path d="M91.5 135.5 C90 124 97.5 116 109 116 C120.5 116 128.5 123.5 127 135 C126.2 140.8 119.8 143 115.5 139.5 C113 144 105 144 102.5 139.5 C98.5 143 92.2 141 91.5 135.5 Z" fill="#ffffff" stroke-width="2.4"/>
+    <path d="M93.8 134.5 C95.5 138.5 99.8 138.8 102.5 136.8 C105.5 140.6 112.8 140.6 115.5 136.8 C118.2 138.8 122.5 138.5 124.5 134.5 C123.8 139.5 118.8 141 115.5 138.3 C112.8 142.2 105.5 142.2 102.5 138.3 C99.5 141 94.8 139.6 93.8 134.5 Z" fill="#e8ded7" stroke="none"/>
+    <path d="M102.5 139.5 C101.3 137 101.3 134 102.1 131.5" stroke-width="1.9"/>
+    <path d="M115.5 139.5 C116.7 137 116.7 134 115.9 131.5" stroke-width="1.9"/>
+  </g>
+</svg>

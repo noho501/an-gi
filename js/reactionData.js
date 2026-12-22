@@ -12,7 +12,7 @@ export const REACTION_STATES = {
 
 export const REACTION_DATA = {
   [REACTION_STATES.WELCOME]: {
-    emojis: ['😊', '😄', '🤤', '🍜'],
+    emojis: ['mood-happy', 'mood-grin', 'mood-drool', 'mood-yummy-bowl', 'mood-ready'],
     messages: [
       'Hôm nay mình ăn gì đây?',
       'Chào bạn! Để mình giúp chọn món nhé.',
@@ -20,14 +20,14 @@ export const REACTION_DATA = {
       'Hy vọng hôm nay tìm được chân ái.',
       'Vuốt... à không, chọn món thôi nào!',
       'Mình đã sẵn sàng tìm món ngon.',
-      'Bụng đói không nên suy nghĩ nhiều 😆',
+      'Bụng đói không nên suy nghĩ nhiều!',
       'Chỉ mất vài giây thôi.',
       'Hãy để mình quyết định cùng bạn.',
       'Chọn món chưa bao giờ vui thế này.',
     ],
   },
   [REACTION_STATES.SEARCH_COMPLETED]: {
-    emojis: ['🤩', '😍', '😄', '🎉'],
+    emojis: ['mood-excited', 'mood-love', 'mood-grin', 'mood-celebrate'],
     messages: [
       'Tìm thấy {count} món phù hợp.',
       'Có khá nhiều món ngon đây.',
@@ -42,7 +42,7 @@ export const REACTION_DATA = {
     ],
   },
   [REACTION_STATES.REMAINING_GT_20]: {
-    emojis: ['😄', '🙂'],
+    emojis: ['mood-grin', 'mood-chill', 'mood-ready'],
     messages: [
       'Còn nhiều món lắm.',
       'Không cần vội.',
@@ -57,13 +57,13 @@ export const REACTION_DATA = {
     ],
   },
   [REACTION_STATES.REMAINING_20_TO_11]: {
-    emojis: ['😏', '🤔'],
+    emojis: ['mood-smirk', 'mood-thinking', 'mood-cheer'],
     messages: [
       'Đã loại được kha khá rồi.',
       'Sắp tới món ngon rồi.',
       'Cố thêm chút nữa.',
       'Có vẻ gu bạn khá đặc biệt.',
-      'Mình vẫn theo kịp 😄',
+      'Mình vẫn theo kịp nhé!',
       'Tiếp tục nhé.',
       'Món hợp gu sắp xuất hiện.',
       'Đừng nản.',
@@ -72,10 +72,10 @@ export const REACTION_DATA = {
     ],
   },
   [REACTION_STATES.REMAINING_10_TO_6]: {
-    emojis: ['😅', '😂'],
+    emojis: ['mood-nervous', 'mood-joy', 'mood-cheer'],
     messages: [
       'Chỉ còn vài món thôi.',
-      'Khó tính ghê nha 😆',
+      'Khó tính ghê nha!',
       'Mình bắt đầu hồi hộp rồi.',
       'Đừng làm khó mình nữa.',
       'Chọn đại cũng ngon mà.',
@@ -87,43 +87,43 @@ export const REACTION_DATA = {
     ],
   },
   [REACTION_STATES.REMAINING_5_TO_2]: {
-    emojis: ['😤', '😨', '😭'],
+    emojis: ['mood-determined', 'mood-worried', 'mood-crying', 'mood-sad'],
     messages: [
       'Chỉ còn vài món cuối.',
       'Sắp hết thật rồi đó.',
-      'Mình hết ý tưởng luôn 😭',
+      'Mình hết ý tưởng luôn rồi!',
       'Khó chiều quá nha.',
       'Chắc món tiếp theo sẽ hợp.',
       'Tin mình thêm lần nữa.',
       'Đừng bỏ cuộc.',
-      'Căng rồi 😅',
+      'Căng rồi nha!',
       'Mình bắt đầu lo rồi.',
       'Chọn lẹ không mình khóc đó.',
     ],
   },
   [REACTION_STATES.LAST_FOOD]: {
-    emojis: ['🤣', '💀', '😭'],
+    emojis: ['mood-rofl', 'mood-dead', 'mood-crying'],
     messages: [
       'Đây là món cuối cùng.',
-      'Không còn món nào nữa 😭',
+      'Không còn món nào nữa đâu!',
       'Hết thật rồi.',
       'Chắc phải tìm lại từ đầu thôi.',
       'Mình đã cố hết sức.',
       'Hy vọng bạn thích món này.',
       'Cơ hội cuối cùng.',
       'Tin mình lần cuối nha.',
-      'Chọn đi mà 😆',
+      'Chọn đi mà!',
       'Đừng từ chối nữa.',
     ],
   },
   [REACTION_STATES.EMPTY]: {
-    emojis: ['🤦', '😂', '😭'],
+    emojis: ['mood-facepalm', 'mood-sad', 'mood-crying'],
     messages: [
-      'Bạn từ chối hết luôn rồi 😭',
+      'Bạn từ chối hết luôn rồi!',
       'Hay mình tìm lại nha?',
       'Không sao, thử lại thôi.',
       'Hôm nay khó chọn ghê.',
-      'Chắc bụng chưa đói 😆',
+      'Chắc bụng chưa đói rồi!',
       'Làm lại từ đầu nhé.',
       'Đừng lo, vẫn còn nhiều món khác.',
       'Mình sẽ tìm lại.',
@@ -132,10 +132,10 @@ export const REACTION_DATA = {
     ],
   },
   [REACTION_STATES.SELECTED]: {
-    emojis: ['🥳', '🎉', '😍', '🤤'],
+    emojis: ['mood-victory', 'mood-celebrate', 'mood-love', 'mood-delicious', 'mood-spot-on', 'mood-drool'],
     messages: [
       'Quyết định tuyệt vời!',
-      'Chúc bạn ăn ngon miệng 😋',
+      'Chúc bạn ăn ngon miệng!',
       'Chốt đơn thành công!',
       'Món này đáng thử lắm.',
       'Mình cũng muốn ăn luôn.',

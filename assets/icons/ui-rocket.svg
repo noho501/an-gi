@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Bắt đầu">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 92 C26 96 22 104 24 106 C26 108 34 104 38 94" fill="#ffd44d"/>
+      <path d="M42 74 L28 78 L36 60 Z" fill="#ff7055"/>
+      <path d="M54 86 L50 100 L68 92 Z" fill="#ff7055"/>
+      <path d="M40 70 C52 44 76 24 102 22 C100 48 80 72 54 84 Z" fill="#fffaf2"/>
+      <path d="M84 26 C91 31 97 37 102 44 C103 36 103 28 102 22 C96 22 90 24 84 26 Z" fill="#ff7055"/>
+      <circle cx="72" cy="54" r="8.5" fill="#8ce0ff"/>
+    </g>
+</g>
+</svg>

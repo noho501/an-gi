@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Món nước">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 22 H102 M36 31 H102" stroke="#c77b47" stroke-width="3.8"/>
+      <path d="M45 31 V62 M52 31 V62 M59 31 V62" stroke="#ffbe3b" stroke-width="3.1"/>
+      <ellipse cx="64" cy="64" rx="42" ry="13" fill="#ffcf70"/>
+      <ellipse cx="78" cy="62" rx="8" ry="4.5" fill="#6cc26e"/>
+      <path d="M22 64 C23 93 40 108 64 108 C88 108 105 93 106 64 C94 70 34 70 22 64 Z" fill="#ff7055"/>
+      <path d="M34 79 C48 84 80 84 94 79" stroke="#ffe2cf" stroke-width="2.1"/>
+      <path d="M46 107 H82 C82 112 78 115 73 115 H55 C50 115 46 112 46 107 Z" fill="#e65b42"/>
+    </g>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Nướng ăn vặt">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 84 C21 47 44 34 64 34 C84 34 107 47 110 84 Z" fill="#ffd44d"/>
+      <path d="M26 73 C36 62 47 70 57 62 C67 54 79 68 91 60 C98 56 102 62 104 71" stroke="#6cc26e" stroke-width="4.6"/>
+      <circle cx="51" cy="69" r="5" fill="#ff7055" stroke="none"/>
+      <circle cx="76" cy="68" r="5" fill="#ff7055" stroke="none"/>
+      <path d="M18 84 C23 70 44 66 64 66 C84 66 105 70 110 84 C105 95 86 99 64 99 C42 99 23 95 18 84 Z" fill="#f5b449"/>
+    </g>
+</g>
+</svg>

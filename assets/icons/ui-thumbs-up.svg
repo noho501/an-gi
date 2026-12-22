@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chốt">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="58" width="22" height="46" rx="9" fill="#ff7055"/>
+      <path d="M42 62 L56 30 C59 23 68 24 68 33 V52 H92 C100 52 105 58 103 66 L97 94 C95 101 89 104 82 104 H42 Z" fill="#ffd8b8"/>
+    </g>
+</g>
+</svg>

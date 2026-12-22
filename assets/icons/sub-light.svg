@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Nhẹ bụng">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 28 C49 23 55 18 52 13 M68 25 C65 20 71 15 68 10" stroke="#f09c67" stroke-width="2.1"/>
+      <path d="M90 28 L76 60" stroke-width="5.4"/>
+      <path d="M90 28 L76 60" stroke="#eef2f6" stroke-width="2.5"/>
+      <ellipse cx="64" cy="62" rx="40" ry="13" fill="#fff1d6"/>
+      <circle cx="52" cy="61" r="3.6" fill="#6cc26e" stroke="none"/>
+      <circle cx="64" cy="64" r="3.6" fill="#ff9478" stroke="none"/>
+      <circle cx="74" cy="60" r="3" fill="#ffd44d" stroke="none"/>
+      <path d="M24 62 C25 91 41 107 64 107 C87 107 103 91 104 62 C92 68 36 68 24 62 Z" fill="#a8d8a2"/>
+      <path d="M47 106 H81 C81 111 77 114 72 114 H56 C51 114 47 111 47 106 Z" fill="#82bd7d"/>
+    </g>
+</g>
+</svg>

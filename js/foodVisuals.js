@@ -1,104 +1,122 @@
+import { getCategoryArtworkSvg } from './icons.js';
+
 const CATEGORY_VISUALS = {
-  'Ăn no': { emoji: '🍜', start: '#ff8a65', end: '#ff7043' },
-  'Ăn nhẹ': { emoji: '🥪', start: '#4fc3f7', end: '#26a69a' },
-  'Ăn vặt': { emoji: '🍟', start: '#f6d365', end: '#fda085' },
-  'Đồ uống': { emoji: '🥤', start: '#9575cd', end: '#5c6bc0' },
+  'Ăn no': { bg: '#ffe9d6', pattern: '#ffd4b5', accent: '#ff7055', ink: '#65301e' },
+  'Ăn nhẹ': { bg: '#e9f5e6', pattern: '#cde8c6', accent: '#4ca871', ink: '#2d4d3a' },
+  'Ăn vặt': { bg: '#fff2cc', pattern: '#ffe099', accent: '#f08c2e', ink: '#653c16' },
+  'Đồ uống': { bg: '#fce8ef', pattern: '#f7cadb', accent: '#e0638c', ink: '#63283d' },
 };
 
-const imageCache = new Map();
+const fallbackCache = new Map();
 const imagePromiseCache = new Map();
+
+export function hasRealFoodImage(food) {
+  return Boolean(food && typeof food.image === 'string' && food.image.trim().length > 0);
+}
+
+export function normalizeFoodImageSrc(imagePath) {
+  const value = String(imagePath || '').trim();
+  if (!value) return '';
+  if (/^(data:|https?:\/\/|\.\/|\/)/i.test(value)) {
+    return value;
+  }
+  return `./${value}`;
+}
+
+export function getFoodFallbackImage(food) {
+  if (!food) return '';
+
+  const cacheKey = `${food.id ?? ''}:${food.name ?? ''}:${food.category ?? ''}:${food.style ?? ''}`;
+  if (!fallbackCache.has(cacheKey)) {
+    fallbackCache.set(cacheKey, createIllustration(food));
+  }
+
+  return fallbackCache.get(cacheKey);
+}
 
 export function getFoodImage(food) {
   if (!food) return '';
-
-  if (!imageCache.has(food.id)) {
-    imageCache.set(food.id, createIllustration(food));
+  if (hasRealFoodImage(food)) {
+    return normalizeFoodImageSrc(food.image);
   }
+  return getFoodFallbackImage(food);
+}
 
-  return imageCache.get(food.id);
+export function applyFoodImageFallback(img, food) {
+  if (!img || !food) return;
+  if (img.dataset.fallbackApplied === '1') return;
+
+  img.dataset.fallbackApplied = '1';
+  img.src = getFoodFallbackImage(food);
+  img.closest('.card-media')?.classList.remove('is-loading');
 }
 
 export function preloadFoodImages(foods) {
+  if (!Array.isArray(foods) || typeof Image === 'undefined') {
+    return Promise.resolve([]);
+  }
   return Promise.all(foods.filter(Boolean).map((food) => loadFoodImage(food)));
 }
 
 export function loadFoodImage(food) {
-  if (!food) return Promise.resolve('');
+  if (!food || typeof Image === 'undefined') return Promise.resolve('');
 
-  if (!imagePromiseCache.has(food.id)) {
-    const src = getFoodImage(food);
-    const image = new Image();
-    image.decoding = 'async';
-    image.loading = 'eager';
-    image.src = src;
-
-    const ready = (typeof image.decode === 'function' ? image.decode().catch(() => undefined) : Promise.resolve())
-      .then(() => src);
-
-    imagePromiseCache.set(food.id, ready);
+  const src = getFoodImage(food);
+  if (!hasRealFoodImage(food)) {
+    return Promise.resolve(src);
   }
 
-  return imagePromiseCache.get(food.id);
+  if (!imagePromiseCache.has(src)) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = src;
+
+    const ready = (typeof image.decode === 'function'
+      ? image.decode().catch(() => undefined)
+      : new Promise((resolve) => {
+          image.onload = () => resolve();
+          image.onerror = () => resolve();
+        })
+    ).then(() => src);
+
+    imagePromiseCache.set(src, ready);
+  }
+
+  return imagePromiseCache.get(src);
 }
 
 function createIllustration(food) {
   const visual = CATEGORY_VISUALS[food.category] || CATEGORY_VISUALS['Ăn no'];
-  const lines = wrapText(food.name, 14, 2);
-  const longestLine = Math.max(...lines.map((line) => line.length), 1);
-  const titleFontSize = longestLine > 12 ? 54 : longestLine > 10 ? 62 : 70;
-  const style = escapeHtml(food.style);
-  const category = escapeHtml(food.category);
-  const pillWidth = Math.min(468, Math.max(190, String(food.style || '').length * 18 + 72));
+  const artwork = getCategoryArtworkSvg(food.category, food.style);
+
   const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="${escapeHtml(food.name)}">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="${escapeHtml(food.name)}">
       <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${visual.start}" />
-          <stop offset="100%" stop-color="${visual.end}" />
-        </linearGradient>
+        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="4" fill="${visual.pattern}" opacity="0.72" />
+        </pattern>
       </defs>
-      <rect width="600" height="900" rx="48" fill="url(#bg)" />
-      <circle cx="495" cy="116" r="82" fill="rgba(255,255,255,0.14)" />
-      <circle cx="116" cy="170" r="54" fill="rgba(255,255,255,0.12)" />
-      <text x="66" y="176" font-size="100">${visual.emoji}</text>
-      <text x="66" y="576" font-size="${titleFontSize}" font-weight="800" fill="#fff" font-family="system-ui, sans-serif">${escapeHtml(lines[0] || food.name)}</text>
-      ${lines[1] ? `<text x="66" y="${576 + Math.round(titleFontSize * 1.18)}" font-size="${titleFontSize}" font-weight="800" fill="#fff" font-family="system-ui, sans-serif">${escapeHtml(lines[1])}</text>` : ''}
-      <rect x="66" y="720" width="${pillWidth}" height="58" rx="29" fill="rgba(255,255,255,0.2)" />
-      <text x="94" y="758" font-size="28" font-weight="700" fill="#fff" font-family="system-ui, sans-serif">${style}</text>
-      <text x="66" y="826" font-size="30" fill="rgba(255,255,255,0.88)" font-family="system-ui, sans-serif">${category}</text>
+      <rect width="800" height="600" fill="${visual.bg}" />
+      <rect width="800" height="600" fill="url(#dots)" />
+
+      <!-- Centered warm cream dish emblem (safe for both 4:3 and 1:1 crops) -->
+      <circle cx="400" cy="312" r="196" fill="#fffaf2" stroke="${visual.accent}" stroke-width="7" stroke-dasharray="16 11" />
+      <circle cx="400" cy="312" r="172" fill="#fffaf2" />
+      <g transform="translate(266 178) scale(1.05)">
+        ${artwork}
+      </g>
+
+      <!-- Cute hand-drawn heart & sparkle rays -->
+      <path d="M214 148C214 148 184 128 184 109C184 99 192 92 201 92C207 92 212 96 214 101C216 96 221 92 227 92C236 92 244 99 244 109C244 128 214 148 214 148Z" fill="none" stroke="${visual.accent}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M136 206L164 220M124 252L154 256M138 298L166 290" stroke="${visual.accent}" stroke-width="8" stroke-linecap="round" opacity="0.8" />
+
+      <!-- Subtle sparkle accent bottom-right -->
+      <path d="M642 446V482M624 464H660" stroke="${visual.accent}" stroke-width="8" stroke-linecap="round" opacity="0.7" />
+      <circle cx="678" cy="414" r="9" fill="${visual.accent}" opacity="0.55" />
     </svg>
   `;
 
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function wrapText(text, maxLength, maxLines) {
-  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-  const lines = [];
-  let current = '';
-
-  for (let i = 0; i < words.length; i += 1) {
-    const word = words[i];
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxLength) {
-      current = candidate;
-      continue;
-    }
-
-    if (current) {
-      lines.push(current);
-      if (lines.length === maxLines) {
-        lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, Math.max(1, maxLength - 1))}…`;
-        return lines;
-      }
-    }
-    current = word;
-  }
-
-  if (current) {
-    lines.push(current.length > maxLength ? `${current.slice(0, Math.max(1, maxLength - 1))}…` : current);
-  }
-  return lines.slice(0, maxLines);
 }
 
 export function escapeHtml(value) {

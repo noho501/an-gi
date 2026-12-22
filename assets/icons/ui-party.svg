@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chúc mừng">
+  <defs>
+    <clipPath id="ui-party-cone">
+      <path d="M40 216 L104 94 L162 152 Z"/>
+    </clipPath>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g clip-path="url(#ui-party-cone)">
+      <path d="M40 216 L104 94 L162 152 Z" fill="#ffd44d"/>
+      <path d="M74 114 L144 184 M54 152 L114 212" stroke="#ff6b57" stroke-width="14"/>
+    </g>
+    <path d="M40 216 L104 94 L162 152 Z" stroke="#4e2112" stroke-width="4.4"/>
+    <ellipse cx="133" cy="123" rx="13" ry="38" fill="#9c428c" stroke="#4e2112" stroke-width="4.2" transform="rotate(-45 133 123)"/>
+    <path d="M150 92 C164 76 184 74 198 86" stroke="#ff6b57" stroke-width="7"/>
+    <path d="M132 68 C142 46 160 36 178 40" stroke="#5cc4ff" stroke-width="7"/>
+    <path d="M174 128 C192 124 210 132 220 146" stroke="#63bf73" stroke-width="7"/>
+    <path d="M196 54 L212 42" stroke="#ff9f43" stroke-width="7"/>
+    <circle cx="212" cy="106" r="8" fill="#ffd44d" stroke="#d4891c" stroke-width="3.2"/>
+    <circle cx="114" cy="48" r="7" fill="#ff6b57"/>
+    <circle cx="192" cy="176" r="7.5" fill="#8b6eff"/>
+  </g>
+</svg>

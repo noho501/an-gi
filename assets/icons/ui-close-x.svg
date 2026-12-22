@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Đóng">
+  <g stroke="#4e2112" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 58 C82 52 92 52 98 58 L128 88 L158 58 C164 52 174 52 180 58 L198 76 C204 82 204 92 198 98 L168 128 L198 158 C204 164 204 174 198 180 L180 198 C174 204 164 204 158 198 L128 168 L98 198 C92 204 82 204 76 198 L58 180 C52 174 52 164 58 158 L88 128 L58 98 C52 92 52 82 58 76 Z" fill="#ff7055"/>
+    <path d="M84 72 L116 104 M172 72 L144 100" stroke="#ffc4b8" stroke-width="4" fill="none"/>
+  </g>
+</svg>

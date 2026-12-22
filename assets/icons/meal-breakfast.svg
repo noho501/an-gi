@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Bữa sáng">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 92 L114 112" stroke-width="7.4"/>
+      <path d="M92 92 L114 112" stroke="#7d5547" stroke-width="3.8"/>
+      <circle cx="58" cy="60" r="42" fill="#7d5547"/>
+      <circle cx="58" cy="60" r="35" fill="#9a6f5e" stroke="none"/>
+      <path d="M56 32 C69 30 84 40 85 55 C86 70 76 85 59 86 C42 87 30 75 31 60 C32 45 43 34 56 32 Z" fill="#ffffff"/>
+      <circle cx="58" cy="59" r="13.5" fill="#ffbe3b"/>
+      <path d="M52 54 C54 51.5 57.5 50.5 60.5 51.5" stroke="#fff6d6" stroke-width="2.1"/>
+    </g>
+</g>
+</svg>

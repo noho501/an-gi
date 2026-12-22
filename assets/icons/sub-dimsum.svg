@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Dimsum">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 82 C20 50 40 34 64 34 C88 34 108 50 108 82 C108 92 94 98 64 98 C34 98 20 92 20 82 Z" fill="#fff7e8"/>
+      <path d="M28 83 C40 91 88 91 100 83 C95 93 80 96 64 96 C48 96 33 93 28 83 Z" fill="#ecd8be" stroke="none"/>
+      <path d="M22 76 C24 58 34 46 44 43 C47 47 50 51 53 54 M44 43 C50 39 57 37 64 37 C64 43 64 48 64 52 M64 37 C71 37 78 39 84 43 C81 47 78 51 75 54 M84 43 C94 46 104 58 106 76" stroke="#d9b48a" stroke-width="2.1"/>
+      <path d="M32 62 C36 64 41 66 45 68 M96 62 C92 64 87 66 83 68" stroke="#d9b48a" stroke-width="1.9"/>
+    </g>
+</g>
+</svg>

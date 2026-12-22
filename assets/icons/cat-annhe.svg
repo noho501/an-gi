@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Ăn nhẹ">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="79" width="88" height="22" rx="10" fill="#f3b768"/>
+      <rect x="24" y="82" width="80" height="14" rx="7" fill="#fff6e6" stroke="none"/>
+      <path d="M24 72 H104 C106 72 107 79 102 81 H26 C21 79 22 72 24 72 Z" fill="#ff7055"/>
+      <path d="M22 63 H106 L98 75 L76 69 L54 76 L32 69 Z" fill="#ffd44d"/>
+      <path d="M18 59 C25 53 33 64 41 58 C49 52 57 64 65 58 C73 52 81 64 89 58 C97 53 104 58 110 60 C110 66 104 68 96 67 C85 68 43 68 24 67 C18 66 17 62 18 59 Z" fill="#6cc26e"/>
+      <path d="M22 44 C22 33 32 28 46 28 H82 C96 28 106 33 106 44 V54 C106 58 102 61 96 61 H32 C26 61 22 58 22 54 Z" fill="#f3b768"/>
+      <path d="M27 45 C27 37 35 33 47 33 H81 C93 33 101 37 101 45 V52 C101 55 98 57 93 57 H35 C30 57 27 55 27 52 Z" fill="#fff8ec" stroke="none"/>
+    </g>
+</g>
+</svg>

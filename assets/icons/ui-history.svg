@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Lịch sử">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="64" cy="64" r="44" fill="#fffaf2"/>
+      <circle cx="64" cy="64" r="35" fill="#ffe8d6" stroke="none"/>
+      <path d="M64 40 V64 L80 74" stroke-width="3.8"/>
+      <circle cx="64" cy="64" r="3.8" fill="#ff7055"/>
+    </g>
+</g>
+</svg>

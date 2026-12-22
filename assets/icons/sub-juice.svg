@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Nước ép">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M76 16 L68 46" stroke="#ff7055" stroke-width="4.4"/>
+      <circle cx="42" cy="44" r="13" fill="#ff9754"/>
+      <path d="M36 44 H92 L85 109 C84 113 80 116 76 116 H52 C48 116 44 113 43 109 Z" fill="#ff8f6b"/>
+      <ellipse cx="64" cy="44" rx="28" ry="6" fill="#ffd4b5"/>
+    </g>
+</g>
+</svg>

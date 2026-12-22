@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Lẩu">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 28 C45 22 51 17 48 12 M64 24 C61 18 67 13 64 8 M80 28 C77 22 83 17 80 12" stroke="#f09c67" stroke-width="2.2"/>
+      <path d="M17 62 C17 57 22 56 26 58 M111 62 C111 57 106 56 102 58" stroke-width="3.8"/>
+      <ellipse cx="64" cy="58" rx="38" ry="13" fill="#ff7055"/>
+      <circle cx="50" cy="56" r="5.5" fill="#ffd44d"/>
+      <ellipse cx="66" cy="55" rx="7.5" ry="4" fill="#6cc26e"/>
+      <circle cx="79" cy="57" r="5" fill="#fffaf2"/>
+      <path d="M26 58 V84 C26 100 42 108 64 108 C86 108 102 100 102 84 V58 C90 64 38 64 26 58 Z" fill="#7d5547"/>
+      <path d="M42 113 H86" stroke="#ff7055" stroke-width="3.8"/>
+    </g>
+</g>
+</svg>

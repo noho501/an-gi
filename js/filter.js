@@ -6,12 +6,12 @@ const QUESTION_FLOW = {
       id: 'subcategory',
       title: 'Bạn đang thèm gì?',
       options: [
-        { id: 'rice', label: '🍚 Cơm' },
-        { id: 'broth', label: '🍜 Món nước' },
-        { id: 'noodle', label: '🍝 Mì' },
-        { id: 'grilled', label: '🔥 Nướng' },
-        { id: 'hotpot', label: '🍲 Lẩu' },
-        { id: 'any', label: '🥘 Gì cũng được' },
+        { id: 'rice', icon: 'sub-rice', label: 'Cơm' },
+        { id: 'broth', icon: 'sub-broth', label: 'Món nước' },
+        { id: 'noodle', icon: 'sub-noodle', label: 'Mì' },
+        { id: 'grilled', icon: 'sub-grilled', label: 'Nướng' },
+        { id: 'hotpot', icon: 'sub-hotpot', label: 'Lẩu' },
+        { id: 'any', icon: 'sub-any-meal', label: 'Gì cũng được' },
       ],
     },
   ],
@@ -20,11 +20,11 @@ const QUESTION_FLOW = {
       id: 'subcategory',
       title: 'Bạn muốn gì?',
       options: [
-        { id: 'healthy', label: '🥗 Healthy' },
-        { id: 'bread', label: '🥖 Bánh' },
-        { id: 'light', label: '🍜 Nhẹ bụng' },
-        { id: 'dimsum', label: '🥟 Dimsum' },
-        { id: 'any', label: '🎲 Gì cũng được' },
+        { id: 'healthy', icon: 'sub-healthy', label: 'Healthy' },
+        { id: 'bread', icon: 'sub-bread', label: 'Bánh' },
+        { id: 'light', icon: 'sub-light', label: 'Nhẹ bụng' },
+        { id: 'dimsum', icon: 'sub-dimsum', label: 'Dimsum' },
+        { id: 'any', icon: 'ui-dice', label: 'Gì cũng được' },
       ],
     },
   ],
@@ -33,12 +33,12 @@ const QUESTION_FLOW = {
       id: 'subcategory',
       title: 'Bạn thích kiểu nào?',
       options: [
-        { id: 'fried', label: '🍢 Chiên' },
-        { id: 'grilled', label: '🌮 Nướng' },
-        { id: 'sweet', label: '🍡 Ngọt' },
-        { id: 'spicy', label: '🌶 Cay' },
-        { id: 'mixed', label: '🥗 Trộn / Cuốn' },
-        { id: 'any', label: '🎲 Gì cũng được' },
+        { id: 'fried', icon: 'sub-fried', label: 'Chiên' },
+        { id: 'grilled', icon: 'sub-grilled-snack', label: 'Nướng' },
+        { id: 'sweet', icon: 'sub-sweet', label: 'Ngọt' },
+        { id: 'spicy', icon: 'sub-spicy', label: 'Cay' },
+        { id: 'mixed', icon: 'sub-mixed', label: 'Trộn / Cuốn' },
+        { id: 'any', icon: 'ui-dice', label: 'Gì cũng được' },
       ],
     },
   ],
@@ -47,12 +47,12 @@ const QUESTION_FLOW = {
       id: 'subcategory',
       title: 'Bạn muốn uống gì?',
       options: [
-        { id: 'coffee', label: '☕ Coffee' },
-        { id: 'milkTea', label: '🧋 Trà sữa' },
-        { id: 'refresh', label: '🥤 Giải khát' },
-        { id: 'smoothie', label: '🥭 Sinh tố' },
-        { id: 'juice', label: '🍹 Nước ép' },
-        { id: 'any', label: '🎲 Gì cũng được' },
+        { id: 'coffee', icon: 'sub-coffee', label: 'Coffee' },
+        { id: 'milkTea', icon: 'sub-milk-tea', label: 'Trà sữa' },
+        { id: 'refresh', icon: 'sub-refresh', label: 'Giải khát' },
+        { id: 'smoothie', icon: 'sub-smoothie', label: 'Sinh tố' },
+        { id: 'juice', icon: 'sub-juice', label: 'Nước ép' },
+        { id: 'any', icon: 'ui-dice', label: 'Gì cũng được' },
       ],
     },
   ],
@@ -64,9 +64,9 @@ export function getQuestionsForCategory(category) {
   return QUESTION_FLOW[category] || [];
 }
 
-function getAnswerLabel(category, questionId, optionId) {
+function getAnswerOption(category, questionId, optionId) {
   const question = getQuestionsForCategory(category).find((entry) => entry.id === questionId);
-  return question?.options.find((option) => option.id === optionId)?.label || '';
+  return question?.options.find((option) => option.id === optionId) || null;
 }
 
 export function getAnswerSummary(category, answers = {}) {
@@ -74,11 +74,13 @@ export function getAnswerSummary(category, answers = {}) {
     .map((question) => {
       const optionId = answers[question.id];
       if (!optionId || optionId === 'any') return null;
+      const option = getAnswerOption(category, question.id, optionId);
 
       return {
         questionId: question.id,
         optionId,
-        label: getAnswerLabel(category, question.id, optionId),
+        icon: option?.icon || '',
+        label: option?.label || '',
       };
     })
     .filter(Boolean);

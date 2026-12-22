@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Trà sữa">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 14 L66 42" stroke="#e0638c" stroke-width="6.2"/>
+      <path d="M36 44 H92 L84 109 C83 113 79 116 75 116 H53 C49 116 45 113 44 109 Z" fill="#f3c596"/>
+      <rect x="30" y="38" width="68" height="10" rx="5" fill="#fffaf2"/>
+      <circle cx="52" cy="96" r="5.2" fill="#4e2112" stroke="none"/>
+      <circle cx="65" cy="103" r="5.2" fill="#4e2112" stroke="none"/>
+      <circle cx="77" cy="95" r="5.2" fill="#4e2112" stroke="none"/>
+      <circle cx="63" cy="86" r="4.8" fill="#4e2112" stroke="none"/>
+    </g>
+</g>
+</svg>

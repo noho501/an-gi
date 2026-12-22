@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Buồn rầu">
+<defs>
+      <clipPath id="hc-sad">
+        <path d="M55 124 C50 103 56 78 70 74 C82 71 96 80 105 88 C120 82 139 82 155 88 C165 80 178 72 191 76 C204 79 208 103 202 125 C212 137 216 150 214 165 C211 184 189 198 128 198 C67 198 45 184 42 165 C40 150 44 137 55 124 Z"/>
+      </clipPath>
+      <clipPath id="ht-sad">
+        <path d="M99 92 L102 66 C85 64 76 54 79 40 C82 27 96 22 110 27 C118 14 137 10 151 20 C158 24 162 30 163 36 C177 35 188 44 186 58 C184 68 174 75 160 74 L157 94 Z"/>
+      </clipPath>
+      <radialGradient id="bl-sad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffb0b4" stop-opacity="0.72"/>
+        <stop offset="68%" stop-color="#ffbbbe" stop-opacity="0.36"/>
+        <stop offset="100%" stop-color="#ffbbbe" stop-opacity="0"/>
+      </radialGradient>
+      
+    </defs>
+  
+    
+    <path d="M184 236 C208 240 226 228 224 212 C222 198 208 196 200 206 C196 212 200 220 186 220" fill="#ffc26c" stroke="#4e2112" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <g stroke="#4e2112" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Orange cat torso/shoulders -->
+      <path d="M80 188 C70 206 66 226 66 242 H190 C190 226 186 206 176 188 Z" fill="#ffc26c" stroke-width="4.4"/>
+      
+      <!-- Centered white belly dome -->
+      <path d="M88 242 C88 214 102 196 128 196 C154 196 168 214 168 242 Z" fill="#ffffff" stroke-width="3.8"/>
+      <path d="M90 236 C104 240 152 240 166 236 L167 242 H89 Z" fill="#ebe2db" stroke="none"/>
+      <!-- Coral-pink pawprint on chest -->
+      <g fill="#ff8478" stroke="none">
+        <ellipse cx="128" cy="231" rx="7" ry="5"/>
+        <circle cx="119" cy="224" r="2.9"/>
+        <circle cx="128" cy="221" r="2.9"/>
+        <circle cx="137" cy="224" r="2.9"/>
+      </g>
+      
+      <!-- Red neckerchief -->
+      <path d="M78 188 C96 200 160 200 178 188 L174 200 C156 210 100 210 82 200 Z" fill="#f26b54" stroke-width="4.1"/>
+      <path d="M117 201 C116 211 122 217 128 217 C134 217 140 211 139 201 Z" fill="#f26b54" stroke-width="4.1"/>
+    </g>
+  
+    
+    <g>
+      <g clip-path="url(#ht-sad)">
+        <rect x="68" y="8" width="124" height="88" fill="#e5dcd6"/>
+        <path d="M96 62 C116 57 142 57 162 64 L158 94 H94 Z" fill="#ffffff"/>
+        <path d="M140 61 C150 62 158 64 164 66 L158 94 H142 C144 82 144 70 140 61 Z" fill="#e3dad3" opacity="0.82"/>
+        <path d="M96 61 C118 55 142 56 163 64 L162 73 C140 65 118 64 98 69 Z" fill="#dcd3cc"/>
+        <ellipse cx="102" cy="42" rx="23" ry="18" fill="#ffffff"/>
+        <ellipse cx="162" cy="50" rx="22" ry="16" fill="#ffffff"/>
+        <ellipse cx="133" cy="35" rx="26" ry="21" fill="#ffffff"/>
+        <path d="M84 41 C86 28 99 24 112 29 C120 16 138 13 150 22 C157 26 160 32 162 38 C174 37 183 45 181 54 C172 58 161 58 152 54 C143 60 125 60 114 54 C103 58 90 55 84 41 Z" fill="#ffffff"/>
+      </g>
+      <path d="M101 86 L102 66 C85 64 76 54 79 40 C82 27 96 22 110 27 C118 14 137 10 151 20 C158 24 162 30 163 36 C177 35 188 44 186 58 C184 68 174 75 160 74 L156 88" stroke="#4e2112" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M102 66 C104 64 107 63 109 62" stroke="#4e2112" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M160 74 C158 72 156 71 154 70" stroke="#4e2112" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+  
+    <g clip-path="url(#hc-sad)">
+      <rect x="32" y="64" width="192" height="144" fill="#ffc26c"/>
+      <!-- Short tapered rounded-tip cheek tabby marks -->
+      <path d="M44 134 C50 132 57 134 60 136 C62 137 61 139 60 140 C56 141 50 140 44 139 Z" fill="#ef933e" opacity="0.72"/>
+      <path d="M212 136 C206 134 199 136 196 138 C194 139 195 141 196 142 C200 143 206 142 212 141 Z" fill="#ef933e" opacity="0.72"/>
+
+      <!-- 3 tapered rounded-tip forehead tabby stripes -->
+      <path d="M105 83 H115 C115 92 114 99 112 102 C111 104 109 104 108 102 C106 99 105 92 105 83 Z" fill="#ee923e"/>
+      <path d="M123 81 H133 C133 90 132 96 130 100 C129 102 127 102 126 100 C124 96 123 90 123 81 Z" fill="#ee923e"/>
+      <path d="M141 83 H151 C151 92 150 100 148 103 C147 105 145 105 144 103 C142 100 141 92 141 83 Z" fill="#ee923e"/>
+
+      <!-- Soft coral inner ears -->
+      <path d="M63 118 C62 102 65 88 74 86 C83 85 92 94 97 102 C85 105 72 111 63 118 Z" fill="#ff9c90"/>
+      <path d="M65 100 C66 91 71 86 77 86 C83 88 91 94 96 102 C86 99 74 99 65 100 Z" fill="#e97b71"/>
+
+      <path d="M194 119 C196 103 192 89 184 88 C174 86 166 95 160 103 C172 106 185 112 194 119 Z" fill="#ff9c90"/>
+      <path d="M192 101 C191 92 186 88 180 88 C174 89 166 95 162 103 C172 100 184 100 192 101 Z" fill="#e97b71"/>
+
+      <!-- Smooth rounded-peak white face mask -->
+      <path d="M36 152 C60 146 80 140 98 129 C112 120 120 110 128 106 C136 110 144 120 158 129 C176 140 196 147 220 154 L224 204 H32 Z" fill="#ffffff"/>
+      <path d="M46 174 C56 188 84 194 128 194 C172 194 200 188 210 174 L214 204 H42 Z" fill="#ebe2db" opacity="0.65"/>
+    </g>
+
+    <!-- Outer head contour (slimmer, crisp like mascot-chef.svg) -->
+    <path d="M55 124 C50 103 56 78 70 74 C82 71 96 80 105 88 C120 82 139 82 155 88 C165 80 178 72 191 76 C204 79 208 103 202 125 C212 137 216 150 214 165 C211 184 189 198 128 198 C67 198 45 184 42 165 C40 150 44 137 55 124 Z" stroke="#4e2112" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Authentic 2 whiskers each side -->
+    <g fill="#4e2112">
+      <path d="M43 151 L37 152 C35 153 35 155 37 156 L43 156 Z"/>
+      <path d="M61 160 L37 164 C36 165 36 167 38 167 L44 166 L61 161 Z"/>
+      <path d="M213 152 L219 154 C221 154 221 157 219 157 L213 158 Z"/>
+      <path d="M195 161 L219 166 C220 166 220 168 218 168 L212 168 L195 162 Z"/>
+    </g>
+
+    <ellipse cx="67" cy="155" rx="16.5" ry="9.8" fill="url(#bl-sad)"/><ellipse cx="189" cy="156" rx="16.5" ry="9.8" fill="url(#bl-sad)"/>
+    
+  <g>
+    <path d="M74 140 C83 145 96 145 104 140 C102 156 76 156 74 140 Z" fill="#4e2112"/>
+    <path d="M71 139 C81 145 97 145 106 139" stroke="#4e2112" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <path d="M152 140 C160 145 173 145 182 140 C180 156 154 156 152 140 Z" fill="#4e2112"/>
+    <path d="M150 139 C159 145 175 145 185 139" stroke="#4e2112" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+
+    
+    <path d="M118 172 C124 165 132 165 138 172" stroke="#4e2112" stroke-width="4.3" stroke-linecap="round"/>
+    
+  
+    
+    <path d="M188 74 V116 M202 66 V112 M216 78 V108" stroke="#5678a8" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Ăn vặt">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="33" y="24" width="12" height="44" rx="5.5" fill="#ffd44d" transform="rotate(-9 39 46)"/>
+      <rect x="48" y="17" width="12" height="50" rx="5.5" fill="#ffbe3b" transform="rotate(-3 54 42)"/>
+      <rect x="64" y="16" width="12" height="52" rx="5.5" fill="#ffd44d" transform="rotate(3 70 42)"/>
+      <rect x="80" y="23" width="12" height="45" rx="5.5" fill="#ffbe3b" transform="rotate(10 86 45)"/>
+      <path d="M25 56 C38 66 90 66 103 56 L93 108 C92 113 87 116 82 116 H46 C41 116 36 113 35 108 Z" fill="#ff7055"/>
+      <circle cx="64" cy="88" r="10.5" fill="#ffe8c9"/>
+    </g>
+</g>
+</svg>

@@ -21,12 +21,12 @@ export class ReactionEngine {
     if (!pack) {
       return {
         state,
-        emoji: '🙂',
+        emoji: 'mood-chill',
         message: '',
       };
     }
 
-    const emoji = this.pickRandom(pack.emojis) || '🙂';
+    const emoji = this.pickRandom(pack.emojis) || 'mood-chill';
     const previousStateMessage = this.lastMessageByState.get(state) || '';
     let messageTemplate = this.pickRandom(pack.messages) || '';
 
