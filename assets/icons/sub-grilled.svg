@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Nướng">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 16 C75 31 94 46 94 72 C94 94 80 110 64 110 C48 110 34 94 34 72 C34 55 43 44 48 36 C49 45 54 49 56 49 C53 36 57 25 64 16 Z" fill="#ff7055"/>
+      <path d="M64 46 C72 58 80 68 80 82 C80 95 72 104 64 104 C56 104 48 95 48 82 C48 70 56 58 64 46 Z" fill="#ffd44d"/>
+      <path d="M64 72 C68 78 71 84 71 90 C71 96 68 100 64 100 C60 100 57 96 57 90 C57 84 60 78 64 72 Z" fill="#fff6d6" stroke="none"/>
+    </g>
+</g>
+</svg>

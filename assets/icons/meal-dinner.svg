@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Bữa tối">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 22 C54 21 32 44 34 73 C36 99 61 112 87 102 C69 100 58 86 59 67 C60 48 69 31 84 22 Z" fill="#ffd44d"/>
+      <path d="M94 34 C95 39 97 41 102 42 C97 43 95 45 94 50 C93 45 91 43 86 42 C91 41 93 39 94 34 Z" fill="#ffd84d" stroke="#d4891c" stroke-width="1.5"/>
+      <path d="M83 61 C83.6 64 85 65.4 88 66 C85 66.6 83.6 68 83 71 C82.4 68 81 66.6 78 66 C81 65.4 82.4 64 83 61 Z" fill="#ffd84d" stroke="#d4891c" stroke-width="1.4"/>
+    </g>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chưa có món">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="64" cy="64" r="36" fill="#fffaf2"/>
+      <circle cx="64" cy="64" r="24" fill="#ffe8d6" stroke="#e5bfa6" stroke-width="1.9"/>
+      <path d="M18 32 V96 M13 32 V52 C13 56 23 56 23 52 V32" stroke-width="2.4"/>
+      <path d="M110 56 V96" stroke-width="2.6"/>
+      <ellipse cx="110" cy="43" rx="6.5" ry="12" fill="#eef2f6"/>
+    </g>
+</g>
+</svg>

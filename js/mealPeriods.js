@@ -15,7 +15,7 @@ function buildTimeLabel(start, end) {
 export const MEAL_PERIODS = [
   {
     id: 'breakfast',
-    icon: '🍳',
+    icon: 'meal-breakfast',
     label: 'Bữa sáng',
     shortLabel: 'Sáng',
     start: 5 * 60,      // 05:00
@@ -25,7 +25,7 @@ export const MEAL_PERIODS = [
   },
   {
     id: 'lunch',
-    icon: '☀️',
+    icon: 'meal-lunch',
     label: 'Bữa trưa',
     shortLabel: 'Trưa',
     start: 11 * 60,     // 11:00
@@ -35,7 +35,7 @@ export const MEAL_PERIODS = [
   },
   {
     id: 'dinner',
-    icon: '🌙',
+    icon: 'meal-dinner',
     label: 'Bữa tối',
     shortLabel: 'Tối',
     start: 16 * 60,     // 16:00
@@ -45,7 +45,7 @@ export const MEAL_PERIODS = [
   },
   {
     id: 'late-night',
-    icon: '🌃',
+    icon: 'meal-late-night',
     label: 'Ăn khuya',
     shortLabel: 'Khuya',
     start: 23 * 60,     // 23:00

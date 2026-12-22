@@ -1,31 +1,12 @@
 /**
  * foodData.js
  * API-ready local seed dataset.
- * Schema: { id, name, meal[], category, style, tags[] }
+ * Schema: { id, name, meal[], category, style, tags[], image? }
  */
 
 export const foods = [
   {
     "id": 1,
-    "name": "Bánh canh",
-    "meal": [
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn no",
-    "style": "Món nước",
-    "tags": [
-      "broth",
-      "full-meal",
-      "main",
-      "real-dish",
-      "soup",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 2,
     "name": "Bánh đa cua",
     "meal": [
       "lunch",
@@ -44,7 +25,7 @@ export const foods = [
     ]
   },
   {
-    "id": 3,
+    "id": 2,
     "name": "Bánh tằm cà ri",
     "meal": [
       "lunch",
@@ -60,7 +41,7 @@ export const foods = [
     ]
   },
   {
-    "id": 4,
+    "id": 3,
     "name": "Bún bò Huế",
     "meal": [
       "breakfast",
@@ -81,7 +62,7 @@ export const foods = [
     ]
   },
   {
-    "id": 5,
+    "id": 4,
     "name": "Bún bung",
     "meal": [
       "breakfast",
@@ -100,7 +81,7 @@ export const foods = [
     ]
   },
   {
-    "id": 6,
+    "id": 5,
     "name": "Bún cá",
     "meal": [
       "lunch",
@@ -119,7 +100,7 @@ export const foods = [
     ]
   },
   {
-    "id": 7,
+    "id": 6,
     "name": "Bún chả",
     "meal": [
       "lunch",
@@ -138,7 +119,7 @@ export const foods = [
     ]
   },
   {
-    "id": 8,
+    "id": 7,
     "name": "Bún măng vịt",
     "meal": [
       "lunch",
@@ -157,7 +138,7 @@ export const foods = [
     ]
   },
   {
-    "id": 9,
+    "id": 8,
     "name": "Bún chả cá",
     "meal": [
       "lunch",
@@ -176,7 +157,7 @@ export const foods = [
     ]
   },
   {
-    "id": 10,
+    "id": 9,
     "name": "Bún chạo tôm",
     "meal": [
       "lunch",
@@ -193,7 +174,7 @@ export const foods = [
     ]
   },
   {
-    "id": 11,
+    "id": 10,
     "name": "Bún đậu mắm tôm",
     "meal": [
       "lunch",
@@ -210,7 +191,7 @@ export const foods = [
     ]
   },
   {
-    "id": 12,
+    "id": 11,
     "name": "Bún mắm",
     "meal": [
       "lunch",
@@ -229,7 +210,7 @@ export const foods = [
     ]
   },
   {
-    "id": 13,
+    "id": 12,
     "name": "Bún mọc",
     "meal": [
       "lunch",
@@ -248,7 +229,7 @@ export const foods = [
     ]
   },
   {
-    "id": 14,
+    "id": 13,
     "name": "Bún ốc",
     "meal": [
       "lunch",
@@ -267,7 +248,7 @@ export const foods = [
     ]
   },
   {
-    "id": 15,
+    "id": 14,
     "name": "Bún riêu cua",
     "meal": [
       "lunch",
@@ -286,7 +267,7 @@ export const foods = [
     ]
   },
   {
-    "id": 16,
+    "id": 15,
     "name": "Bún thịt nướng",
     "meal": [
       "lunch",
@@ -305,7 +286,7 @@ export const foods = [
     ]
   },
   {
-    "id": 17,
+    "id": 16,
     "name": "Bún thang",
     "meal": [
       "lunch",
@@ -324,7 +305,7 @@ export const foods = [
     ]
   },
   {
-    "id": 18,
+    "id": 17,
     "name": "Cao lầu",
     "meal": [
       "lunch",
@@ -341,28 +322,7 @@ export const foods = [
     ]
   },
   {
-    "id": 19,
-    "name": "Hủ tiếu",
-    "meal": [
-      "breakfast",
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn no",
-    "style": "Món nước",
-    "tags": [
-      "broth",
-      "full-meal",
-      "main",
-      "noodle",
-      "real-dish",
-      "soup",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 20,
+    "id": 18,
     "name": "Mì Quảng",
     "meal": [
       "lunch",
@@ -381,24 +341,7 @@ export const foods = [
     ]
   },
   {
-    "id": 21,
-    "name": "Mì xào",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "noodle",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 22,
+    "id": 19,
     "name": "Mì xào giòn",
     "meal": [
       "lunch",
@@ -415,7 +358,7 @@ export const foods = [
     ]
   },
   {
-    "id": 23,
+    "id": 20,
     "name": "Miến lươn",
     "meal": [
       "lunch",
@@ -434,7 +377,7 @@ export const foods = [
     ]
   },
   {
-    "id": 24,
+    "id": 21,
     "name": "Miến trộn",
     "meal": [
       "lunch",
@@ -451,28 +394,7 @@ export const foods = [
     ]
   },
   {
-    "id": 25,
-    "name": "Phở",
-    "meal": [
-      "breakfast",
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn no",
-    "style": "Món nước",
-    "tags": [
-      "broth",
-      "full-meal",
-      "main",
-      "noodle",
-      "real-dish",
-      "soup",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 26,
+    "id": 22,
     "name": "Cơm đĩa bình dân",
     "meal": [
       "lunch",
@@ -489,7 +411,7 @@ export const foods = [
     ]
   },
   {
-    "id": 27,
+    "id": 23,
     "name": "Cơm cháy Ninh Bình",
     "meal": [
       "lunch",
@@ -506,7 +428,7 @@ export const foods = [
     ]
   },
   {
-    "id": 28,
+    "id": 24,
     "name": "Cơm hến",
     "meal": [
       "lunch",
@@ -523,7 +445,7 @@ export const foods = [
     ]
   },
   {
-    "id": 29,
+    "id": 25,
     "name": "Cơm gà Quảng Nam",
     "meal": [
       "lunch",
@@ -540,7 +462,7 @@ export const foods = [
     ]
   },
   {
-    "id": 30,
+    "id": 26,
     "name": "Cơm lam",
     "meal": [
       "lunch",
@@ -557,7 +479,7 @@ export const foods = [
     ]
   },
   {
-    "id": 31,
+    "id": 27,
     "name": "Cơm nắm",
     "meal": [
       "lunch",
@@ -574,8 +496,8 @@ export const foods = [
     ]
   },
   {
-    "id": 32,
-    "name": "Cơm nếp",
+    "id": 28,
+    "name": "Cơm rang dưa bò",
     "meal": [
       "lunch",
       "dinner"
@@ -583,6 +505,7 @@ export const foods = [
     "category": "Ăn no",
     "style": "Món khô",
     "tags": [
+      "fried",
       "full-meal",
       "main",
       "real-dish",
@@ -591,41 +514,7 @@ export const foods = [
     ]
   },
   {
-    "id": 33,
-    "name": "Cơm rang",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "rice",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 34,
-    "name": "Cơm tấm",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "rice",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 35,
+    "id": 29,
     "name": "Cơm rượu",
     "meal": [
       "lunch",
@@ -643,8 +532,8 @@ export const foods = [
     ]
   },
   {
-    "id": 36,
-    "name": "Cá kho",
+    "id": 30,
+    "name": "Cá kho tộ",
     "meal": [
       "lunch",
       "dinner"
@@ -659,71 +548,7 @@ export const foods = [
     ]
   },
   {
-    "id": 37,
-    "name": "Cá khô",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 38,
-    "name": "Chả",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 39,
-    "name": "Dồi",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 40,
-    "name": "Giò",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 41,
+    "id": 31,
     "name": "Kho quẹt",
     "meal": [
       "lunch",
@@ -739,7 +564,7 @@ export const foods = [
     ]
   },
   {
-    "id": 42,
+    "id": 32,
     "name": "Mắm chưng",
     "meal": [
       "lunch",
@@ -755,7 +580,7 @@ export const foods = [
     ]
   },
   {
-    "id": 43,
+    "id": 33,
     "name": "Lòng non luộc",
     "meal": [
       "lunch",
@@ -772,7 +597,7 @@ export const foods = [
     ]
   },
   {
-    "id": 44,
+    "id": 34,
     "name": "Rau muống xào tỏi",
     "meal": [
       "lunch",
@@ -788,7 +613,7 @@ export const foods = [
     ]
   },
   {
-    "id": 45,
+    "id": 35,
     "name": "Canh chua cá",
     "meal": [
       "lunch",
@@ -807,23 +632,7 @@ export const foods = [
     ]
   },
   {
-    "id": 46,
-    "name": "Thịt kho",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 47,
+    "id": 36,
     "name": "Thịt kho Tàu",
     "meal": [
       "lunch",
@@ -839,23 +648,7 @@ export const foods = [
     ]
   },
   {
-    "id": 48,
-    "name": "Oản",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 49,
+    "id": 37,
     "name": "Xôi chiên",
     "meal": [
       "lunch",
@@ -872,7 +665,7 @@ export const foods = [
     ]
   },
   {
-    "id": 50,
+    "id": 38,
     "name": "Xôi đậu xanh",
     "meal": [
       "breakfast",
@@ -889,7 +682,7 @@ export const foods = [
     ]
   },
   {
-    "id": 51,
+    "id": 39,
     "name": "Xôi gà",
     "meal": [
       "breakfast",
@@ -906,7 +699,7 @@ export const foods = [
     ]
   },
   {
-    "id": 52,
+    "id": 40,
     "name": "Xôi gấc",
     "meal": [
       "breakfast",
@@ -923,7 +716,7 @@ export const foods = [
     ]
   },
   {
-    "id": 53,
+    "id": 41,
     "name": "Xôi lá cẩm",
     "meal": [
       "breakfast",
@@ -940,7 +733,7 @@ export const foods = [
     ]
   },
   {
-    "id": 54,
+    "id": 42,
     "name": "Xôi đậu phộng",
     "meal": [
       "breakfast",
@@ -957,7 +750,7 @@ export const foods = [
     ]
   },
   {
-    "id": 55,
+    "id": 43,
     "name": "Xôi ngũ sắc",
     "meal": [
       "breakfast",
@@ -974,7 +767,7 @@ export const foods = [
     ]
   },
   {
-    "id": 56,
+    "id": 44,
     "name": "Xôi sắn",
     "meal": [
       "breakfast",
@@ -991,8 +784,8 @@ export const foods = [
     ]
   },
   {
-    "id": 57,
-    "name": "Xôi trắng",
+    "id": 45,
+    "name": "Xôi trắng ruốc lạp xưởng",
     "meal": [
       "breakfast",
       "lunch"
@@ -1008,7 +801,7 @@ export const foods = [
     ]
   },
   {
-    "id": 58,
+    "id": 46,
     "name": "Xôi vò",
     "meal": [
       "breakfast",
@@ -1025,7 +818,7 @@ export const foods = [
     ]
   },
   {
-    "id": 59,
+    "id": 47,
     "name": "Xôi xéo",
     "meal": [
       "breakfast",
@@ -1042,7 +835,7 @@ export const foods = [
     ]
   },
   {
-    "id": 60,
+    "id": 48,
     "name": "Cháo lòng",
     "meal": [
       "breakfast",
@@ -1062,8 +855,8 @@ export const foods = [
     ]
   },
   {
-    "id": 61,
-    "name": "Cháo trắng",
+    "id": 49,
+    "name": "Cháo trắng hột vịt muối",
     "meal": [
       "breakfast",
       "lunch",
@@ -1082,27 +875,7 @@ export const foods = [
     ]
   },
   {
-    "id": 62,
-    "name": "Lẩu",
-    "meal": [
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn no",
-    "style": "Món nước",
-    "tags": [
-      "broth",
-      "full-meal",
-      "hotpot",
-      "main",
-      "real-dish",
-      "soup",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 63,
+    "id": 50,
     "name": "Canh khổ qua nhồi thịt",
     "meal": [
       "lunch",
@@ -1121,7 +894,7 @@ export const foods = [
     ]
   },
   {
-    "id": 64,
+    "id": 51,
     "name": "Ốc nấu chuối đậu",
     "meal": [
       "lunch",
@@ -1137,7 +910,7 @@ export const foods = [
     ]
   },
   {
-    "id": 65,
+    "id": 52,
     "name": "Súp cua",
     "meal": [
       "breakfast",
@@ -1156,7 +929,7 @@ export const foods = [
     ]
   },
   {
-    "id": 66,
+    "id": 53,
     "name": "Súp yến",
     "meal": [
       "breakfast",
@@ -1175,7 +948,7 @@ export const foods = [
     ]
   },
   {
-    "id": 67,
+    "id": 54,
     "name": "Bò kho",
     "meal": [
       "breakfast",
@@ -1194,7 +967,7 @@ export const foods = [
     ]
   },
   {
-    "id": 68,
+    "id": 55,
     "name": "Bánh cuốn",
     "meal": [
       "breakfast",
@@ -1212,7 +985,7 @@ export const foods = [
     ]
   },
   {
-    "id": 69,
+    "id": 56,
     "name": "Bò bía",
     "meal": [
       "lunch",
@@ -1230,7 +1003,7 @@ export const foods = [
     ]
   },
   {
-    "id": 70,
+    "id": 57,
     "name": "Chả giò",
     "meal": [
       "lunch",
@@ -1247,8 +1020,8 @@ export const foods = [
     ]
   },
   {
-    "id": 71,
-    "name": "Gỏi cá",
+    "id": 58,
+    "name": "Gỏi cá mai",
     "meal": [
       "lunch",
       "dinner"
@@ -1263,7 +1036,7 @@ export const foods = [
     ]
   },
   {
-    "id": 72,
+    "id": 59,
     "name": "Gỏi cuốn",
     "meal": [
       "breakfast",
@@ -1281,7 +1054,7 @@ export const foods = [
     ]
   },
   {
-    "id": 73,
+    "id": 60,
     "name": "Nem chua",
     "meal": [
       "lunch",
@@ -1297,7 +1070,7 @@ export const foods = [
     ]
   },
   {
-    "id": 74,
+    "id": 61,
     "name": "Bánh bá trạng",
     "meal": [
       "lunch",
@@ -1313,24 +1086,7 @@ export const foods = [
     ]
   },
   {
-    "id": 75,
-    "name": "Bánh bao",
-    "meal": [
-      "breakfast",
-      "lunch",
-      "late-night"
-    ],
-    "category": "Ăn nhẹ",
-    "style": "Món khô",
-    "tags": [
-      "dimsum",
-      "dumpling",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 76,
+    "id": 62,
     "name": "Bánh tiêu",
     "meal": [
       "lunch",
@@ -1347,7 +1103,7 @@ export const foods = [
     ]
   },
   {
-    "id": 77,
+    "id": 63,
     "name": "Bánh bèo",
     "meal": [
       "lunch",
@@ -1363,23 +1119,7 @@ export const foods = [
     ]
   },
   {
-    "id": 78,
-    "name": "Bánh bột lọc",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 79,
+    "id": 64,
     "name": "Bánh căn",
     "meal": [
       "lunch",
@@ -1395,7 +1135,7 @@ export const foods = [
     ]
   },
   {
-    "id": 80,
+    "id": 65,
     "name": "Bánh chưng",
     "meal": [
       "lunch",
@@ -1411,7 +1151,7 @@ export const foods = [
     ]
   },
   {
-    "id": 81,
+    "id": 66,
     "name": "Bánh cống",
     "meal": [
       "lunch",
@@ -1427,8 +1167,8 @@ export const foods = [
     ]
   },
   {
-    "id": 82,
-    "name": "Bánh dày",
+    "id": 67,
+    "name": "Bánh đúc lạc chấm tương",
     "meal": [
       "lunch",
       "dinner"
@@ -1443,39 +1183,7 @@ export const foods = [
     ]
   },
   {
-    "id": 83,
-    "name": "Bánh đúc",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 84,
-    "name": "Bánh giò",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 85,
+    "id": 68,
     "name": "Bánh gối",
     "meal": [
       "lunch",
@@ -1492,7 +1200,7 @@ export const foods = [
     ]
   },
   {
-    "id": 86,
+    "id": 69,
     "name": "Bánh hỏi",
     "meal": [
       "lunch",
@@ -1508,7 +1216,7 @@ export const foods = [
     ]
   },
   {
-    "id": 87,
+    "id": 70,
     "name": "Bánh ít",
     "meal": [
       "lunch",
@@ -1524,7 +1232,7 @@ export const foods = [
     ]
   },
   {
-    "id": 88,
+    "id": 71,
     "name": "Bánh ít trần",
     "meal": [
       "lunch",
@@ -1540,7 +1248,7 @@ export const foods = [
     ]
   },
   {
-    "id": 89,
+    "id": 72,
     "name": "Bánh khọt",
     "meal": [
       "lunch",
@@ -1556,43 +1264,7 @@ export const foods = [
     ]
   },
   {
-    "id": 90,
-    "name": "Bánh khúc",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 91,
-    "name": "Bánh mì",
-    "meal": [
-      "breakfast",
-      "lunch",
-      "late-night"
-    ],
-    "category": "Ăn nhẹ",
-    "style": "Món khô",
-    "tags": [
-      "bread",
-      "light",
-      "orderable",
-      "popular",
-      "real-dish",
-      "sandwich",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 92,
+    "id": 73,
     "name": "Bánh nậm",
     "meal": [
       "lunch",
@@ -1608,7 +1280,7 @@ export const foods = [
     ]
   },
   {
-    "id": 93,
+    "id": 74,
     "name": "Bánh quai vạc",
     "meal": [
       "lunch",
@@ -1624,7 +1296,7 @@ export const foods = [
     ]
   },
   {
-    "id": 94,
+    "id": 75,
     "name": "Bánh hòn tai",
     "meal": [
       "lunch",
@@ -1640,7 +1312,7 @@ export const foods = [
     ]
   },
   {
-    "id": 95,
+    "id": 76,
     "name": "Bánh tẻ",
     "meal": [
       "lunch",
@@ -1656,7 +1328,7 @@ export const foods = [
     ]
   },
   {
-    "id": 96,
+    "id": 77,
     "name": "Bánh tét",
     "meal": [
       "lunch",
@@ -1672,7 +1344,7 @@ export const foods = [
     ]
   },
   {
-    "id": 97,
+    "id": 78,
     "name": "Bánh tôm Hồ Tây",
     "meal": [
       "lunch",
@@ -1689,24 +1361,7 @@ export const foods = [
     ]
   },
   {
-    "id": 98,
-    "name": "Bánh tráng",
-    "meal": [
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn vặt",
-    "style": "Món khô",
-    "tags": [
-      "fried",
-      "real-dish",
-      "snack",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 99,
+    "id": 79,
     "name": "Bánh xèo",
     "meal": [
       "lunch",
@@ -1722,7 +1377,7 @@ export const foods = [
     ]
   },
   {
-    "id": 100,
+    "id": 80,
     "name": "Bột chiên",
     "meal": [
       "lunch",
@@ -1739,7 +1394,7 @@ export const foods = [
     ]
   },
   {
-    "id": 101,
+    "id": 81,
     "name": "Bánh phồng tôm",
     "meal": [
       "lunch",
@@ -1756,7 +1411,7 @@ export const foods = [
     ]
   },
   {
-    "id": 102,
+    "id": 82,
     "name": "Bánh bò",
     "meal": [
       "lunch",
@@ -1774,7 +1429,7 @@ export const foods = [
     ]
   },
   {
-    "id": 103,
+    "id": 83,
     "name": "Bánh cáy",
     "meal": [
       "lunch",
@@ -1792,7 +1447,7 @@ export const foods = [
     ]
   },
   {
-    "id": 104,
+    "id": 84,
     "name": "Bánh chuối",
     "meal": [
       "lunch",
@@ -1810,7 +1465,7 @@ export const foods = [
     ]
   },
   {
-    "id": 105,
+    "id": 85,
     "name": "Bánh cốm",
     "meal": [
       "lunch",
@@ -1828,7 +1483,7 @@ export const foods = [
     ]
   },
   {
-    "id": 106,
+    "id": 86,
     "name": "Bánh giầy đậu",
     "meal": [
       "lunch",
@@ -1846,7 +1501,7 @@ export const foods = [
     ]
   },
   {
-    "id": 107,
+    "id": 87,
     "name": "Bánh da lợn",
     "meal": [
       "lunch",
@@ -1864,7 +1519,7 @@ export const foods = [
     ]
   },
   {
-    "id": 108,
+    "id": 88,
     "name": "Bánh đậu xanh",
     "meal": [
       "lunch",
@@ -1882,7 +1537,7 @@ export const foods = [
     ]
   },
   {
-    "id": 109,
+    "id": 89,
     "name": "Bánh flan",
     "meal": [
       "lunch",
@@ -1900,7 +1555,7 @@ export const foods = [
     ]
   },
   {
-    "id": 110,
+    "id": 90,
     "name": "Bánh gai",
     "meal": [
       "lunch",
@@ -1918,7 +1573,7 @@ export const foods = [
     ]
   },
   {
-    "id": 111,
+    "id": 91,
     "name": "Bánh tro",
     "meal": [
       "lunch",
@@ -1936,7 +1591,7 @@ export const foods = [
     ]
   },
   {
-    "id": 112,
+    "id": 92,
     "name": "Bánh in",
     "meal": [
       "lunch",
@@ -1954,7 +1609,7 @@ export const foods = [
     ]
   },
   {
-    "id": 113,
+    "id": 93,
     "name": "Bánh kẹp lá dứa",
     "meal": [
       "lunch",
@@ -1972,7 +1627,7 @@ export const foods = [
     ]
   },
   {
-    "id": 114,
+    "id": 94,
     "name": "Bánh khoai mì",
     "meal": [
       "lunch",
@@ -1990,7 +1645,7 @@ export const foods = [
     ]
   },
   {
-    "id": 115,
+    "id": 95,
     "name": "Bánh khảo",
     "meal": [
       "lunch",
@@ -2008,25 +1663,7 @@ export const foods = [
     ]
   },
   {
-    "id": 116,
-    "name": "Bánh lọt",
-    "meal": [
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Ăn vặt",
-    "style": "Món khô",
-    "tags": [
-      "dessert",
-      "real-dish",
-      "snack",
-      "sweet",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 117,
+    "id": 96,
     "name": "Bánh mật",
     "meal": [
       "lunch",
@@ -2044,7 +1681,7 @@ export const foods = [
     ]
   },
   {
-    "id": 118,
+    "id": 97,
     "name": "Bánh nhãn",
     "meal": [
       "lunch",
@@ -2062,7 +1699,7 @@ export const foods = [
     ]
   },
   {
-    "id": 119,
+    "id": 98,
     "name": "Bánh pía",
     "meal": [
       "lunch",
@@ -2080,7 +1717,7 @@ export const foods = [
     ]
   },
   {
-    "id": 120,
+    "id": 99,
     "name": "Bánh phu thê",
     "meal": [
       "lunch",
@@ -2098,7 +1735,7 @@ export const foods = [
     ]
   },
   {
-    "id": 121,
+    "id": 100,
     "name": "Bánh rế",
     "meal": [
       "lunch",
@@ -2116,7 +1753,7 @@ export const foods = [
     ]
   },
   {
-    "id": 122,
+    "id": 101,
     "name": "Bánh rán",
     "meal": [
       "lunch",
@@ -2133,7 +1770,7 @@ export const foods = [
     ]
   },
   {
-    "id": 123,
+    "id": 102,
     "name": "Bánh tai heo",
     "meal": [
       "lunch",
@@ -2151,7 +1788,7 @@ export const foods = [
     ]
   },
   {
-    "id": 124,
+    "id": 103,
     "name": "Bánh trôi nước",
     "meal": [
       "lunch",
@@ -2169,7 +1806,7 @@ export const foods = [
     ]
   },
   {
-    "id": 125,
+    "id": 104,
     "name": "Bánh trung thu",
     "meal": [
       "lunch",
@@ -2187,7 +1824,7 @@ export const foods = [
     ]
   },
   {
-    "id": 126,
+    "id": 105,
     "name": "Bò bảy món",
     "meal": [
       "lunch",
@@ -2203,7 +1840,7 @@ export const foods = [
     ]
   },
   {
-    "id": 127,
+    "id": 106,
     "name": "Bò sốt vang",
     "meal": [
       "lunch",
@@ -2222,7 +1859,7 @@ export const foods = [
     ]
   },
   {
-    "id": 128,
+    "id": 107,
     "name": "Bò nướng lá lốt",
     "meal": [
       "lunch",
@@ -2240,7 +1877,7 @@ export const foods = [
     ]
   },
   {
-    "id": 129,
+    "id": 108,
     "name": "Cá lóc nướng trui",
     "meal": [
       "lunch",
@@ -2258,7 +1895,7 @@ export const foods = [
     ]
   },
   {
-    "id": 130,
+    "id": 109,
     "name": "Chả cá thát lát",
     "meal": [
       "lunch",
@@ -2274,7 +1911,7 @@ export const foods = [
     ]
   },
   {
-    "id": 131,
+    "id": 110,
     "name": "Giả cầy",
     "meal": [
       "lunch",
@@ -2290,8 +1927,8 @@ export const foods = [
     ]
   },
   {
-    "id": 132,
-    "name": "Khô mực",
+    "id": 111,
+    "name": "Mực khô nướng chấm tương ớt",
     "meal": [
       "lunch",
       "dinner"
@@ -2300,13 +1937,14 @@ export const foods = [
     "style": "Món khô",
     "tags": [
       "full-meal",
+      "grilled",
       "main",
       "real-dish",
       "vietnamese"
     ]
   },
   {
-    "id": 133,
+    "id": 112,
     "name": "Gỏi sứa",
     "meal": [
       "lunch",
@@ -2322,7 +1960,7 @@ export const foods = [
     ]
   },
   {
-    "id": 134,
+    "id": 113,
     "name": "Ốc luộc",
     "meal": [
       "lunch",
@@ -2338,7 +1976,7 @@ export const foods = [
     ]
   },
   {
-    "id": 135,
+    "id": 114,
     "name": "Ốc bươu nhồi thịt",
     "meal": [
       "lunch",
@@ -2354,8 +1992,8 @@ export const foods = [
     ]
   },
   {
-    "id": 136,
-    "name": "Quẩy",
+    "id": 115,
+    "name": "Quẩy nóng chấm nước mắm",
     "meal": [
       "lunch",
       "dinner",
@@ -2371,7 +2009,7 @@ export const foods = [
     ]
   },
   {
-    "id": 137,
+    "id": 116,
     "name": "Tiết canh",
     "meal": [
       "lunch",
@@ -2387,23 +2025,7 @@ export const foods = [
     ]
   },
   {
-    "id": 138,
-    "name": "Tiết luộc",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 139,
+    "id": 117,
     "name": "Thịt chua",
     "meal": [
       "lunch",
@@ -2419,7 +2041,7 @@ export const foods = [
     ]
   },
   {
-    "id": 140,
+    "id": 118,
     "name": "Trứng vịt Bắc Thảo",
     "meal": [
       "lunch",
@@ -2435,7 +2057,7 @@ export const foods = [
     ]
   },
   {
-    "id": 141,
+    "id": 119,
     "name": "Trứng vịt lộn",
     "meal": [
       "breakfast",
@@ -2452,7 +2074,7 @@ export const foods = [
     ]
   },
   {
-    "id": 142,
+    "id": 120,
     "name": "Cá thính",
     "meal": [
       "lunch",
@@ -2468,7 +2090,7 @@ export const foods = [
     ]
   },
   {
-    "id": 143,
+    "id": 121,
     "name": "Chả cá Lã Vọng",
     "meal": [
       "lunch",
@@ -2484,7 +2106,7 @@ export const foods = [
     ]
   },
   {
-    "id": 144,
+    "id": 122,
     "name": "Chả chìa",
     "meal": [
       "lunch",
@@ -2500,7 +2122,7 @@ export const foods = [
     ]
   },
   {
-    "id": 145,
+    "id": 123,
     "name": "Chả mực",
     "meal": [
       "lunch",
@@ -2516,8 +2138,8 @@ export const foods = [
     ]
   },
   {
-    "id": 146,
-    "name": "Cốm",
+    "id": 124,
+    "name": "Cốm tươi Làng Vòng",
     "meal": [
       "lunch",
       "dinner",
@@ -2534,8 +2156,8 @@ export const foods = [
     ]
   },
   {
-    "id": 147,
-    "name": "Ngán",
+    "id": 125,
+    "name": "Ngán nướng mỡ hành",
     "meal": [
       "lunch",
       "dinner"
@@ -2544,13 +2166,14 @@ export const foods = [
     "style": "Món khô",
     "tags": [
       "full-meal",
+      "grilled",
       "main",
       "real-dish",
       "vietnamese"
     ]
   },
   {
-    "id": 148,
+    "id": 126,
     "name": "Gỏi nhệch",
     "meal": [
       "lunch",
@@ -2566,7 +2189,7 @@ export const foods = [
     ]
   },
   {
-    "id": 149,
+    "id": 127,
     "name": "Đuông dừa",
     "meal": [
       "lunch",
@@ -2582,7 +2205,7 @@ export const foods = [
     ]
   },
   {
-    "id": 150,
+    "id": 128,
     "name": "Chè hoa cau",
     "meal": [
       "lunch",
@@ -2600,7 +2223,7 @@ export const foods = [
     ]
   },
   {
-    "id": 151,
+    "id": 129,
     "name": "Chè hạt sen",
     "meal": [
       "lunch",
@@ -2618,7 +2241,7 @@ export const foods = [
     ]
   },
   {
-    "id": 152,
+    "id": 130,
     "name": "Chè bà ba",
     "meal": [
       "lunch",
@@ -2636,7 +2259,7 @@ export const foods = [
     ]
   },
   {
-    "id": 153,
+    "id": 131,
     "name": "Chè đậu trắng",
     "meal": [
       "lunch",
@@ -2654,7 +2277,7 @@ export const foods = [
     ]
   },
   {
-    "id": 154,
+    "id": 132,
     "name": "Chè trôi nước",
     "meal": [
       "lunch",
@@ -2672,7 +2295,7 @@ export const foods = [
     ]
   },
   {
-    "id": 155,
+    "id": 133,
     "name": "Chè bánh lọt",
     "meal": [
       "lunch",
@@ -2690,7 +2313,7 @@ export const foods = [
     ]
   },
   {
-    "id": 156,
+    "id": 134,
     "name": "Chè chuối",
     "meal": [
       "lunch",
@@ -2708,7 +2331,7 @@ export const foods = [
     ]
   },
   {
-    "id": 157,
+    "id": 135,
     "name": "Bánh khoai môn",
     "meal": [
       "lunch",
@@ -2726,7 +2349,7 @@ export const foods = [
     ]
   },
   {
-    "id": 158,
+    "id": 136,
     "name": "Sủi dìn",
     "meal": [
       "lunch",
@@ -2744,7 +2367,7 @@ export const foods = [
     ]
   },
   {
-    "id": 159,
+    "id": 137,
     "name": "Thạch sương sáo",
     "meal": [
       "lunch",
@@ -2762,7 +2385,7 @@ export const foods = [
     ]
   },
   {
-    "id": 160,
+    "id": 138,
     "name": "Thạch sương sâm",
     "meal": [
       "lunch",
@@ -2780,7 +2403,7 @@ export const foods = [
     ]
   },
   {
-    "id": 161,
+    "id": 139,
     "name": "Sương sa",
     "meal": [
       "lunch",
@@ -2798,7 +2421,7 @@ export const foods = [
     ]
   },
   {
-    "id": 162,
+    "id": 140,
     "name": "Ô mai",
     "meal": [
       "lunch",
@@ -2816,7 +2439,7 @@ export const foods = [
     ]
   },
   {
-    "id": 163,
+    "id": 141,
     "name": "Kẹo mè xửng",
     "meal": [
       "lunch",
@@ -2834,7 +2457,7 @@ export const foods = [
     ]
   },
   {
-    "id": 164,
+    "id": 142,
     "name": "Chuối chiên",
     "meal": [
       "lunch",
@@ -2851,7 +2474,7 @@ export const foods = [
     ]
   },
   {
-    "id": 165,
+    "id": 143,
     "name": "Kẹo dừa",
     "meal": [
       "lunch",
@@ -2869,7 +2492,7 @@ export const foods = [
     ]
   },
   {
-    "id": 166,
+    "id": 144,
     "name": "Tào phớ",
     "meal": [
       "lunch",
@@ -2887,7 +2510,7 @@ export const foods = [
     ]
   },
   {
-    "id": 167,
+    "id": 145,
     "name": "Sâm bổ lượng",
     "meal": [
       "lunch",
@@ -2905,7 +2528,7 @@ export const foods = [
     ]
   },
   {
-    "id": 168,
+    "id": 146,
     "name": "Bia hơi",
     "meal": [
       "dinner",
@@ -2922,8 +2545,8 @@ export const foods = [
     ]
   },
   {
-    "id": 169,
-    "name": "Chanh muối",
+    "id": 147,
+    "name": "Nước chanh muối đá",
     "meal": [
       "lunch",
       "dinner",
@@ -2940,7 +2563,7 @@ export const foods = [
     ]
   },
   {
-    "id": 170,
+    "id": 148,
     "name": "Nước mía",
     "meal": [
       "lunch",
@@ -2958,7 +2581,7 @@ export const foods = [
     ]
   },
   {
-    "id": 171,
+    "id": 149,
     "name": "Nước sâm",
     "meal": [
       "lunch",
@@ -2976,8 +2599,8 @@ export const foods = [
     ]
   },
   {
-    "id": 172,
-    "name": "Rau má",
+    "id": 150,
+    "name": "Nước rau má tươi",
     "meal": [
       "lunch",
       "dinner",
@@ -2994,7 +2617,7 @@ export const foods = [
     ]
   },
   {
-    "id": 173,
+    "id": 151,
     "name": "Sữa hột gà",
     "meal": [
       "breakfast",
@@ -3013,7 +2636,7 @@ export const foods = [
     ]
   },
   {
-    "id": 174,
+    "id": 152,
     "name": "Sữa đậu nành",
     "meal": [
       "breakfast",
@@ -3032,7 +2655,7 @@ export const foods = [
     ]
   },
   {
-    "id": 175,
+    "id": 153,
     "name": "Cà phê sữa đá",
     "meal": [
       "breakfast",
@@ -3052,7 +2675,7 @@ export const foods = [
     ]
   },
   {
-    "id": 176,
+    "id": 154,
     "name": "Trà sen",
     "meal": [
       "breakfast",
@@ -3072,7 +2695,7 @@ export const foods = [
     ]
   },
   {
-    "id": 177,
+    "id": 155,
     "name": "Chạo tôm",
     "meal": [
       "lunch",
@@ -3088,8 +2711,8 @@ export const foods = [
     ]
   },
   {
-    "id": 178,
-    "name": "Bánh ú",
+    "id": 156,
+    "name": "Bánh ú tro",
     "meal": [
       "lunch",
       "dinner"
@@ -3104,7 +2727,7 @@ export const foods = [
     ]
   },
   {
-    "id": 179,
+    "id": 157,
     "name": "Bánh bột lọc trần",
     "meal": [
       "lunch",
@@ -3120,7 +2743,7 @@ export const foods = [
     ]
   },
   {
-    "id": 180,
+    "id": 158,
     "name": "Bánh bột lọc lá",
     "meal": [
       "lunch",
@@ -3136,7 +2759,7 @@ export const foods = [
     ]
   },
   {
-    "id": 181,
+    "id": 159,
     "name": "Bánh cam",
     "meal": [
       "lunch",
@@ -3154,7 +2777,7 @@ export const foods = [
     ]
   },
   {
-    "id": 182,
+    "id": 160,
     "name": "Bánh phu thê bột bán",
     "meal": [
       "lunch",
@@ -3172,7 +2795,7 @@ export const foods = [
     ]
   },
   {
-    "id": 183,
+    "id": 161,
     "name": "Bánh tai",
     "meal": [
       "lunch",
@@ -3188,7 +2811,7 @@ export const foods = [
     ]
   },
   {
-    "id": 184,
+    "id": 162,
     "name": "Gỏi cá trích",
     "meal": [
       "lunch",
@@ -3204,7 +2827,7 @@ export const foods = [
     ]
   },
   {
-    "id": 185,
+    "id": 163,
     "name": "Canh khoai mỡ",
     "meal": [
       "lunch",
@@ -3223,7 +2846,7 @@ export const foods = [
     ]
   },
   {
-    "id": 186,
+    "id": 164,
     "name": "Phá lấu",
     "meal": [
       "lunch",
@@ -3242,7 +2865,7 @@ export const foods = [
     ]
   },
   {
-    "id": 187,
+    "id": 165,
     "name": "Súp măng cua",
     "meal": [
       "breakfast",
@@ -3261,8 +2884,8 @@ export const foods = [
     ]
   },
   {
-    "id": 188,
-    "name": "Bánh giầy",
+    "id": 166,
+    "name": "Bánh giầy giò",
     "meal": [
       "lunch",
       "dinner"
@@ -3277,7 +2900,7 @@ export const foods = [
     ]
   },
   {
-    "id": 189,
+    "id": 167,
     "name": "Bánh đa nướng",
     "meal": [
       "lunch",
@@ -3295,23 +2918,7 @@ export const foods = [
     ]
   },
   {
-    "id": 190,
-    "name": "Bánh lá",
-    "meal": [
-      "lunch",
-      "dinner"
-    ],
-    "category": "Ăn no",
-    "style": "Món khô",
-    "tags": [
-      "full-meal",
-      "main",
-      "real-dish",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 191,
+    "id": 168,
     "name": "Dồi huyết",
     "meal": [
       "lunch",
@@ -3328,7 +2935,7 @@ export const foods = [
     ]
   },
   {
-    "id": 192,
+    "id": 169,
     "name": "Giò lụa",
     "meal": [
       "lunch",
@@ -3344,8 +2951,8 @@ export const foods = [
     ]
   },
   {
-    "id": 193,
-    "name": "Sữa chua",
+    "id": 170,
+    "name": "Sữa chua đánh đá",
     "meal": [
       "breakfast",
       "lunch",
@@ -3363,7 +2970,7 @@ export const foods = [
     ]
   },
   {
-    "id": 194,
+    "id": 171,
     "name": "Thạch rau câu",
     "meal": [
       "lunch",
@@ -3381,7 +2988,7 @@ export const foods = [
     ]
   },
   {
-    "id": 195,
+    "id": 172,
     "name": "Rượu nếp",
     "meal": [
       "lunch",
@@ -3399,7 +3006,7 @@ export const foods = [
     ]
   },
   {
-    "id": 196,
+    "id": 173,
     "name": "Nước sắn dây hoa bưởi",
     "meal": [
       "lunch",
@@ -3417,27 +3024,7 @@ export const foods = [
     ]
   },
   {
-    "id": 197,
-    "name": "Trà Việt",
-    "meal": [
-      "breakfast",
-      "lunch",
-      "dinner",
-      "late-night"
-    ],
-    "category": "Đồ uống",
-    "style": "Món nước",
-    "tags": [
-      "beverage",
-      "drink",
-      "real-dish",
-      "refreshing",
-      "tea",
-      "vietnamese"
-    ]
-  },
-  {
-    "id": 198,
+    "id": 174,
     "name": "Cơm tấm sườn bì chả",
     "meal": [
       "breakfast",
@@ -3456,7 +3043,7 @@ export const foods = [
     ]
   },
   {
-    "id": 199,
+    "id": 175,
     "name": "Cơm gà xối mỡ",
     "meal": [
       "lunch",
@@ -3475,7 +3062,7 @@ export const foods = [
     ]
   },
   {
-    "id": 200,
+    "id": 176,
     "name": "Cơm gà Hội An",
     "meal": [
       "lunch",
@@ -3492,7 +3079,7 @@ export const foods = [
     ]
   },
   {
-    "id": 201,
+    "id": 177,
     "name": "Cơm gà Hải Nam",
     "meal": [
       "lunch",
@@ -3509,7 +3096,7 @@ export const foods = [
     ]
   },
   {
-    "id": 202,
+    "id": 178,
     "name": "Cơm niêu cá kho tộ",
     "meal": [
       "lunch",
@@ -3526,7 +3113,7 @@ export const foods = [
     ]
   },
   {
-    "id": 203,
+    "id": 179,
     "name": "Cơm thố xá xíu",
     "meal": [
       "lunch",
@@ -3544,7 +3131,7 @@ export const foods = [
     ]
   },
   {
-    "id": 204,
+    "id": 180,
     "name": "Cơm thố bò",
     "meal": [
       "lunch",
@@ -3562,7 +3149,7 @@ export const foods = [
     ]
   },
   {
-    "id": 205,
+    "id": 181,
     "name": "Cơm chiên Dương Châu",
     "meal": [
       "lunch",
@@ -3581,7 +3168,7 @@ export const foods = [
     ]
   },
   {
-    "id": 206,
+    "id": 182,
     "name": "Cơm chiên hải sản",
     "meal": [
       "lunch",
@@ -3600,7 +3187,7 @@ export const foods = [
     ]
   },
   {
-    "id": 207,
+    "id": 183,
     "name": "Cơm chiên cá mặn",
     "meal": [
       "lunch",
@@ -3618,7 +3205,7 @@ export const foods = [
     ]
   },
   {
-    "id": 208,
+    "id": 184,
     "name": "Cơm bò lúc lắc",
     "meal": [
       "lunch",
@@ -3635,7 +3222,7 @@ export const foods = [
     ]
   },
   {
-    "id": 209,
+    "id": 185,
     "name": "Cơm sườn nướng mật ong",
     "meal": [
       "lunch",
@@ -3653,7 +3240,7 @@ export const foods = [
     ]
   },
   {
-    "id": 210,
+    "id": 186,
     "name": "Cơm gà sốt mắm tỏi",
     "meal": [
       "lunch",
@@ -3671,7 +3258,7 @@ export const foods = [
     ]
   },
   {
-    "id": 211,
+    "id": 187,
     "name": "Cơm cà ri gà",
     "meal": [
       "lunch",
@@ -3689,7 +3276,7 @@ export const foods = [
     ]
   },
   {
-    "id": 212,
+    "id": 188,
     "name": "Cơm trộn Hàn Quốc (Bibimbap)",
     "meal": [
       "lunch",
@@ -3706,7 +3293,7 @@ export const foods = [
     ]
   },
   {
-    "id": 213,
+    "id": 189,
     "name": "Phở bò tái nạm",
     "meal": [
       "breakfast",
@@ -3727,7 +3314,7 @@ export const foods = [
     ]
   },
   {
-    "id": 214,
+    "id": 190,
     "name": "Phở gà ta",
     "meal": [
       "breakfast",
@@ -3748,7 +3335,7 @@ export const foods = [
     ]
   },
   {
-    "id": 215,
+    "id": 191,
     "name": "Hủ tiếu Nam Vang",
     "meal": [
       "breakfast",
@@ -3769,7 +3356,7 @@ export const foods = [
     ]
   },
   {
-    "id": 216,
+    "id": 192,
     "name": "Hủ tiếu gõ",
     "meal": [
       "dinner",
@@ -3788,7 +3375,7 @@ export const foods = [
     ]
   },
   {
-    "id": 217,
+    "id": 193,
     "name": "Hủ tiếu bò kho",
     "meal": [
       "breakfast",
@@ -3808,7 +3395,7 @@ export const foods = [
     ]
   },
   {
-    "id": 218,
+    "id": 194,
     "name": "Bánh canh cua",
     "meal": [
       "lunch",
@@ -3828,7 +3415,7 @@ export const foods = [
     ]
   },
   {
-    "id": 219,
+    "id": 195,
     "name": "Bánh canh ghẹ",
     "meal": [
       "lunch",
@@ -3847,7 +3434,7 @@ export const foods = [
     ]
   },
   {
-    "id": 220,
+    "id": 196,
     "name": "Bánh canh chả cá Nha Trang",
     "meal": [
       "breakfast",
@@ -3867,7 +3454,7 @@ export const foods = [
     ]
   },
   {
-    "id": 221,
+    "id": 197,
     "name": "Bún cá rô đồng",
     "meal": [
       "breakfast",
@@ -3886,7 +3473,7 @@ export const foods = [
     ]
   },
   {
-    "id": 222,
+    "id": 198,
     "name": "Bún sườn chua",
     "meal": [
       "breakfast",
@@ -3905,7 +3492,7 @@ export const foods = [
     ]
   },
   {
-    "id": 223,
+    "id": 199,
     "name": "Bún dọc mùng",
     "meal": [
       "breakfast",
@@ -3924,7 +3511,7 @@ export const foods = [
     ]
   },
   {
-    "id": 224,
+    "id": 200,
     "name": "Miến gà",
     "meal": [
       "breakfast",
@@ -3945,7 +3532,7 @@ export const foods = [
     ]
   },
   {
-    "id": 225,
+    "id": 201,
     "name": "Miến ngan",
     "meal": [
       "lunch",
@@ -3965,7 +3552,7 @@ export const foods = [
     ]
   },
   {
-    "id": 226,
+    "id": 202,
     "name": "Mì vịt tiềm",
     "meal": [
       "dinner",
@@ -3984,7 +3571,7 @@ export const foods = [
     ]
   },
   {
-    "id": 227,
+    "id": 203,
     "name": "Cháo sườn sụn quẩy",
     "meal": [
       "breakfast",
@@ -4004,7 +3591,7 @@ export const foods = [
     ]
   },
   {
-    "id": 228,
+    "id": 204,
     "name": "Cháo gà xé",
     "meal": [
       "breakfast",
@@ -4024,7 +3611,7 @@ export const foods = [
     ]
   },
   {
-    "id": 229,
+    "id": 205,
     "name": "Cháo vịt",
     "meal": [
       "breakfast",
@@ -4045,7 +3632,7 @@ export const foods = [
     ]
   },
   {
-    "id": 230,
+    "id": 206,
     "name": "Cháo ếch Singapore",
     "meal": [
       "dinner",
@@ -4064,7 +3651,7 @@ export const foods = [
     ]
   },
   {
-    "id": 231,
+    "id": 207,
     "name": "Cháo hàu",
     "meal": [
       "breakfast",
@@ -4084,7 +3671,7 @@ export const foods = [
     ]
   },
   {
-    "id": 232,
+    "id": 208,
     "name": "Cháo cá lóc rau đắng",
     "meal": [
       "breakfast",
@@ -4104,7 +3691,7 @@ export const foods = [
     ]
   },
   {
-    "id": 233,
+    "id": 209,
     "name": "Mì hoành thánh",
     "meal": [
       "breakfast",
@@ -4125,7 +3712,7 @@ export const foods = [
     ]
   },
   {
-    "id": 234,
+    "id": 210,
     "name": "Mì xào bò",
     "meal": [
       "lunch",
@@ -4143,7 +3730,7 @@ export const foods = [
     ]
   },
   {
-    "id": 235,
+    "id": 211,
     "name": "Mì xào hải sản",
     "meal": [
       "lunch",
@@ -4161,7 +3748,7 @@ export const foods = [
     ]
   },
   {
-    "id": 236,
+    "id": 212,
     "name": "Mì trộn trứng lòng đào",
     "meal": [
       "lunch",
@@ -4179,7 +3766,7 @@ export const foods = [
     ]
   },
   {
-    "id": 237,
+    "id": 213,
     "name": "Mì cay 7 cấp độ",
     "meal": [
       "lunch",
@@ -4199,7 +3786,7 @@ export const foods = [
     ]
   },
   {
-    "id": 238,
+    "id": 214,
     "name": "Mì Quảng ếch",
     "meal": [
       "breakfast",
@@ -4218,7 +3805,7 @@ export const foods = [
     ]
   },
   {
-    "id": 239,
+    "id": 215,
     "name": "Mì Ý sốt bò bằm",
     "meal": [
       "lunch",
@@ -4236,7 +3823,7 @@ export const foods = [
     ]
   },
   {
-    "id": 240,
+    "id": 216,
     "name": "Hủ tiếu khô",
     "meal": [
       "breakfast",
@@ -4255,7 +3842,7 @@ export const foods = [
     ]
   },
   {
-    "id": 241,
+    "id": 217,
     "name": "Phở xào bò",
     "meal": [
       "lunch",
@@ -4273,7 +3860,7 @@ export const foods = [
     ]
   },
   {
-    "id": 242,
+    "id": 218,
     "name": "Phở trộn gà",
     "meal": [
       "lunch",
@@ -4290,7 +3877,7 @@ export const foods = [
     ]
   },
   {
-    "id": 243,
+    "id": 219,
     "name": "Bún bò Nam Bộ",
     "meal": [
       "lunch",
@@ -4307,7 +3894,7 @@ export const foods = [
     ]
   },
   {
-    "id": 244,
+    "id": 220,
     "name": "Thịt nướng BBQ",
     "meal": [
       "dinner",
@@ -4325,7 +3912,7 @@ export const foods = [
     ]
   },
   {
-    "id": 245,
+    "id": 221,
     "name": "Gà nướng muối ớt",
     "meal": [
       "lunch",
@@ -4343,7 +3930,7 @@ export const foods = [
     ]
   },
   {
-    "id": 246,
+    "id": 222,
     "name": "Vịt nướng lá móc mật",
     "meal": [
       "lunch",
@@ -4361,7 +3948,7 @@ export const foods = [
     ]
   },
   {
-    "id": 247,
+    "id": 223,
     "name": "Nem nướng Nha Trang",
     "meal": [
       "lunch",
@@ -4378,7 +3965,7 @@ export const foods = [
     ]
   },
   {
-    "id": 248,
+    "id": 224,
     "name": "Sườn nướng tảng",
     "meal": [
       "dinner"
@@ -4395,7 +3982,7 @@ export const foods = [
     ]
   },
   {
-    "id": 249,
+    "id": 225,
     "name": "Ba chỉ nướng riềng mẻ",
     "meal": [
       "lunch",
@@ -4413,7 +4000,7 @@ export const foods = [
     ]
   },
   {
-    "id": 250,
+    "id": 226,
     "name": "Bò nướng ngói",
     "meal": [
       "dinner"
@@ -4430,7 +4017,7 @@ export const foods = [
     ]
   },
   {
-    "id": 251,
+    "id": 227,
     "name": "Bạch tuộc nướng sa tế",
     "meal": [
       "dinner",
@@ -4448,7 +4035,7 @@ export const foods = [
     ]
   },
   {
-    "id": 252,
+    "id": 228,
     "name": "Mực nướng muối ớt",
     "meal": [
       "dinner",
@@ -4466,7 +4053,7 @@ export const foods = [
     ]
   },
   {
-    "id": 253,
+    "id": 229,
     "name": "Lòng nướng",
     "meal": [
       "dinner",
@@ -4484,7 +4071,7 @@ export const foods = [
     ]
   },
   {
-    "id": 254,
+    "id": 230,
     "name": "Lẩu Thái Tomyum",
     "meal": [
       "lunch",
@@ -4504,7 +4091,7 @@ export const foods = [
     ]
   },
   {
-    "id": 255,
+    "id": 231,
     "name": "Lẩu riêu cua bắp bò",
     "meal": [
       "lunch",
@@ -4522,7 +4109,7 @@ export const foods = [
     ]
   },
   {
-    "id": 256,
+    "id": 232,
     "name": "Lẩu ếch măng cay",
     "meal": [
       "dinner",
@@ -4541,7 +4128,7 @@ export const foods = [
     ]
   },
   {
-    "id": 257,
+    "id": 233,
     "name": "Lẩu gà lá é",
     "meal": [
       "lunch",
@@ -4559,7 +4146,7 @@ export const foods = [
     ]
   },
   {
-    "id": 258,
+    "id": 234,
     "name": "Lẩu gà tiềm ớt hiểm",
     "meal": [
       "dinner",
@@ -4578,7 +4165,7 @@ export const foods = [
     ]
   },
   {
-    "id": 259,
+    "id": 235,
     "name": "Lẩu cá kèo lá giang",
     "meal": [
       "lunch",
@@ -4596,7 +4183,7 @@ export const foods = [
     ]
   },
   {
-    "id": 260,
+    "id": 236,
     "name": "Lẩu bò nhúng dấm",
     "meal": [
       "lunch",
@@ -4614,7 +4201,7 @@ export const foods = [
     ]
   },
   {
-    "id": 261,
+    "id": 237,
     "name": "Lẩu bò sa tế",
     "meal": [
       "dinner",
@@ -4633,7 +4220,7 @@ export const foods = [
     ]
   },
   {
-    "id": 262,
+    "id": 238,
     "name": "Lẩu mắm miền Tây",
     "meal": [
       "lunch",
@@ -4651,7 +4238,7 @@ export const foods = [
     ]
   },
   {
-    "id": 263,
+    "id": 239,
     "name": "Lẩu hải sản",
     "meal": [
       "lunch",
@@ -4669,7 +4256,7 @@ export const foods = [
     ]
   },
   {
-    "id": 264,
+    "id": 240,
     "name": "Lẩu nấm chay",
     "meal": [
       "lunch",
@@ -4688,7 +4275,7 @@ export const foods = [
     ]
   },
   {
-    "id": 265,
+    "id": 241,
     "name": "Lẩu dê",
     "meal": [
       "dinner",
@@ -4706,7 +4293,7 @@ export const foods = [
     ]
   },
   {
-    "id": 266,
+    "id": 242,
     "name": "Xôi mặn thập cẩm",
     "meal": [
       "breakfast",
@@ -4724,7 +4311,7 @@ export const foods = [
     ]
   },
   {
-    "id": 267,
+    "id": 243,
     "name": "Xôi thịt kho trứng",
     "meal": [
       "breakfast",
@@ -4742,7 +4329,7 @@ export const foods = [
     ]
   },
   {
-    "id": 268,
+    "id": 244,
     "name": "Xôi pate trứng ốp la",
     "meal": [
       "breakfast",
@@ -4759,7 +4346,7 @@ export const foods = [
     ]
   },
   {
-    "id": 269,
+    "id": 245,
     "name": "Xôi gà xé nấm",
     "meal": [
       "breakfast",
@@ -4776,7 +4363,7 @@ export const foods = [
     ]
   },
   {
-    "id": 270,
+    "id": 246,
     "name": "Xôi bắp (xôi ngô)",
     "meal": [
       "breakfast"
@@ -4792,7 +4379,7 @@ export const foods = [
     ]
   },
   {
-    "id": 271,
+    "id": 247,
     "name": "Bánh mì thịt nguội pate",
     "meal": [
       "breakfast",
@@ -4810,7 +4397,7 @@ export const foods = [
     ]
   },
   {
-    "id": 272,
+    "id": 248,
     "name": "Bánh mì chả cá",
     "meal": [
       "breakfast",
@@ -4827,7 +4414,7 @@ export const foods = [
     ]
   },
   {
-    "id": 273,
+    "id": 249,
     "name": "Bánh mì ốp la",
     "meal": [
       "breakfast",
@@ -4844,7 +4431,7 @@ export const foods = [
     ]
   },
   {
-    "id": 274,
+    "id": 250,
     "name": "Bánh mì xíu mại",
     "meal": [
       "breakfast",
@@ -4861,7 +4448,7 @@ export const foods = [
     ]
   },
   {
-    "id": 275,
+    "id": 251,
     "name": "Bánh mì heo quay",
     "meal": [
       "breakfast",
@@ -4878,7 +4465,7 @@ export const foods = [
     ]
   },
   {
-    "id": 276,
+    "id": 252,
     "name": "Bánh mì gà xé",
     "meal": [
       "breakfast",
@@ -4895,7 +4482,7 @@ export const foods = [
     ]
   },
   {
-    "id": 277,
+    "id": 253,
     "name": "Bánh mì chảo",
     "meal": [
       "breakfast",
@@ -4912,7 +4499,7 @@ export const foods = [
     ]
   },
   {
-    "id": 278,
+    "id": 254,
     "name": "Bánh mì nướng muối ớt",
     "meal": [
       "lunch",
@@ -4930,7 +4517,7 @@ export const foods = [
     ]
   },
   {
-    "id": 279,
+    "id": 255,
     "name": "Bánh mì bơ tỏi phô mai",
     "meal": [
       "breakfast",
@@ -4947,7 +4534,7 @@ export const foods = [
     ]
   },
   {
-    "id": 280,
+    "id": 256,
     "name": "Bánh mì sandwich gà trứng",
     "meal": [
       "breakfast",
@@ -4964,7 +4551,7 @@ export const foods = [
     ]
   },
   {
-    "id": 281,
+    "id": 257,
     "name": "Bánh bông lan trứng muối",
     "meal": [
       "breakfast",
@@ -4981,7 +4568,7 @@ export const foods = [
     ]
   },
   {
-    "id": 282,
+    "id": 258,
     "name": "Bánh sừng bò (Croissant)",
     "meal": [
       "breakfast"
@@ -4997,7 +4584,7 @@ export const foods = [
     ]
   },
   {
-    "id": 283,
+    "id": 259,
     "name": "Bánh giò chả cốm",
     "meal": [
       "breakfast",
@@ -5014,7 +4601,7 @@ export const foods = [
     ]
   },
   {
-    "id": 284,
+    "id": 260,
     "name": "Bánh khúc nóng",
     "meal": [
       "breakfast",
@@ -5030,7 +4617,7 @@ export const foods = [
     ]
   },
   {
-    "id": 285,
+    "id": 261,
     "name": "Salad ức gà áp chảo",
     "meal": [
       "lunch",
@@ -5047,7 +4634,7 @@ export const foods = [
     ]
   },
   {
-    "id": 286,
+    "id": 262,
     "name": "Salad cá ngừ",
     "meal": [
       "lunch",
@@ -5064,7 +4651,7 @@ export const foods = [
     ]
   },
   {
-    "id": 287,
+    "id": 263,
     "name": "Salad trứng luộc dầu giấm",
     "meal": [
       "breakfast",
@@ -5082,7 +4669,7 @@ export const foods = [
     ]
   },
   {
-    "id": 288,
+    "id": 264,
     "name": "Bún gạo lứt ức gà",
     "meal": [
       "lunch",
@@ -5098,7 +4685,7 @@ export const foods = [
     ]
   },
   {
-    "id": 289,
+    "id": 265,
     "name": "Cơm gạo lứt cá hồi",
     "meal": [
       "lunch",
@@ -5114,7 +4701,7 @@ export const foods = [
     ]
   },
   {
-    "id": 290,
+    "id": 266,
     "name": "Gỏi ngó sen tôm thịt",
     "meal": [
       "lunch",
@@ -5131,7 +4718,7 @@ export const foods = [
     ]
   },
   {
-    "id": 291,
+    "id": 267,
     "name": "Gỏi gà xé phay",
     "meal": [
       "lunch",
@@ -5148,7 +4735,7 @@ export const foods = [
     ]
   },
   {
-    "id": 292,
+    "id": 268,
     "name": "Gỏi đu đủ tai heo",
     "meal": [
       "lunch",
@@ -5165,7 +4752,7 @@ export const foods = [
     ]
   },
   {
-    "id": 293,
+    "id": 269,
     "name": "Yến mạch sữa chua trái cây",
     "meal": [
       "breakfast",
@@ -5181,7 +4768,7 @@ export const foods = [
     ]
   },
   {
-    "id": 294,
+    "id": 270,
     "name": "Phở cuốn Ngũ Xã",
     "meal": [
       "lunch",
@@ -5197,7 +4784,7 @@ export const foods = [
     ]
   },
   {
-    "id": 295,
+    "id": 271,
     "name": "Súp cua óc heo",
     "meal": [
       "lunch",
@@ -5215,7 +4802,7 @@ export const foods = [
     ]
   },
   {
-    "id": 296,
+    "id": 272,
     "name": "Súp gà nấm hương",
     "meal": [
       "breakfast",
@@ -5233,7 +4820,7 @@ export const foods = [
     ]
   },
   {
-    "id": 297,
+    "id": 273,
     "name": "Súp bí đỏ kem tươi",
     "meal": [
       "breakfast",
@@ -5251,7 +4838,7 @@ export const foods = [
     ]
   },
   {
-    "id": 298,
+    "id": 274,
     "name": "Hoành thánh nước",
     "meal": [
       "breakfast",
@@ -5269,7 +4856,7 @@ export const foods = [
     ]
   },
   {
-    "id": 299,
+    "id": 275,
     "name": "Bánh ướt lòng gà Đà Lạt",
     "meal": [
       "breakfast",
@@ -5284,7 +4871,7 @@ export const foods = [
     ]
   },
   {
-    "id": 300,
+    "id": 276,
     "name": "Bánh đúc nóng",
     "meal": [
       "breakfast",
@@ -5301,7 +4888,7 @@ export const foods = [
     ]
   },
   {
-    "id": 301,
+    "id": 277,
     "name": "Đậu hũ non sốt nấm",
     "meal": [
       "lunch",
@@ -5317,7 +4904,7 @@ export const foods = [
     ]
   },
   {
-    "id": 302,
+    "id": 278,
     "name": "Miến trộn chay",
     "meal": [
       "breakfast",
@@ -5334,7 +4921,7 @@ export const foods = [
     ]
   },
   {
-    "id": 303,
+    "id": 279,
     "name": "Há cảo tôm thịt",
     "meal": [
       "breakfast",
@@ -5352,7 +4939,7 @@ export const foods = [
     ]
   },
   {
-    "id": 304,
+    "id": 280,
     "name": "Xíu mại hấp",
     "meal": [
       "breakfast",
@@ -5370,7 +4957,7 @@ export const foods = [
     ]
   },
   {
-    "id": 305,
+    "id": 281,
     "name": "Bánh bao kim sa",
     "meal": [
       "breakfast",
@@ -5388,7 +4975,7 @@ export const foods = [
     ]
   },
   {
-    "id": 306,
+    "id": 282,
     "name": "Bánh bao xá xíu",
     "meal": [
       "breakfast",
@@ -5406,7 +4993,7 @@ export const foods = [
     ]
   },
   {
-    "id": 307,
+    "id": 283,
     "name": "Bánh bao trứng cút",
     "meal": [
       "breakfast",
@@ -5423,7 +5010,7 @@ export const foods = [
     ]
   },
   {
-    "id": 308,
+    "id": 284,
     "name": "Sủi cảo nước",
     "meal": [
       "lunch",
@@ -5442,7 +5029,7 @@ export const foods = [
     ]
   },
   {
-    "id": 309,
+    "id": 285,
     "name": "Tiểu long bao",
     "meal": [
       "lunch",
@@ -5459,7 +5046,7 @@ export const foods = [
     ]
   },
   {
-    "id": 310,
+    "id": 286,
     "name": "Chân gà hấp tàu xì",
     "meal": [
       "breakfast",
@@ -5476,7 +5063,7 @@ export const foods = [
     ]
   },
   {
-    "id": 311,
+    "id": 287,
     "name": "Bánh cuốn tôm (Cheong fun)",
     "meal": [
       "breakfast",
@@ -5492,7 +5079,7 @@ export const foods = [
     ]
   },
   {
-    "id": 312,
+    "id": 288,
     "name": "Bánh xếp chiên (Gyoza)",
     "meal": [
       "lunch",
@@ -5511,7 +5098,7 @@ export const foods = [
     ]
   },
   {
-    "id": 313,
+    "id": 289,
     "name": "Cá viên chiên mắm tỏi",
     "meal": [
       "lunch",
@@ -5528,7 +5115,7 @@ export const foods = [
     ]
   },
   {
-    "id": 314,
+    "id": 290,
     "name": "Nem chua rán",
     "meal": [
       "lunch",
@@ -5545,7 +5132,7 @@ export const foods = [
     ]
   },
   {
-    "id": 315,
+    "id": 291,
     "name": "Phô mai que",
     "meal": [
       "lunch",
@@ -5562,7 +5149,7 @@ export const foods = [
     ]
   },
   {
-    "id": 316,
+    "id": 292,
     "name": "Khoai tây lắc phô mai",
     "meal": [
       "lunch",
@@ -5579,7 +5166,7 @@ export const foods = [
     ]
   },
   {
-    "id": 317,
+    "id": 293,
     "name": "Khoai lang kén",
     "meal": [
       "lunch",
@@ -5596,7 +5183,7 @@ export const foods = [
     ]
   },
   {
-    "id": 318,
+    "id": 294,
     "name": "Ngô chiên bơ",
     "meal": [
       "lunch",
@@ -5613,7 +5200,7 @@ export const foods = [
     ]
   },
   {
-    "id": 319,
+    "id": 295,
     "name": "Gà rán sốt mật ong",
     "meal": [
       "lunch",
@@ -5630,7 +5217,7 @@ export const foods = [
     ]
   },
   {
-    "id": 320,
+    "id": 296,
     "name": "Da gà chiên giòn",
     "meal": [
       "lunch",
@@ -5647,7 +5234,7 @@ export const foods = [
     ]
   },
   {
-    "id": 321,
+    "id": 297,
     "name": "Cánh gà chiên nước mắm",
     "meal": [
       "dinner",
@@ -5663,7 +5250,7 @@ export const foods = [
     ]
   },
   {
-    "id": 322,
+    "id": 298,
     "name": "Bánh gà chiên",
     "meal": [
       "lunch",
@@ -5680,7 +5267,7 @@ export const foods = [
     ]
   },
   {
-    "id": 323,
+    "id": 299,
     "name": "Bánh tráng nướng Đà Lạt",
     "meal": [
       "lunch",
@@ -5697,7 +5284,7 @@ export const foods = [
     ]
   },
   {
-    "id": 324,
+    "id": 300,
     "name": "Bắp nướng mỡ hành",
     "meal": [
       "dinner",
@@ -5713,7 +5300,7 @@ export const foods = [
     ]
   },
   {
-    "id": 325,
+    "id": 301,
     "name": "Khoai lang mật nướng",
     "meal": [
       "breakfast",
@@ -5730,7 +5317,7 @@ export const foods = [
     ]
   },
   {
-    "id": 326,
+    "id": 302,
     "name": "Trứng gà nướng",
     "meal": [
       "lunch",
@@ -5747,7 +5334,7 @@ export const foods = [
     ]
   },
   {
-    "id": 327,
+    "id": 303,
     "name": "Thịt xiên nướng",
     "meal": [
       "lunch",
@@ -5765,7 +5352,7 @@ export const foods = [
     ]
   },
   {
-    "id": 328,
+    "id": 304,
     "name": "Chân gà nướng muối ớt",
     "meal": [
       "dinner",
@@ -5782,7 +5369,7 @@ export const foods = [
     ]
   },
   {
-    "id": 329,
+    "id": 305,
     "name": "Chuối nếp nướng nước cốt dừa",
     "meal": [
       "lunch",
@@ -5799,7 +5386,7 @@ export const foods = [
     ]
   },
   {
-    "id": 330,
+    "id": 306,
     "name": "Hàu nướng mỡ hành",
     "meal": [
       "dinner",
@@ -5815,7 +5402,7 @@ export const foods = [
     ]
   },
   {
-    "id": 331,
+    "id": 307,
     "name": "Hàu nướng phô mai",
     "meal": [
       "dinner",
@@ -5831,7 +5418,7 @@ export const foods = [
     ]
   },
   {
-    "id": 332,
+    "id": 308,
     "name": "Sò điệp nướng mỡ hành",
     "meal": [
       "dinner",
@@ -5847,7 +5434,7 @@ export const foods = [
     ]
   },
   {
-    "id": 333,
+    "id": 309,
     "name": "Ốc bươu nướng tiêu xanh",
     "meal": [
       "dinner",
@@ -5864,7 +5451,7 @@ export const foods = [
     ]
   },
   {
-    "id": 334,
+    "id": 310,
     "name": "Bánh chuối nướng",
     "meal": [
       "lunch",
@@ -5881,7 +5468,7 @@ export const foods = [
     ]
   },
   {
-    "id": 335,
+    "id": 311,
     "name": "Chè bưởi",
     "meal": [
       "lunch",
@@ -5899,7 +5486,7 @@ export const foods = [
     ]
   },
   {
-    "id": 336,
+    "id": 312,
     "name": "Chè Thái sầu riêng",
     "meal": [
       "lunch",
@@ -5917,7 +5504,7 @@ export const foods = [
     ]
   },
   {
-    "id": 337,
+    "id": 313,
     "name": "Chè khúc bạch",
     "meal": [
       "lunch",
@@ -5935,7 +5522,7 @@ export const foods = [
     ]
   },
   {
-    "id": 338,
+    "id": 314,
     "name": "Chè dừa dầm Hải Phòng",
     "meal": [
       "lunch",
@@ -5953,7 +5540,7 @@ export const foods = [
     ]
   },
   {
-    "id": 339,
+    "id": 315,
     "name": "Chè khoai dẻo",
     "meal": [
       "lunch",
@@ -5971,7 +5558,7 @@ export const foods = [
     ]
   },
   {
-    "id": 340,
+    "id": 316,
     "name": "Chè đậu đen nước cốt dừa",
     "meal": [
       "lunch",
@@ -5988,7 +5575,7 @@ export const foods = [
     ]
   },
   {
-    "id": 341,
+    "id": 317,
     "name": "Sữa chua mít",
     "meal": [
       "lunch",
@@ -6006,7 +5593,7 @@ export const foods = [
     ]
   },
   {
-    "id": 342,
+    "id": 318,
     "name": "Sữa chua nếp cẩm",
     "meal": [
       "breakfast",
@@ -6024,7 +5611,7 @@ export const foods = [
     ]
   },
   {
-    "id": 343,
+    "id": 319,
     "name": "Sữa chua trân châu Hạ Long",
     "meal": [
       "lunch",
@@ -6042,7 +5629,7 @@ export const foods = [
     ]
   },
   {
-    "id": 344,
+    "id": 320,
     "name": "Kem bơ Đà Lạt",
     "meal": [
       "lunch",
@@ -6060,7 +5647,7 @@ export const foods = [
     ]
   },
   {
-    "id": 345,
+    "id": 321,
     "name": "Kem xôi",
     "meal": [
       "lunch",
@@ -6077,7 +5664,7 @@ export const foods = [
     ]
   },
   {
-    "id": 346,
+    "id": 322,
     "name": "Tàu hũ trân châu đường đen",
     "meal": [
       "lunch",
@@ -6095,7 +5682,7 @@ export const foods = [
     ]
   },
   {
-    "id": 347,
+    "id": 323,
     "name": "Tokbokki phô mai cay",
     "meal": [
       "lunch",
@@ -6112,7 +5699,7 @@ export const foods = [
     ]
   },
   {
-    "id": 348,
+    "id": 324,
     "name": "Ốc hương xào bơ tỏi cay",
     "meal": [
       "dinner",
@@ -6128,7 +5715,7 @@ export const foods = [
     ]
   },
   {
-    "id": 349,
+    "id": 325,
     "name": "Ốc len xào dừa cay",
     "meal": [
       "dinner",
@@ -6144,7 +5731,7 @@ export const foods = [
     ]
   },
   {
-    "id": 350,
+    "id": 326,
     "name": "Mực rim me cay",
     "meal": [
       "lunch",
@@ -6161,7 +5748,7 @@ export const foods = [
     ]
   },
   {
-    "id": 351,
+    "id": 327,
     "name": "Khô gà lá chanh",
     "meal": [
       "lunch",
@@ -6178,7 +5765,7 @@ export const foods = [
     ]
   },
   {
-    "id": 352,
+    "id": 328,
     "name": "Khô bò vắt chanh",
     "meal": [
       "lunch",
@@ -6195,7 +5782,7 @@ export const foods = [
     ]
   },
   {
-    "id": 353,
+    "id": 329,
     "name": "Gà ủ muối chấm muối ớt xanh",
     "meal": [
       "lunch",
@@ -6212,7 +5799,7 @@ export const foods = [
     ]
   },
   {
-    "id": 354,
+    "id": 330,
     "name": "Cánh gà sốt cay Hàn Quốc",
     "meal": [
       "lunch",
@@ -6230,7 +5817,7 @@ export const foods = [
     ]
   },
   {
-    "id": 355,
+    "id": 331,
     "name": "Bánh tráng bơ tỏi ớt",
     "meal": [
       "lunch",
@@ -6247,7 +5834,7 @@ export const foods = [
     ]
   },
   {
-    "id": 356,
+    "id": 332,
     "name": "Bánh tráng trộn sa tế",
     "meal": [
       "lunch",
@@ -6265,7 +5852,7 @@ export const foods = [
     ]
   },
   {
-    "id": 357,
+    "id": 333,
     "name": "Bánh tráng cuốn sốt bơ",
     "meal": [
       "lunch",
@@ -6284,7 +5871,7 @@ export const foods = [
     ]
   },
   {
-    "id": 358,
+    "id": 334,
     "name": "Bánh tráng chấm sốt me",
     "meal": [
       "lunch",
@@ -6302,7 +5889,7 @@ export const foods = [
     ]
   },
   {
-    "id": 359,
+    "id": 335,
     "name": "Chân gà sả tắc",
     "meal": [
       "lunch",
@@ -6320,7 +5907,7 @@ export const foods = [
     ]
   },
   {
-    "id": 360,
+    "id": 336,
     "name": "Chân gà sốt Thái",
     "meal": [
       "lunch",
@@ -6338,7 +5925,7 @@ export const foods = [
     ]
   },
   {
-    "id": 361,
+    "id": 337,
     "name": "Xoài lắc muối tôm",
     "meal": [
       "lunch",
@@ -6355,7 +5942,7 @@ export const foods = [
     ]
   },
   {
-    "id": 362,
+    "id": 338,
     "name": "Cóc lắc bò khô",
     "meal": [
       "lunch",
@@ -6372,7 +5959,7 @@ export const foods = [
     ]
   },
   {
-    "id": 363,
+    "id": 339,
     "name": "Gỏi khô bò",
     "meal": [
       "lunch",
@@ -6391,7 +5978,7 @@ export const foods = [
     ]
   },
   {
-    "id": 364,
+    "id": 340,
     "name": "Nộm bò khô Hà Nội",
     "meal": [
       "lunch",
@@ -6409,7 +5996,7 @@ export const foods = [
     ]
   },
   {
-    "id": 365,
+    "id": 341,
     "name": "Nộm chân gà rút xương",
     "meal": [
       "lunch",
@@ -6427,7 +6014,7 @@ export const foods = [
     ]
   },
   {
-    "id": 366,
+    "id": 342,
     "name": "Bì cuốn",
     "meal": [
       "lunch",
@@ -6444,7 +6031,7 @@ export const foods = [
     ]
   },
   {
-    "id": 367,
+    "id": 343,
     "name": "Bánh tráng phơi sương cuốn thịt",
     "meal": [
       "lunch",
@@ -6461,7 +6048,7 @@ export const foods = [
     ]
   },
   {
-    "id": 368,
+    "id": 344,
     "name": "Cà phê đen đá",
     "meal": [
       "breakfast",
@@ -6478,7 +6065,7 @@ export const foods = [
     ]
   },
   {
-    "id": 369,
+    "id": 345,
     "name": "Bạc xỉu",
     "meal": [
       "breakfast",
@@ -6497,7 +6084,7 @@ export const foods = [
     ]
   },
   {
-    "id": 370,
+    "id": 346,
     "name": "Cà phê muối Huế",
     "meal": [
       "breakfast",
@@ -6515,7 +6102,7 @@ export const foods = [
     ]
   },
   {
-    "id": 371,
+    "id": 347,
     "name": "Cà phê trứng Hà Nội",
     "meal": [
       "breakfast",
@@ -6533,7 +6120,7 @@ export const foods = [
     ]
   },
   {
-    "id": 372,
+    "id": 348,
     "name": "Cà phê cốt dừa",
     "meal": [
       "breakfast",
@@ -6551,7 +6138,7 @@ export const foods = [
     ]
   },
   {
-    "id": 373,
+    "id": 349,
     "name": "Cold Brew cam sả",
     "meal": [
       "breakfast",
@@ -6569,7 +6156,7 @@ export const foods = [
     ]
   },
   {
-    "id": 374,
+    "id": 350,
     "name": "Latte đá",
     "meal": [
       "breakfast",
@@ -6586,7 +6173,7 @@ export const foods = [
     ]
   },
   {
-    "id": 375,
+    "id": 351,
     "name": "Americano đá",
     "meal": [
       "breakfast",
@@ -6603,7 +6190,7 @@ export const foods = [
     ]
   },
   {
-    "id": 376,
+    "id": 352,
     "name": "Trà sữa trân châu đường đen",
     "meal": [
       "lunch",
@@ -6622,7 +6209,7 @@ export const foods = [
     ]
   },
   {
-    "id": 377,
+    "id": 353,
     "name": "Trà sữa truyền thống",
     "meal": [
       "lunch",
@@ -6641,7 +6228,7 @@ export const foods = [
     ]
   },
   {
-    "id": 378,
+    "id": 354,
     "name": "Trà sữa ô long nướng",
     "meal": [
       "lunch",
@@ -6659,7 +6246,7 @@ export const foods = [
     ]
   },
   {
-    "id": 379,
+    "id": 355,
     "name": "Trà sữa Thái xanh",
     "meal": [
       "lunch",
@@ -6677,7 +6264,7 @@ export const foods = [
     ]
   },
   {
-    "id": 380,
+    "id": 356,
     "name": "Trà sữa Thái đỏ",
     "meal": [
       "lunch",
@@ -6695,7 +6282,7 @@ export const foods = [
     ]
   },
   {
-    "id": 381,
+    "id": 357,
     "name": "Trà sữa matcha đậu đỏ",
     "meal": [
       "lunch",
@@ -6712,7 +6299,7 @@ export const foods = [
     ]
   },
   {
-    "id": 382,
+    "id": 358,
     "name": "Trà sữa khoai môn",
     "meal": [
       "lunch",
@@ -6731,7 +6318,7 @@ export const foods = [
     ]
   },
   {
-    "id": 383,
+    "id": 359,
     "name": "Trà sữa kem cheese",
     "meal": [
       "lunch",
@@ -6749,7 +6336,7 @@ export const foods = [
     ]
   },
   {
-    "id": 384,
+    "id": 360,
     "name": "Trà sữa gạo rang",
     "meal": [
       "lunch",
@@ -6766,7 +6353,7 @@ export const foods = [
     ]
   },
   {
-    "id": 385,
+    "id": 361,
     "name": "Hồng trà sữa pudding",
     "meal": [
       "lunch",
@@ -6785,7 +6372,7 @@ export const foods = [
     ]
   },
   {
-    "id": 386,
+    "id": 362,
     "name": "Trà đào cam sả",
     "meal": [
       "breakfast",
@@ -6805,7 +6392,7 @@ export const foods = [
     ]
   },
   {
-    "id": 387,
+    "id": 363,
     "name": "Trà vải",
     "meal": [
       "lunch",
@@ -6824,7 +6411,7 @@ export const foods = [
     ]
   },
   {
-    "id": 388,
+    "id": 364,
     "name": "Trà chanh giã tay",
     "meal": [
       "lunch",
@@ -6843,7 +6430,7 @@ export const foods = [
     ]
   },
   {
-    "id": 389,
+    "id": 365,
     "name": "Trà tắc mật ong",
     "meal": [
       "breakfast",
@@ -6863,7 +6450,7 @@ export const foods = [
     ]
   },
   {
-    "id": 390,
+    "id": 366,
     "name": "Trà mãng cầu",
     "meal": [
       "lunch",
@@ -6881,7 +6468,7 @@ export const foods = [
     ]
   },
   {
-    "id": 391,
+    "id": 367,
     "name": "Trà dâu tằm",
     "meal": [
       "lunch",
@@ -6899,7 +6486,7 @@ export const foods = [
     ]
   },
   {
-    "id": 392,
+    "id": 368,
     "name": "Trà ổi hồng",
     "meal": [
       "lunch",
@@ -6917,7 +6504,7 @@ export const foods = [
     ]
   },
   {
-    "id": 393,
+    "id": 369,
     "name": "Nước dừa tươi",
     "meal": [
       "breakfast",
@@ -6936,7 +6523,7 @@ export const foods = [
     ]
   },
   {
-    "id": 394,
+    "id": 370,
     "name": "Rau má đậu xanh sữa dừa",
     "meal": [
       "lunch",
@@ -6954,7 +6541,7 @@ export const foods = [
     ]
   },
   {
-    "id": 395,
+    "id": 371,
     "name": "Đá me đậu phộng",
     "meal": [
       "lunch",
@@ -6973,7 +6560,7 @@ export const foods = [
     ]
   },
   {
-    "id": 396,
+    "id": 372,
     "name": "Chanh tuyết",
     "meal": [
       "lunch",
@@ -6991,7 +6578,7 @@ export const foods = [
     ]
   },
   {
-    "id": 397,
+    "id": 373,
     "name": "Soda chanh bạc hà",
     "meal": [
       "lunch",
@@ -7010,7 +6597,7 @@ export const foods = [
     ]
   },
   {
-    "id": 398,
+    "id": 374,
     "name": "Sinh tố bơ",
     "meal": [
       "breakfast",
@@ -7029,7 +6616,7 @@ export const foods = [
     ]
   },
   {
-    "id": 399,
+    "id": 375,
     "name": "Sinh tố xoài",
     "meal": [
       "lunch",
@@ -7046,7 +6633,7 @@ export const foods = [
     ]
   },
   {
-    "id": 400,
+    "id": 376,
     "name": "Sinh tố mãng cầu",
     "meal": [
       "lunch",
@@ -7063,7 +6650,7 @@ export const foods = [
     ]
   },
   {
-    "id": 401,
+    "id": 377,
     "name": "Sinh tố dâu tây",
     "meal": [
       "lunch",
@@ -7080,7 +6667,7 @@ export const foods = [
     ]
   },
   {
-    "id": 402,
+    "id": 378,
     "name": "Sinh tố sapoche (hồng xiêm)",
     "meal": [
       "lunch",
@@ -7098,7 +6685,7 @@ export const foods = [
     ]
   },
   {
-    "id": 403,
+    "id": 379,
     "name": "Sinh tố dừa",
     "meal": [
       "lunch",
@@ -7115,7 +6702,7 @@ export const foods = [
     ]
   },
   {
-    "id": 404,
+    "id": 380,
     "name": "Sinh tố việt quất",
     "meal": [
       "breakfast",
@@ -7133,7 +6720,7 @@ export const foods = [
     ]
   },
   {
-    "id": 405,
+    "id": 381,
     "name": "Sinh tố chuối bơ đậu phộng",
     "meal": [
       "breakfast",
@@ -7151,7 +6738,7 @@ export const foods = [
     ]
   },
   {
-    "id": 406,
+    "id": 382,
     "name": "Nước ép cam tươi",
     "meal": [
       "breakfast",
@@ -7170,7 +6757,7 @@ export const foods = [
     ]
   },
   {
-    "id": 407,
+    "id": 383,
     "name": "Nước ép ổi",
     "meal": [
       "breakfast",
@@ -7189,7 +6776,7 @@ export const foods = [
     ]
   },
   {
-    "id": 408,
+    "id": 384,
     "name": "Nước ép dưa hấu",
     "meal": [
       "lunch",
@@ -7207,7 +6794,7 @@ export const foods = [
     ]
   },
   {
-    "id": 409,
+    "id": 385,
     "name": "Nước ép thơm (dứa)",
     "meal": [
       "lunch",
@@ -7225,7 +6812,7 @@ export const foods = [
     ]
   },
   {
-    "id": 410,
+    "id": 386,
     "name": "Nước ép cà rốt cam",
     "meal": [
       "breakfast",
@@ -7243,7 +6830,7 @@ export const foods = [
     ]
   },
   {
-    "id": 411,
+    "id": 387,
     "name": "Nước ép táo",
     "meal": [
       "breakfast",
@@ -7262,7 +6849,7 @@ export const foods = [
     ]
   },
   {
-    "id": 412,
+    "id": 388,
     "name": "Nước ép cóc ổi",
     "meal": [
       "lunch",
@@ -7280,7 +6867,7 @@ export const foods = [
     ]
   },
   {
-    "id": 413,
+    "id": 389,
     "name": "Nước ép cần tây táo",
     "meal": [
       "breakfast",

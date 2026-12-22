@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chiên">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25 103 L103 25" stroke="#c78348" stroke-width="4"/>
+      <path d="M37 81 L54 71 L58 90 Z" fill="#f5b858"/>
+      <ellipse cx="67" cy="61" rx="14" ry="11.5" fill="#ff9461" transform="rotate(-45 67 61)"/>
+      <circle cx="86" cy="42" r="12.5" fill="#ffd44d"/>
+    </g>
+</g>
+</svg>

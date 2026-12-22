@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chế độ sáng">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#f5a623" stroke-width="4.4">
+        <path d="M64 16 V26 M64 102 V112 M16 64 H26 M102 64 H112"/>
+        <path d="M30 30 L37 37 M91 91 L98 98 M98 30 L91 37 M37 91 L30 98"/>
+      </g>
+      <circle cx="64" cy="64" r="26" fill="#ffd44d"/>
+    </g>
+</g>
+</svg>

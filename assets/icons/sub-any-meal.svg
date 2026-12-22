@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Gì cũng được">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 64 C14 58 20 58 24 60 M114 64 C114 58 108 58 104 60" stroke-width="3.8"/>
+      <circle cx="64" cy="64" r="40" fill="#7d5547"/>
+      <circle cx="64" cy="64" r="32" fill="#ffd466"/>
+      <circle cx="51" cy="56" r="7.5" fill="#ff7055"/>
+      <ellipse cx="75" cy="56" rx="7" ry="4.5" fill="#6cc26e" transform="rotate(20 75 56)"/>
+      <circle cx="63" cy="76" r="7.5" fill="#fffaf2"/>
+      <circle cx="49" cy="74" r="4" fill="#ff9f43" stroke="none"/>
+      <circle cx="78" cy="73" r="4" fill="#ff7055" stroke="none"/>
+    </g>
+</g>
+</svg>

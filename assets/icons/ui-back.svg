@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Quay lại">
+  <g stroke="#4e2112" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 128 C52 123 55 119 59 115 L112 64 C121 56 135 62 135 75 V98 H188 C201 98 208 106 208 119 V137 C208 150 201 158 188 158 H135 V181 C135 194 121 200 112 192 L59 141 C55 137 52 133 52 128 Z" fill="#ff9774"/>
+    <path d="M74 126 L118 83 C121 80 124 81 124 86 V108 H186 C192 108 196 111 196 117" stroke="#ffd8c7" stroke-width="4" fill="none"/>
+  </g>
+</svg>

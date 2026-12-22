@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Chế độ tối">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 24 C54 22 32 45 34 74 C36 99 60 112 86 102 C68 100 57 86 58 67 C59 48 69 32 84 24 Z" fill="#ffd44d"/>
+      <path d="M92 36 C93 40.5 95 42.5 99.5 44 C95 45.5 93 47.5 92 52 C91 47.5 89 45.5 84.5 44 C89 42.5 91 40.5 92 36 Z" fill="#ffd84d" stroke="#d4891c" stroke-width="1.5"/>
+    </g>
+</g>
+</svg>

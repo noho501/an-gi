@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Trộn / Cuốn">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-24 64 64)">
+        <rect x="26" y="42" width="76" height="44" rx="18" fill="#fffaf2"/>
+        <ellipse cx="48" cy="64" rx="10" ry="13" fill="#ff8466"/>
+        <ellipse cx="72" cy="64" rx="11" ry="13" fill="#6cc26e"/>
+        <path d="M84 52 C92 56 92 72 84 76" stroke="#ff9a8e" stroke-width="3"/>
+      </g>
+    </g>
+</g>
+</svg>

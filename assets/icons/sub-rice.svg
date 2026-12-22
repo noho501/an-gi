@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="60" height="60" fill="none" role="img" aria-label="Cơm">
+<g transform="scale(2)">
+<g stroke="#4e2112" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25 66 C27 40 44 30 64 30 C84 30 101 40 103 66 Z" fill="#ffffff"/>
+      <path d="M46 47 C49 45 52 45 54 47 M66 41 C69 39 72 39 74 41 M76 53 C79 51 82 51 84 53" stroke="#dfd3c8" stroke-width="2"/>
+      <path d="M20 66 H108 C105 94 89 107 64 107 C39 107 23 94 20 66 Z" fill="#ff9774"/>
+      <path d="M46 106 H82 C82 111 78 114 73 114 H55 C50 114 46 111 46 106 Z" fill="#e65b42"/>
+    </g>
+</g>
+</svg>
