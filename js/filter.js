@@ -4,7 +4,7 @@ const QUESTION_FLOW = {
   'Ăn no': [
     {
       id: 'subcategory',
-      title: 'Bạn đang thèm gì?',
+      title: 'Hôm nay thèm món gì nè?',
       options: [
         { id: 'rice', icon: 'sub-rice', label: 'Cơm' },
         { id: 'broth', icon: 'sub-broth', label: 'Món nước' },
@@ -18,7 +18,7 @@ const QUESTION_FLOW = {
   'Ăn nhẹ': [
     {
       id: 'subcategory',
-      title: 'Bạn muốn gì?',
+      title: 'Bạn muốn ăn gì nào?',
       options: [
         { id: 'healthy', icon: 'sub-healthy', label: 'Healthy' },
         { id: 'bread', icon: 'sub-bread', label: 'Bánh' },
@@ -31,7 +31,7 @@ const QUESTION_FLOW = {
   'Ăn vặt': [
     {
       id: 'subcategory',
-      title: 'Bạn thích kiểu nào?',
+      title: 'Ăn vặt gì cho vui miệng?',
       options: [
         { id: 'fried', icon: 'sub-fried', label: 'Chiên' },
         { id: 'grilled', icon: 'sub-grilled-snack', label: 'Nướng' },
@@ -45,7 +45,7 @@ const QUESTION_FLOW = {
   'Đồ uống': [
     {
       id: 'subcategory',
-      title: 'Bạn muốn uống gì?',
+      title: 'Làm một ly gì cho đã?',
       options: [
         { id: 'coffee', icon: 'sub-coffee', label: 'Coffee' },
         { id: 'milkTea', icon: 'sub-milk-tea', label: 'Trà sữa' },

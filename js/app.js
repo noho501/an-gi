@@ -392,7 +392,9 @@ function showQuestions(index) {
   const question = questions[state.questionIndex];
   const selected = state.answers[question.id];
   const mealPeriod = getMealPeriod(state.mealPeriod);
-  refs.questionProgress.textContent = `Câu ${state.questionIndex + 1}/${questions.length}`;
+  if (refs.questionProgress) {
+    refs.questionProgress.textContent = `Câu ${state.questionIndex + 1}/${questions.length}`;
+  }
   refs.questionTitle.textContent = question.title;
   refs.questionSubtitle.innerHTML = `${renderIcon(getMealIconKey(mealPeriod), { size: 18 })}<span>${escapeHtml(mealPeriod.label)} · ${escapeHtml(state.currentCategory)}</span>`;
   refs.questionOptions.innerHTML = question.options
@@ -528,7 +530,9 @@ function renderSwipeHeader() {
   refs.swipeSubtitle.textContent = remaining
     ? `${remaining} món hợp ${mealPeriod.label.toLowerCase()}`
     : 'Đang chuẩn bị món cho bạn';
-  refs.swipeCount.textContent = state.filteredIds.length ? `${Math.min(state.deckCursor + 1, state.filteredIds.length)}/${state.filteredIds.length}` : '0/0';
+  if (refs.swipeCount) {
+    refs.swipeCount.textContent = state.filteredIds.length ? `${Math.min(state.deckCursor + 1, state.filteredIds.length)}/${state.filteredIds.length}` : '0/0';
+  }
   renderSwipeDots();
 }
 
@@ -548,6 +552,7 @@ function renderSwipeDots() {
 }
 
 function renderSwipeSummary() {
+  if (!refs.swipeSummary) return;
   const mealPeriod = getMealPeriod(state.mealPeriod);
   const summary = getAnswerSummary(state.currentCategory, state.answers);
   const chips = [
@@ -572,18 +577,11 @@ function createStackCards() {
       <div class="card-body">
         <div class="card-meta">
           <span class="card-category-badge"></span>
-          <span class="card-price"></span>
         </div>
-        <h2 class="card-name"></h2>
-        <div class="card-bottom">
-          <div class="card-info">
-            <p class="card-desc"></p>
-            <div class="card-tags"></div>
-          </div>
-          <div class="card-media">
-            <img class="card-image" alt="" decoding="async" draggable="false" />
-          </div>
+        <div class="card-media">
+          <img class="card-image" alt="" decoding="async" draggable="false" />
         </div>
+        <h2 class="card-name"><span class="card-name__text"></span></h2>
       </div>
     `;
 
@@ -667,15 +665,6 @@ function renderStack({ reactionState = '', reactionParams = {} } = {}) {
 
 function hydrateCard(card, food, stackIndex) {
   const meta = getFoodMeta(food);
-  const tagMarkup = meta.mealTags
-    .slice(0, 3)
-    .map((periodId) => {
-      const period = getMealPeriod(periodId);
-      return `<span class="card-tag">${renderIcon(getMealIconKey(period), { size: 16 })}<span>${escapeHtml(period.shortLabel)}</span></span>`;
-    })
-    .join('');
-  const topicTags = [...meta.tags].slice(0, 3).map((tag) => `#${tag}`).join(' · ');
-
   const cardMedia = card.querySelector('.card-media');
   const cardImage = card.querySelector('.card-image');
   const imageSrc = getFoodImage(food);
@@ -692,13 +681,11 @@ function hydrateCard(card, food, stackIndex) {
     cardMedia.classList.remove('is-loading');
   }
 
+  const cardName = card.querySelector('.card-name');
+  const cardNameText = card.querySelector('.card-name__text');
   card.querySelector('.card-category-badge').textContent = `${food.category} · ${food.style}`;
-  card.querySelector('.card-price').textContent = topicTags || '#recommended';
-  card.querySelector('.card-name').textContent = food.name;
-  card.querySelector('.card-desc').textContent = meta.mealTagLabels.join(' · ');
-  const fallbackPeriod = getMealPeriod(state.mealPeriod);
-  card.querySelector('.card-tags').innerHTML = tagMarkup
-    || `<span class="card-tag">${renderIcon(getMealIconKey(fallbackPeriod), { size: 16 })}<span>${escapeHtml(fallbackPeriod.shortLabel)}</span></span>`;
+  cardName.classList.toggle('card-name--long', String(food.name || '').length >= 24);
+  cardNameText.textContent = food.name;
   card.setAttribute('aria-label', `${food.name}. ${food.category}. ${meta.mealTagLabels.join(', ')}`);
 }
 
@@ -1049,7 +1036,7 @@ function renderBuddyByRemaining() {
 
 function setBuddyReaction(reactionState, params = {}) {
   const reaction = state.reactionEngine.pick(reactionState, params);
-  refs.foodBuddyEmoji.innerHTML = renderIcon(reaction.emoji, { size: 42 });
+  refs.foodBuddyEmoji.innerHTML = renderIcon(reaction.emoji, { size: 58 });
   refs.foodBuddyMessage.textContent = reaction.message;
   return reaction;
 }

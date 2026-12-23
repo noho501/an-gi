@@ -6,6 +6,7 @@
   --surface-soft: #fff1e3;
   --surface-chip: #fff2e5;
   --surface-bubble: #ffead8;
+  --surface-speech: #ffe5a3;
   --surface-pill: #ffe2cf;
   --surface-tag: #ffe8c9;
   --surface-action: #fffaf5;
@@ -30,6 +31,7 @@
   --border-soft: #f6d4be;
   --border-chip: #f6cbb1;
   --border-bubble: #f8d0b8;
+  --border-speech: #f7cf86;
   --border-action: #ed9672;
   --border-card: #ff9774;
 
@@ -39,6 +41,7 @@
   --lip-secondary: #e9a77f;
   --lip-primary: #e65b42;
   --lip-round: #ecc5ab;
+  --lip-speech: #f0be74;
   --lip-danger: #b83232;
   --shadow-ambient: rgba(213, 108, 54, 0.16);
 
@@ -105,6 +108,7 @@
   --surface-soft: #35241d;
   --surface-chip: #36241d;
   --surface-bubble: #3b271f;
+  --surface-speech: #4a3723;
   --surface-pill: #472e24;
   --surface-tag: #442d22;
   --surface-action: #33221b;
@@ -127,6 +131,7 @@
   --border-soft: #52382c;
   --border-chip: #5d3f32;
   --border-bubble: #634234;
+  --border-speech: #735535;
   --border-action: #8d5742;
   --border-card: #d97757;
 
@@ -136,6 +141,7 @@
   --lip-secondary: #1c110d;
   --lip-primary: #b8412c;
   --lip-round: #180f0c;
+  --lip-speech: #291c12;
   --lip-danger: #a62828;
   --shadow-ambient: rgba(0, 0, 0, 0.42);
 
@@ -457,6 +463,10 @@ ul {
   justify-content: center;
   gap: 6px;
   max-width: 100%;
+}
+
+.screen-header__title:first-child {
+  margin-top: 0;
 }
 
 .screen-header__title-text {
@@ -902,6 +912,7 @@ ul {
    ============================================================ */
 
 #screen-swipe {
+  --card-h: clamp(310px, 40dvh, 348px);
   position: relative;
   min-height: 100dvh;
   padding: 0 var(--screen-px) calc(clamp(10px, 1.8dvh, 18px) + env(safe-area-inset-bottom, 0px));
@@ -964,6 +975,7 @@ ul {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding-top: clamp(14px, 3dvh, 30px);
   min-height: 0;
   width: 100%;
 }
@@ -972,14 +984,14 @@ ul {
   position: relative;
   width: 100%;
   padding-top: clamp(20px, 3dvh, 28px);
-  margin-top: clamp(44px, 6.8dvh, 66px);
+  margin-top: clamp(46px, 7.2dvh, 68px);
 }
 
 #card-container {
   position: relative;
   z-index: 5;
   width: 100%;
-  min-height: clamp(292px, 36dvh, 328px);
+  height: calc(var(--card-h) + 28px);
   overflow: visible;
 }
 
@@ -997,8 +1009,7 @@ ul {
   right: 0;
   margin: 0 auto;
   width: min(100%, 420px);
-  min-height: clamp(244px, 31dvh, 276px);
-  height: auto;
+  height: var(--card-h);
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-card);
@@ -1069,13 +1080,18 @@ ul {
   opacity: var(--skip-opacity);
 }
 
-/* Card Body — Hybrid 3-Row Grid (Full-width meta + title, 2-col info + media) */
+/* Card Body — Vertical Showcase Card (Uniform Height: Badge -> Hero 4:3 Media -> Fixed 2-Line Dish Name) */
 .card-body {
   position: relative;
   flex: 1 1 auto;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  padding: clamp(14px, 2.2dvh, 20px) clamp(14px, 4.2vw, 20px) clamp(16px, 2.4dvh, 20px);
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: clamp(10px, 1.6dvh, 14px);
+  padding: clamp(16px, 2.2dvh, 20px) clamp(16px, 4.5vw, 22px) clamp(14px, 2dvh, 18px);
   background: transparent;
 }
 
@@ -1096,18 +1112,18 @@ ul {
 
 .card-meta {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-  margin-bottom: clamp(10px, 1.5dvh, 12px);
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 0;
 }
 
 .card-category-badge {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--accent-on);
@@ -1117,73 +1133,42 @@ ul {
   letter-spacing: 0.04em;
 }
 
-.card-price {
-  font-size: clamp(11px, 3vw, 12.5px);
-  font-weight: 700;
-  color: var(--text-muted);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
 .card-name {
   margin: 0;
-  font-size: var(--fs-card-name);
+  width: 100%;
+  height: clamp(50px, 6.4dvh, 60px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(20px, 5.4vw, 24px);
   font-weight: 850;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--text-primary);
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.card-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(120px, 44%, 168px);
-  gap: clamp(10px, 3vw, 14px);
-  align-items: end;
-  margin-top: auto;
-  padding-top: clamp(10px, 1.8dvh, 14px);
+.card-name--long {
+  font-size: clamp(17.5px, 4.5vw, 21px);
+  line-height: 1.18;
 }
 
-.card-info {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(8px, 1.4dvh, 12px);
-  min-width: 0;
-}
-
-.card-desc {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  line-height: 1.38;
+.card-name__text {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-.card-tags,
 .history-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.card-tags {
-  margin-top: 0;
-}
-
-.card-tag,
 .history-tag {
   display: inline-flex;
   align-items: center;
@@ -1199,12 +1184,13 @@ ul {
   font-weight: 750;
 }
 
-/* Card Media — Corner Framed 4:3 Portrait (No multiply blend to protect real photos & dark mode) */
+/* Card Media — Centered Hero 4:3 Showcase (No multiply blend to protect real photos & dark mode) */
 .card-media {
   position: relative;
-  width: 100%;
+  width: min(100%, clamp(198px, 60vw, 248px));
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius-media);
+  flex-shrink: 0;
+  border-radius: 20px;
   overflow: hidden;
   border: 1.5px solid var(--border-soft);
   background: var(--surface-soft);
@@ -1263,37 +1249,67 @@ ul {
   transform: scale(1.3);
 }
 
-/* Food Buddy Speech Bubble */
+/* Food Buddy Speech Bubble (Top Position — Standalone Cat + Butter-Yellow Pointer Bubble) */
 .food-buddy {
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 54px;
-  padding: clamp(7px, 1.2dvh, 10px) 13px;
-  border-radius: var(--radius-bubble);
-  border: 1.5px solid var(--border-bubble);
-  background: var(--surface-bubble);
-  box-shadow: 0 3px 0 var(--lip-round);
+  gap: clamp(10px, 3vw, 14px);
+  padding: 2px 2px 0;
   flex-shrink: 0;
 }
 
 .food-buddy__emoji {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  background: var(--surface-card);
-  border: 1.5px solid var(--border-soft);
+}
+
+.food-buddy__bubble {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: clamp(10px, 1.5dvh, 14px) clamp(26px, 6.5vw, 32px) clamp(10px, 1.5dvh, 14px) clamp(16px, 4vw, 20px);
+  border-radius: 22px;
+  border: 2px solid var(--border-speech);
+  background: var(--surface-speech);
+  box-shadow: 0 3px 0 var(--lip-speech);
+}
+
+.food-buddy__bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 56%;
+  width: 12px;
+  height: 12px;
+  background: var(--surface-speech);
+  border-left: 2px solid var(--border-speech);
+  border-bottom: 2px solid var(--border-speech);
+  border-radius: 0 0 0 3px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.food-buddy__bubble::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: -8px;
+  width: 26px;
+  height: 26px;
+  background: url('../assets/icons/ui-sparkle.svg') center / contain no-repeat;
+  pointer-events: none;
 }
 
 .food-buddy__message {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: clamp(13px, 3.5vw, 14.5px);
-  line-height: 1.35;
-  font-weight: 800;
+  font-size: clamp(14px, 3.8vw, 15.5px);
+  line-height: 1.3;
+  font-weight: 850;
+  text-align: center;
   color: var(--text-primary);
 }
 
@@ -1922,9 +1938,17 @@ ul {
 
 /* Tier 1 — Medium-short mobile viewports (<= 739px) */
 @media (max-height: 739px) {
+  #screen-swipe {
+    --card-h: clamp(276px, 38dvh, 308px);
+  }
+
   .stage-mascot {
     height: 48px;
     bottom: calc(100% - 7px);
+  }
+
+  .swipe-stage {
+    padding-top: 10px;
   }
 
   .swipe-deck-frame,
@@ -1933,21 +1957,21 @@ ul {
     padding-top: 18px;
   }
 
-  #card-container {
-    min-height: clamp(264px, 37dvh, 298px);
+  .card-media {
+    width: min(100%, clamp(178px, 54vw, 224px));
   }
 
-  .food-card {
-    min-height: 224px;
-  }
-
-  .card-bottom {
-    grid-template-columns: minmax(0, 1fr) clamp(112px, 42%, 148px);
+  .card-name {
+    height: 50px;
   }
 }
 
 /* Tier 2 — Short viewports (iPhone SE, Android small <= 680px) */
 @media (max-height: 680px) {
+  #screen-swipe {
+    --card-h: clamp(262px, 37dvh, 290px);
+  }
+
   .question-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -1961,46 +1985,59 @@ ul {
     text-align: center;
   }
 
-  .summary-row {
-    gap: 5px;
-    padding: 0;
-  }
-
-  .summary-chip {
-    min-height: 26px;
-    padding: 3px 10px;
-  }
-
   .food-buddy {
-    grid-template-columns: 40px minmax(0, 1fr);
-    min-height: 46px;
-    padding: 6px 11px;
+    gap: 10px;
   }
 
   .food-buddy__emoji {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
 
   .food-buddy__emoji .app-icon {
-    width: 36px;
-    height: 36px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .food-buddy__bubble {
+    padding: 9px 24px 9px 14px;
+    border-radius: 18px;
+  }
+
+  .food-buddy__bubble::after {
+    width: 22px;
+    height: 22px;
+    top: -6px;
   }
 
   .card-body {
-    padding: 12px clamp(12px, 3.8vw, 16px) 14px;
+    gap: 8px;
+    padding: 13px clamp(14px, 4vw, 18px) 13px;
   }
 
-  .card-bottom {
-    padding-top: 8px;
+  .card-media {
+    width: min(100%, clamp(168px, 50vw, 210px));
+  }
+
+  .card-name {
+    height: 48px;
   }
 }
 
 /* Tier 3 — iPhone SE Safari with URL bar (<= 640px) */
 @media (max-height: 640px) {
+  #screen-swipe {
+    --card-h: clamp(232px, 37dvh, 258px);
+  }
+
   .stage-mascot,
   .swipe-dots {
     display: none;
+  }
+
+  .swipe-stage {
+    padding-top: 4px;
   }
 
   .swipe-deck-frame,
@@ -2009,16 +2046,17 @@ ul {
     padding-top: 14px;
   }
 
-  #card-container {
-    min-height: clamp(236px, 38dvh, 268px);
+  .card-media {
+    width: min(100%, clamp(148px, 44vw, 184px));
   }
 
-  .food-card {
-    min-height: 204px;
+  .card-name {
+    height: 44px;
+    font-size: clamp(18px, 4.8vw, 21px);
   }
 
-  .card-bottom {
-    grid-template-columns: minmax(0, 1fr) clamp(100px, 40%, 132px);
+  .card-name--long {
+    font-size: clamp(16px, 4.2vw, 18.5px);
   }
 
   .home-hero-card {
@@ -2035,17 +2073,20 @@ ul {
     width: 40px;
     height: 40px;
   }
-
-  .card-desc {
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-  }
 }
 
 /* Tier 4 — Ultra-short / Landscape mobile (<= 560px) */
 @media (max-height: 560px) {
+  #screen-swipe {
+    --card-h: clamp(202px, 36dvh, 224px);
+  }
+
   .stage-backdrop {
     display: none;
+  }
+
+  .swipe-stage {
+    padding-top: 0;
   }
 
   .swipe-deck-frame,
@@ -2063,20 +2104,12 @@ ul {
     height: 48px;
   }
 
-  #card-container {
-    min-height: clamp(206px, 38dvh, 236px);
+  .card-media {
+    width: min(100%, clamp(128px, 38vw, 156px));
   }
 
-  .food-card {
-    min-height: 180px;
-  }
-
-  .card-bottom {
-    grid-template-columns: minmax(0, 1fr) 96px;
-  }
-
-  .card-desc {
-    display: none;
+  .card-name {
+    height: 40px;
   }
 
   .selected-popup__food-image {
@@ -2098,12 +2131,22 @@ ul {
   }
 
   .card-name {
-    font-size: 20px;
+    font-size: 18.5px;
   }
 
-  .card-bottom {
-    grid-template-columns: minmax(0, 1fr) 104px;
-    gap: 8px;
+  .card-name--long {
+    font-size: 16px;
+  }
+
+  .food-buddy__emoji {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  .food-buddy__emoji .app-icon {
+    width: 44px;
+    height: 44px;
   }
 }
 
