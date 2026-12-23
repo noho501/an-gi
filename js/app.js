@@ -575,13 +575,10 @@ function createStackCards() {
       <span class="hint-like" aria-hidden="true"><span>CHỐT</span>${renderIcon('ui-thumbs-up', { size: 18 })}</span>
       <span class="hint-skip" aria-hidden="true"><span>BỎ QUA</span>${renderIcon('ui-close-x', { size: 16 })}</span>
       <div class="card-body">
-        <div class="card-meta">
-          <span class="card-category-badge"></span>
-        </div>
+        <h2 class="card-name"><span class="card-name__text"></span></h2>
         <div class="card-media">
           <img class="card-image" alt="" decoding="async" draggable="false" />
         </div>
-        <h2 class="card-name"><span class="card-name__text"></span></h2>
       </div>
     `;
 
@@ -683,7 +680,6 @@ function hydrateCard(card, food, stackIndex) {
 
   const cardName = card.querySelector('.card-name');
   const cardNameText = card.querySelector('.card-name__text');
-  card.querySelector('.card-category-badge').textContent = `${food.category} · ${food.style}`;
   cardName.classList.toggle('card-name--long', String(food.name || '').length >= 24);
   cardNameText.textContent = food.name;
   card.setAttribute('aria-label', `${food.name}. ${food.category}. ${meta.mealTagLabels.join(', ')}`);

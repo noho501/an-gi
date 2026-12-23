@@ -1,4 +1,4 @@
-const CACHE_NAME = 'an-gi-static-v14';
+const CACHE_NAME = 'an-gi-static-v17';
 const IMAGE_CACHE_NAME = 'an-gi-images-v1';
 const MAX_CACHED_IMAGES = 150;
 const NETWORK_TIMEOUT_MS = 2500;

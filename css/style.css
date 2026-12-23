@@ -912,7 +912,7 @@ ul {
    ============================================================ */
 
 #screen-swipe {
-  --card-h: clamp(310px, 40dvh, 348px);
+  --card-h: clamp(308px, 40dvh, 352px);
   position: relative;
   min-height: 100dvh;
   padding: 0 var(--screen-px) calc(clamp(10px, 1.8dvh, 18px) + env(safe-area-inset-bottom, 0px));
@@ -975,7 +975,6 @@ ul {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: clamp(14px, 3dvh, 30px);
   min-height: 0;
   width: 100%;
 }
@@ -983,8 +982,8 @@ ul {
 .swipe-deck-frame {
   position: relative;
   width: 100%;
-  padding-top: clamp(20px, 3dvh, 28px);
-  margin-top: clamp(46px, 7.2dvh, 68px);
+  padding-top: clamp(16px, 2.4dvh, 22px);
+  margin-top: 0;
 }
 
 #card-container {
@@ -1080,7 +1079,7 @@ ul {
   opacity: var(--skip-opacity);
 }
 
-/* Card Body — Vertical Showcase Card (Uniform Height: Badge -> Hero 4:3 Media -> Fixed 2-Line Dish Name) */
+/* Card Body — Full-Width Vertical Showcase Card (Uniform Height: Fixed 2-Line Dish Name -> Full-Width Media) */
 .card-body {
   position: relative;
   flex: 1 1 auto;
@@ -1088,10 +1087,9 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   text-align: center;
-  gap: clamp(10px, 1.6dvh, 14px);
-  padding: clamp(16px, 2.2dvh, 20px) clamp(16px, 4.5vw, 22px) clamp(14px, 2dvh, 18px);
+  gap: clamp(10px, 1.5dvh, 14px);
+  padding: clamp(14px, 2dvh, 18px) clamp(14px, 3.8vw, 18px) clamp(14px, 2dvh, 18px);
   background: transparent;
 }
 
@@ -1136,22 +1134,22 @@ ul {
 .card-name {
   margin: 0;
   width: 100%;
-  height: clamp(50px, 6.4dvh, 60px);
+  height: clamp(48px, 6.2dvh, 58px);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: clamp(20px, 5.4vw, 24px);
+  font-size: clamp(21px, 5.8vw, 26px);
   font-weight: 850;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
 .card-name--long {
-  font-size: clamp(17.5px, 4.5vw, 21px);
-  line-height: 1.18;
+  font-size: clamp(18px, 4.7vw, 21.5px);
+  line-height: 1.16;
 }
 
 .card-name__text {
@@ -1184,13 +1182,13 @@ ul {
   font-weight: 750;
 }
 
-/* Card Media — Centered Hero 4:3 Showcase (No multiply blend to protect real photos & dark mode) */
+/* Card Media — Full-Width Hero Frame (No multiply blend to protect real photos & dark mode) */
 .card-media {
   position: relative;
-  width: min(100%, clamp(198px, 60vw, 248px));
-  aspect-ratio: 4 / 3;
-  flex-shrink: 0;
-  border-radius: 20px;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 18px;
   overflow: hidden;
   border: 1.5px solid var(--border-soft);
   background: var(--surface-soft);
@@ -1249,11 +1247,13 @@ ul {
   transform: scale(1.3);
 }
 
-/* Food Buddy Speech Bubble (Top Position — Standalone Cat + Butter-Yellow Pointer Bubble) */
+/* Food Buddy Speech Bubble (Anchored above Swipe Card — Standalone Cat + Butter-Yellow Pointer Bubble) */
 .food-buddy {
   display: flex;
   align-items: center;
   gap: clamp(10px, 3vw, 14px);
+  width: min(100%, 420px);
+  margin: 0 auto clamp(12px, 2dvh, 18px);
   padding: 2px 2px 0;
   flex-shrink: 0;
 }
@@ -1939,7 +1939,7 @@ ul {
 /* Tier 1 — Medium-short mobile viewports (<= 739px) */
 @media (max-height: 739px) {
   #screen-swipe {
-    --card-h: clamp(276px, 38dvh, 308px);
+    --card-h: clamp(272px, 38dvh, 308px);
   }
 
   .stage-mascot {
@@ -1947,29 +1947,29 @@ ul {
     bottom: calc(100% - 7px);
   }
 
-  .swipe-stage {
-    padding-top: 10px;
-  }
-
-  .swipe-deck-frame,
   .home-card-frame {
     margin-top: 38px;
     padding-top: 18px;
   }
 
-  .card-media {
-    width: min(100%, clamp(178px, 54vw, 224px));
+  .swipe-deck-frame {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+
+  .food-buddy {
+    margin-bottom: 12px;
   }
 
   .card-name {
-    height: 50px;
+    height: 48px;
   }
 }
 
 /* Tier 2 — Short viewports (iPhone SE, Android small <= 680px) */
 @media (max-height: 680px) {
   #screen-swipe {
-    --card-h: clamp(262px, 37dvh, 290px);
+    --card-h: clamp(256px, 36dvh, 286px);
   }
 
   .question-options {
@@ -2013,22 +2013,18 @@ ul {
 
   .card-body {
     gap: 8px;
-    padding: 13px clamp(14px, 4vw, 18px) 13px;
-  }
-
-  .card-media {
-    width: min(100%, clamp(168px, 50vw, 210px));
+    padding: 12px 13px 13px;
   }
 
   .card-name {
-    height: 48px;
+    height: 46px;
   }
 }
 
 /* Tier 3 — iPhone SE Safari with URL bar (<= 640px) */
 @media (max-height: 640px) {
   #screen-swipe {
-    --card-h: clamp(232px, 37dvh, 258px);
+    --card-h: clamp(228px, 36dvh, 256px);
   }
 
   .stage-mascot,
@@ -2036,27 +2032,27 @@ ul {
     display: none;
   }
 
-  .swipe-stage {
-    padding-top: 4px;
-  }
-
-  .swipe-deck-frame,
   .home-card-frame {
     margin-top: 0;
     padding-top: 14px;
   }
 
-  .card-media {
-    width: min(100%, clamp(148px, 44vw, 184px));
+  .swipe-deck-frame {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+
+  .food-buddy {
+    margin-bottom: 10px;
   }
 
   .card-name {
-    height: 44px;
-    font-size: clamp(18px, 4.8vw, 21px);
+    height: 42px;
+    font-size: clamp(18.5px, 4.9vw, 22px);
   }
 
   .card-name--long {
-    font-size: clamp(16px, 4.2vw, 18.5px);
+    font-size: clamp(16.5px, 4.3vw, 19px);
   }
 
   .home-hero-card {
@@ -2078,20 +2074,20 @@ ul {
 /* Tier 4 — Ultra-short / Landscape mobile (<= 560px) */
 @media (max-height: 560px) {
   #screen-swipe {
-    --card-h: clamp(202px, 36dvh, 224px);
+    --card-h: clamp(198px, 35dvh, 222px);
   }
 
   .stage-backdrop {
     display: none;
   }
 
-  .swipe-stage {
-    padding-top: 0;
-  }
-
   .swipe-deck-frame,
   .home-card-frame {
     padding-top: 0;
+  }
+
+  .food-buddy {
+    margin-bottom: 8px;
   }
 
   .end-icon {
@@ -2104,12 +2100,8 @@ ul {
     height: 48px;
   }
 
-  .card-media {
-    width: min(100%, clamp(128px, 38vw, 156px));
-  }
-
   .card-name {
-    height: 40px;
+    height: 38px;
   }
 
   .selected-popup__food-image {
