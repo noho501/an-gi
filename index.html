@@ -116,8 +116,7 @@
       <header class="screen-header">
         <button id="btn-question-back" class="icon-btn" aria-label="Quay lại câu trước"><img class="app-icon" src="./assets/icons/ui-back.svg" width="20" height="20" style="--icon-size:20px" alt="" decoding="async" draggable="false" aria-hidden="true" /></button>
         <div class="screen-header__center">
-          <span id="question-progress" class="screen-header__eyebrow">Câu 1/2</span>
-          <h2 id="question-title" class="screen-header__title">Bạn thích kiểu nào?</h2>
+          <h2 id="question-title" class="screen-header__title">Bạn muốn ăn gì nào?</h2>
         </div>
         <div class="top-bar-spacer" aria-hidden="true"></div>
       </header>
@@ -136,7 +135,6 @@
       <header class="screen-header">
         <button class="icon-btn" id="btn-back" aria-label="Quay lại chỉnh bộ lọc"><img class="app-icon" src="./assets/icons/ui-back.svg" width="20" height="20" style="--icon-size:20px" alt="" decoding="async" draggable="false" aria-hidden="true" /></button>
         <div class="screen-header__center">
-          <span id="swipe-count" class="screen-header__eyebrow">1/10</span>
           <h2 id="swipe-title" class="screen-header__title">Chọn món</h2>
           <p id="swipe-subtitle" class="screen-header__caption">Đang chuẩn bị món cho bạn</p>
         </div>
@@ -146,7 +144,12 @@
         </div>
       </header>
 
-      <div id="swipe-filter-summary" class="summary-row" aria-label="Bộ lọc hiện tại"></div>
+      <section id="food-buddy" class="food-buddy" aria-live="polite" aria-label="Food Buddy">
+        <span id="food-buddy-emoji" class="food-buddy__emoji" aria-hidden="true"><img class="app-icon" src="./assets/icons/mood-happy.svg" width="58" height="58" style="--icon-size:58px" alt="" decoding="async" draggable="false" aria-hidden="true" /></span>
+        <div class="food-buddy__bubble">
+          <p id="food-buddy-message" class="food-buddy__message">Hôm nay mình ăn gì đây?</p>
+        </div>
+      </section>
 
       <div class="swipe-stage">
         <div class="swipe-deck-frame">
@@ -156,11 +159,6 @@
         </div>
         <div id="swipe-dots" class="swipe-dots" aria-hidden="true"></div>
       </div>
-
-      <section id="food-buddy" class="food-buddy" aria-live="polite" aria-label="Food Buddy">
-        <span id="food-buddy-emoji" class="food-buddy__emoji" aria-hidden="true"><img class="app-icon" src="./assets/icons/mood-happy.svg" width="42" height="42" style="--icon-size:42px" alt="" decoding="async" draggable="false" aria-hidden="true" /></span>
-        <p id="food-buddy-message" class="food-buddy__message">Hôm nay mình ăn gì đây?</p>
-      </section>
 
       <div class="swipe-toolbar">
         <button id="btn-shuffle" class="btn-secondary"><img class="app-icon" src="./assets/icons/ui-dice.svg" width="20" height="20" style="--icon-size:20px" alt="" decoding="async" draggable="false" aria-hidden="true" /><span>Món khác</span></button>

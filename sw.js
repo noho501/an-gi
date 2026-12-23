@@ -1,6 +1,7 @@
-const CACHE_NAME = 'an-gi-static-v8';
+const CACHE_NAME = 'an-gi-static-v14';
 const IMAGE_CACHE_NAME = 'an-gi-images-v1';
 const MAX_CACHED_IMAGES = 150;
+const NETWORK_TIMEOUT_MS = 2500;
 
 const ICON_ASSETS = [
   'cat-annhe',
@@ -154,18 +155,33 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function handleNetworkFirst(request) {
-  try {
-    const response = await fetch(request);
+  const cached = await caches.match(request);
+
+  const networkPromise = fetch(new Request(request, { cache: 'no-cache' })).then(async (response) => {
     if (response && response.status === 200 && response.type === 'basic') {
       const copy = response.clone();
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, copy);
     }
     return response;
-  } catch {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    throw new Error('Offline and not cached');
+  });
+
+  if (!cached) {
+    return networkPromise;
+  }
+
+  let timerId = 0;
+  const timeoutPromise = new Promise((resolve) => {
+    timerId = setTimeout(() => resolve(cached), NETWORK_TIMEOUT_MS);
+  });
+
+  try {
+    return await Promise.race([
+      networkPromise.catch(() => cached),
+      timeoutPromise,
+    ]);
+  } finally {
+    clearTimeout(timerId);
   }
 }
 
