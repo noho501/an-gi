@@ -136,9 +136,27 @@ async function loadFoods() {
   }
 }
 
+function isLocalDevHost() {
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+}
+
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+
+  if (isLocalDevHost()) {
+    // Dev local: không cài Service Worker & tự dọn cache an-gi-* cũ để F5 luôn lấy ảnh/code mới ngay
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((reg) => reg.unregister())))
+      .catch(() => undefined);
+    if ('caches' in window) {
+      caches.keys()
+        .then((keys) => Promise.all(keys.filter((key) => key.startsWith('an-gi-')).map((key) => caches.delete(key))))
+        .catch(() => undefined);
+    }
+    return;
+  }
 
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);

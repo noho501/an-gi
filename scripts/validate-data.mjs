@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { foods, getFoods } from '../js/foodData.js';
 import { QUESTION_FLOW, filterFoods } from '../js/filter.js';
@@ -225,6 +226,25 @@ for (const [curr, total, expected] of tokenCases) {
 }
 
 const coveragePct = foods.length ? ((foodsWithImage / foods.length) * 100).toFixed(1) : '0.0';
+
+// 9. Validate centralized js/version.js (used by sw.js via importScripts)
+const versionFilePath = path.join(REPO_ROOT, 'js', 'version.js');
+if (!fs.existsSync(versionFilePath)) {
+  errors.push('Thiếu file js/version.js cho Service Worker.');
+} else {
+  const sandbox = { self: {} };
+  vm.runInNewContext(fs.readFileSync(versionFilePath, 'utf8'), sandbox);
+  const v = sandbox.self.AN_GI_VERSIONS;
+  if (
+    !v
+    || !/^an-gi-static-v\d+$/.test(v.STATIC_CACHE_NAME || '')
+    || !/^an-gi-images-v\d+$/.test(v.IMAGE_CACHE_NAME || '')
+    || !/^\d+\.\d+\.\d+$/.test(v.APP_VERSION || '')
+  ) {
+    errors.push(`Cấu hình trong js/version.js không hợp lệ: ${JSON.stringify(v)}`);
+  }
+}
+
 console.log(`Validated ${foods.length} dishes across ${VALID_CATEGORIES.size} categories.`);
 console.log(`Image coverage: ${foodsWithImage}/${foods.length} (${coveragePct}%).`);
 if (warnings.length) {
