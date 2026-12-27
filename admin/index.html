@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#ff7055" />
+  <title>Ăn Gì? Admin — Quản Lý Món Ăn</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body>
+  <div id="admin-root">
+    <!-- Loading splash -->
+    <div id="view-loading" class="center-screen">
+      <div class="loading-card">
+        <img src="/assets/logo.svg" alt="Ăn Gì logo" width="48" height="48" />
+        <p>Đang kiểm tra phiên đăng nhập…</p>
+      </div>
+    </div>
+
+    <!-- Login view -->
+    <main id="view-login" class="center-screen" hidden>
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-brand">
+          <img src="/assets/logo.svg" alt="Ăn Gì logo" width="44" height="44" />
+          <div>
+            <h1 id="login-title">Ăn Gì? Admin</h1>
+            <p>Quản lý thực đơn &amp; dữ liệu D1 SQLite</p>
+          </div>
+        </div>
+
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="login-username">Tài khoản</label>
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Nhập tài khoản quản trị"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Mật khẩu</label>
+            <div class="password-input-wrap">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu"
+                required
+              />
+              <button
+                type="button"
+                id="btn-toggle-password"
+                class="icon-ghost-btn"
+                aria-label="Hiện hoặc ẩn mật khẩu"
+                aria-pressed="false"
+              >
+                <svg class="pw-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="alert-box alert-box--error" role="alert" hidden></div>
+
+          <button id="btn-login-submit" type="submit" class="btn btn-primary btn-full">
+            Đăng nhập quản trị
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <a href="/" class="link-muted">← Quay lại ứng dụng Ăn Gì?</a>
+          <button type="button" id="btn-login-theme" class="btn-chip" aria-label="Đổi giao diện sáng tối">🌙 Giao diện</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dashboard view -->
+    <div id="view-dashboard" class="dashboard-shell" hidden>
+      <header class="admin-header">
+        <div class="admin-header__inner">
+          <div class="admin-brand">
+            <img src="/assets/logo.svg" alt="Ăn Gì logo" width="34" height="34" />
+            <div>
+              <strong>Ăn Gì? Admin</strong>
+              <span class="admin-brand__sub">D1 SQLite · Quản lý món ăn</span>
+            </div>
+          </div>
+
+          <div class="admin-header__actions">
+            <a href="/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Mở App ↗</a>
+            <button type="button" id="btn-open-health" class="btn btn-secondary btn-sm">Sức khỏe dữ liệu</button>
+            <button type="button" id="btn-open-audit" class="btn btn-secondary btn-sm">Nhật ký</button>
+            <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm">Đổi mật khẩu</button>
+            <button type="button" id="btn-theme-toggle" class="btn btn-icon" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng/tối">🌙</button>
+            <div class="user-pill">
+              <span id="admin-user-label">admin</span>
+              <button type="button" id="btn-logout" class="btn-link-danger">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <!-- KPI Strip -->
+        <section class="kpi-grid" aria-label="Thống kê tổng quan">
+          <article class="kpi-card">
+            <span class="kpi-card__label">Đang hiển thị</span>
+            <strong id="kpi-active" class="kpi-card__value">0</strong>
+            <span id="kpi-inactive" class="kpi-card__meta">0 món đang ẩn</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Ăn no</span>
+            <strong id="kpi-cat-anno" class="kpi-card__value">0</strong>
+            <span class="kpi-card__meta">Món chính</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Ăn nhẹ</span>
+            <strong id="kpi-cat-annhe" class="kpi-card__value">0</strong>
+            <span class="kpi-card__meta">Nhẹ bụng &amp; bánh</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Ăn vặt</span>
+            <strong id="kpi-cat-anvat" class="kpi-card__value">0</strong>
+            <span class="kpi-card__meta">Đồ ăn vặt</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Đồ uống</span>
+            <strong id="kpi-cat-douong" class="kpi-card__value">0</strong>
+            <span class="kpi-card__meta">Nước &amp; trà sữa</span>
+          </article>
+          <article class="kpi-card kpi-card--accent">
+            <span class="kpi-card__label">Độ phủ ảnh</span>
+            <strong id="kpi-images" class="kpi-card__value">0%</strong>
+            <span id="kpi-images-meta" class="kpi-card__meta">0 / 0 món có ảnh</span>
+          </article>
+        </section>
+
+        <!-- Low coverage warning banner -->
+        <section id="health-banner" class="alert-box alert-box--warn" hidden>
+          <div class="alert-box__row">
+            <span id="health-banner-text"></span>
+            <button type="button" id="btn-banner-health" class="btn btn-secondary btn-sm">Xem chi tiết</button>
+          </div>
+        </section>
+
+        <!-- Filter & Action Toolbar -->
+        <section class="toolbar-card" aria-label="Bộ lọc và tìm kiếm">
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                id="filter-search"
+                class="search-input"
+                type="search"
+                placeholder="Tìm tên món (có dấu / không dấu) hoặc ID…"
+                aria-label="Tìm kiếm món ăn"
+              />
+            </div>
+            <button type="button" id="btn-add-food" class="btn btn-primary">
+              + Thêm món mới
+            </button>
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="filter-category" aria-label="Lọc theo danh mục">
+              <option value="">Tất cả danh mục</option>
+              <option value="Ăn no">Ăn no</option>
+              <option value="Ăn nhẹ">Ăn nhẹ</option>
+              <option value="Ăn vặt">Ăn vặt</option>
+              <option value="Đồ uống">Đồ uống</option>
+            </select>
+
+            <select id="filter-meal" aria-label="Lọc theo khung giờ">
+              <option value="">Tất cả khung giờ</option>
+              <option value="breakfast">Bữa sáng</option>
+              <option value="lunch">Bữa trưa</option>
+              <option value="dinner">Bữa tối</option>
+              <option value="late-night">Ăn khuya</option>
+            </select>
+
+            <select id="filter-style" aria-label="Lọc theo kiểu món">
+              <option value="">Tất cả kiểu</option>
+              <option value="Món nước">Món nước</option>
+              <option value="Món khô">Món khô</option>
+            </select>
+
+            <select id="filter-image" aria-label="Lọc theo hình ảnh">
+              <option value="all">Tất cả ảnh</option>
+              <option value="yes">Đã có ảnh thật</option>
+              <option value="no">Chưa có ảnh</option>
+            </select>
+
+            <select id="filter-status" aria-label="Lọc theo trạng thái">
+              <option value="active">Đang hiển thị</option>
+              <option value="inactive">Đã ẩn (Soft Delete)</option>
+              <option value="all">Tất cả trạng thái</option>
+            </select>
+
+            <select id="filter-sort" aria-label="Sắp xếp">
+              <option value="updated_desc">Mới cập nhật</option>
+              <option value="id_asc">ID tăng dần</option>
+              <option value="id_desc">ID giảm dần</option>
+              <option value="name_asc">Tên A → Z</option>
+            </select>
+
+            <button type="button" id="btn-reset-filters" class="btn btn-secondary btn-sm">Đặt lại lọc</button>
+          </div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="table-card" aria-label="Danh sách món ăn">
+          <div class="table-card__head">
+            <span id="table-summary">Đang tải dữ liệu…</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="foods-table">
+              <thead>
+                <tr>
+                  <th>Ảnh</th>
+                  <th>ID</th>
+                  <th>Tên món</th>
+                  <th>Danh mục &amp; Kiểu</th>
+                  <th>Khung giờ</th>
+                  <th>Tags</th>
+                  <th>Trạng thái</th>
+                  <th class="col-actions">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="foods-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="table-empty" class="empty-state" hidden>
+            <p>Không tìm thấy món ăn nào khớp bộ lọc hiện tại.</p>
+          </div>
+
+          <div class="table-footer">
+            <span id="pagination-info" class="pagination-info"></span>
+            <nav id="pagination-nav" class="pagination-nav" aria-label="Phân trang"></nav>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal: Create / Edit Food -->
+    <div id="food-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="food-modal-title">
+      <div class="modal__backdrop" data-close-modal="food-modal"></div>
+      <div class="modal__sheet modal__sheet--lg" role="document">
+        <header class="modal__header">
+          <h2 id="food-modal-title">Thêm món mới</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="food-modal" aria-label="Đóng">✕</button>
+        </header>
+
+        <form id="food-form" class="modal__body form-stack" novalidate>
+          <input type="hidden" id="food-id" value="" />
+
+          <div id="food-form-error" class="alert-box alert-box--error" role="alert" hidden></div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label for="food-name">Tên món ăn <span class="req">*</span></label>
+              <span id="food-name-counter" class="field__hint">0 / 60</span>
+            </div>
+            <input
+              id="food-name"
+              type="text"
+              maxlength="60"
+              placeholder="VD: Bún đậu mắm tôm, Trà sữa ô long nướng…"
+              required
+            />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label>Danh mục <span class="req">*</span></label>
+              <div id="food-category-group" class="pill-group" role="radiogroup" aria-label="Danh mục"></div>
+            </div>
+
+            <div class="field">
+              <label>Kiểu món <span class="req">*</span></label>
+              <div id="food-style-group" class="pill-group" role="radiogroup" aria-label="Kiểu món">
+                <button type="button" class="pill-choice" data-style="Món nước">🍜 Món nước</button>
+                <button type="button" class="pill-choice" data-style="Món khô">🍽️ Món khô</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Nhóm con (tự động gắn tags chuẩn cho bộ lọc app)</label>
+            <div id="food-subcategory-group" class="pill-group"></div>
+          </div>
+
+          <div class="field">
+            <label>Khung giờ ăn phù hợp <span class="req">*</span></label>
+            <div id="food-meal-group" class="pill-group">
+              <button type="button" class="pill-choice" data-meal="breakfast">🍳 Bữa sáng</button>
+              <button type="button" class="pill-choice" data-meal="lunch">☀️ Bữa trưa</button>
+              <button type="button" class="pill-choice" data-meal="dinner">🌙 Bữa tối</button>
+              <button type="button" class="pill-choice" data-meal="late-night">🌃 Ăn khuya</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label for="food-tag-input">Tags bộ lọc <span class="req">*</span></label>
+              <span class="field__hint">Nhấn Enter hoặc dấu phẩy để thêm tag</span>
+            </div>
+            <div id="food-tags-chips" class="tags-editor"></div>
+            <div class="tag-input-row">
+              <input
+                id="food-tag-input"
+                type="text"
+                placeholder="Thêm tag nâng cao (vd: spicy, broth, rice…)"
+              />
+              <button type="button" id="btn-add-tag" class="btn btn-secondary btn-sm">Thêm tag</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Hình ảnh món ăn (tùy chọn)</label>
+            <div class="image-mode-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-image-mode="asset" role="tab">Kho ảnh có sẵn</button>
+              <button type="button" class="tab-btn" data-image-mode="url" role="tab">Dán URL https://</button>
+              <button type="button" class="tab-btn" data-image-mode="none" role="tab">Không dùng ảnh (SVG)</button>
+            </div>
+
+            <div class="image-editor-layout">
+              <div class="image-editor-controls">
+                <div id="image-panel-asset" class="image-panel">
+                  <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                      </svg>
+                    </span>
+                    <input
+                      id="asset-search-input"
+                      class="search-input"
+                      type="search"
+                      placeholder="Tìm ảnh trong assets/foods/ (vd: bun-bo, com-tam…)"
+                      aria-label="Tìm ảnh trong kho"
+                    />
+                  </div>
+                  <div id="asset-picker-list" class="asset-picker-list"></div>
+                </div>
+
+                <div id="image-panel-url" class="image-panel" hidden>
+                  <input
+                    id="food-image-url"
+                    type="url"
+                    placeholder="https://example.com/mon-an.webp"
+                  />
+                  <p class="field__hint">Chỉ chấp nhận đường dẫn <code>assets/foods/*.webp</code>, <code>/media/foods/*</code> hoặc URL <code>https://</code>.</p>
+                </div>
+
+                <div id="image-panel-none" class="image-panel" hidden>
+                  <p class="field__hint">Món ăn sẽ tự động hiển thị ảnh minh họa Warm Kawaii SVG theo danh mục.</p>
+                </div>
+              </div>
+
+              <div class="image-preview-box">
+                <span class="field__hint">Xem trước (4:3)</span>
+                <img id="food-image-preview" class="image-preview-img" alt="Xem trước ảnh món ăn" />
+                <span id="food-image-path-label" class="image-path-label">Dùng SVG mặc định</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field--inline">
+            <label class="checkbox-label">
+              <input id="food-is-active" type="checkbox" checked />
+              <span>Đang hiển thị trên ứng dụng Ăn Gì?</span>
+            </label>
+          </div>
+        </form>
+
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="food-modal">Hủy</button>
+          <button type="submit" form="food-form" id="btn-save-food" class="btn btn-primary">Lưu món ăn</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Confirm Action (Hide / Restore / Permanent Delete) -->
+    <div id="confirm-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal__backdrop" data-close-modal="confirm-modal"></div>
+      <div class="modal__sheet modal__sheet--sm" role="document">
+        <header class="modal__header">
+          <h2 id="confirm-modal-title">Xác nhận thao tác</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="confirm-modal" aria-label="Đóng">✕</button>
+        </header>
+        <div class="modal__body">
+          <p id="confirm-modal-message"></p>
+          <div id="confirm-danger-check" class="danger-confirm-box" hidden>
+            <label for="confirm-danger-input">Nhập chữ <strong>XOA</strong> để xác nhận xóa vĩnh viễn:</label>
+            <input id="confirm-danger-input" type="text" autocomplete="off" placeholder="XOA" />
+          </div>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Hủy</button>
+          <button type="button" id="btn-confirm-ok" class="btn btn-danger">Xác nhận</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Health Report -->
+    <div id="health-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="health-modal-title">
+      <div class="modal__backdrop" data-close-modal="health-modal"></div>
+      <div class="modal__sheet modal__sheet--lg" role="document">
+        <header class="modal__header">
+          <h2 id="health-modal-title">Sức khỏe dữ liệu (23 Subcategory)</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="health-modal" aria-label="Đóng">✕</button>
+        </header>
+        <div id="health-modal-body" class="modal__body">
+          <p>Đang tải báo cáo…</p>
+        </div>
+        <footer class="modal__footer modal__footer--between">
+          <button type="button" id="btn-purge-cache" class="btn btn-secondary btn-sm">Làm mới cache /api/foods</button>
+          <button type="button" class="btn btn-primary" data-close-modal="health-modal">Đóng</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Audit Logs -->
+    <div id="audit-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
+      <div class="modal__backdrop" data-close-modal="audit-modal"></div>
+      <div class="modal__sheet modal__sheet--lg" role="document">
+        <header class="modal__header">
+          <h2 id="audit-modal-title">Nhật ký thao tác gần đây</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="audit-modal" aria-label="Đóng">✕</button>
+        </header>
+        <div id="audit-modal-body" class="modal__body">
+          <p>Đang tải nhật ký…</p>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-primary" data-close-modal="audit-modal">Đóng</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Change Password -->
+    <div id="password-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+      <div class="modal__backdrop" data-close-modal="password-modal"></div>
+      <div class="modal__sheet modal__sheet--sm" role="document">
+        <header class="modal__header">
+          <h2 id="password-modal-title">Đổi mật khẩu quản trị</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="password-modal" aria-label="Đóng">✕</button>
+        </header>
+        <form id="password-form" class="modal__body form-stack" novalidate>
+          <div id="password-form-error" class="alert-box alert-box--error" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="pw-current">Mật khẩu hiện tại <span class="req">*</span></label>
+            <div class="password-input-wrap">
+              <input id="pw-current" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu hiện tại" required />
+              <button type="button" class="icon-ghost-btn" data-toggle-pw="pw-current" aria-label="Hiện hoặc ẩn mật khẩu hiện tại" aria-pressed="false">
+                <svg class="pw-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pw-new">Mật khẩu mới <span class="req">*</span></label>
+            <div class="password-input-wrap">
+              <input id="pw-new" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Tối thiểu 8 ký tự" required />
+              <button type="button" class="icon-ghost-btn" data-toggle-pw="pw-new" aria-label="Hiện hoặc ẩn mật khẩu mới" aria-pressed="false">
+                <svg class="pw-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pw-confirm">Nhập lại mật khẩu mới <span class="req">*</span></label>
+            <div class="password-input-wrap">
+              <input id="pw-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Nhập lại giống mật khẩu mới" required />
+              <button type="button" class="icon-ghost-btn" data-toggle-pw="pw-confirm" aria-label="Hiện hoặc ẩn mật khẩu xác nhận" aria-pressed="false">
+                <svg class="pw-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="field__hint">Mật khẩu mới sẽ được băm bằng PBKDF2-SHA256 và lưu trực tiếp vào bảng <code>admin_users</code> trên D1 SQLite.</p>
+        </form>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="password-modal">Hủy</button>
+          <button type="submit" form="password-form" id="btn-save-password" class="btn btn-primary">Lưu mật khẩu mới</button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/admin/js/adminApp.js"></script>
+</body>
+</html>

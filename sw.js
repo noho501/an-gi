@@ -3,6 +3,7 @@ importScripts('./js/version.js');
 const {
   STATIC_CACHE_NAME: CACHE_NAME,
   IMAGE_CACHE_NAME,
+  API_CACHE_NAME = 'an-gi-api-v1',
 } = self.AN_GI_VERSIONS;
 
 const MAX_CACHED_IMAGES = 150;
@@ -35,7 +36,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const activeCaches = new Set([CACHE_NAME, IMAGE_CACHE_NAME]);
+  const activeCaches = new Set([CACHE_NAME, IMAGE_CACHE_NAME, API_CACHE_NAME]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -53,6 +54,21 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never cache Admin UI or Admin APIs — always Network-Only
+  if (
+    url.pathname === '/admin'
+    || url.pathname.startsWith('/admin/')
+    || url.pathname.startsWith('/api/admin/')
+  ) {
+    return;
+  }
+
+  // Public foods API — Network-First with offline cache fallback
+  if (url.pathname === '/api/foods') {
+    event.respondWith(handlePublicFoodsRequest(event.request));
+    return;
+  }
 
   if (url.pathname.includes('/assets/foods/')) {
     event.respondWith(handleFoodImageRequest(event.request));
@@ -75,6 +91,21 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+async function handlePublicFoodsRequest(request) {
+  const cache = await caches.open(API_CACHE_NAME);
+  try {
+    const response = await fetch(request);
+    if (response && response.status === 200) {
+      await cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    throw error;
+  }
+}
 
 async function handleFoodImageRequest(request) {
   const cache = await caches.open(IMAGE_CACHE_NAME);

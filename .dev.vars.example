@@ -1,0 +1,7 @@
+# Copy this file to `.dev.vars` for local development (`.dev.vars` is gitignored).
+# Run `npm run auth:hash -- --init-dev-vars` to generate `.dev.vars` automatically.
+
+APP_ENV=local
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=
+SESSION_SECRET=

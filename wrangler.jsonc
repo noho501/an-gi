@@ -1,0 +1,35 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "an-gi",
+	"main": "worker/src/index.js",
+	"compatibility_date": "2026-01-01",
+	"build": {
+		"command": "node scripts/prepare-assets.mjs",
+		"watch_dir": [
+			"index.html",
+			"manifest.json",
+			"sw.js",
+			"css",
+			"js",
+			"assets",
+			"admin"
+		]
+	},
+	"assets": {
+		"directory": "./.wrangler-assets",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*",
+			"/admin",
+			"/admin/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "an-gi-db",
+			"database_id": "95e8aaca-e1cf-414b-8a73-4e48128456df",
+			"migrations_dir": "migrations"
+		}
+	]
+}

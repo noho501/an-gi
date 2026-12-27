@@ -7023,5 +7023,34 @@ export const foods = [
 ];
 
 export async function getFoods() {
-  return Promise.resolve(foods);
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return Promise.resolve(foods);
+  }
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? window.setTimeout(() => controller.abort(), 5000) : 0;
+
+  try {
+    const response = await fetch('./api/foods', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+
+    if (response.ok) {
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+          return data;
+        }
+      }
+    }
+  } catch {
+    // Fallback cleanly to local static dataset (e.g., offline first load or static preview without Worker)
+  } finally {
+    if (timeoutId) window.clearTimeout(timeoutId);
+  }
+
+  return foods;
 }
