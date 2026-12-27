@@ -12,7 +12,7 @@
   "categories": ["food", "lifestyle"],
   "icons": [
     {
-      "src": "assets/logo.svg",
+      "src": "/media/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

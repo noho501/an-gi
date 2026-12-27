@@ -1,21 +1,27 @@
 {
   "name": "an-gi",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
-  "description": "Ăn Gì? — Mobile-first food picker web app with local & Cloudflare Workers + D1 SQLite Admin",
+  "description": "Ăn Gì? — Mobile-first food picker web app with local & Cloudflare Workers + D1 SQLite + R2 + Workers AI Admin",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "prepare:assets": "node scripts/prepare-assets.mjs",
     "dev": "npm run prepare:assets && wrangler dev --ip 127.0.0.1 --port 8787",
+    "dev:offline": "npm run prepare:assets && wrangler dev --ip 127.0.0.1 --port 8787 --remote-bindings=false",
     "deploy": "npm run prepare:assets && wrangler deploy",
     "db:seed:gen": "node scripts/seed-d1.mjs",
     "db:migrate:local": "wrangler d1 migrations apply an-gi-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply an-gi-db --remote",
     "db:reset:local": "node scripts/reset-local-db.mjs",
     "db:sync:crawler": "node scripts/sync-crawler-to-d1.mjs",
+    "r2:migrate:local": "node scripts/r2-media.mjs migrate --local",
+    "r2:migrate:remote": "node scripts/r2-media.mjs migrate --remote",
+    "r2:verify:local": "node scripts/r2-media.mjs verify --local",
+    "r2:verify:remote": "node scripts/r2-media.mjs verify --remote",
+    "r2:pull-local": "node scripts/r2-media.mjs pull-local",
     "auth:hash": "node scripts/hash-password.mjs",
     "validate": "node scripts/validate-data.mjs",
     "test:admin": "node scripts/test-admin-api.mjs"

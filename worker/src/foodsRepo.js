@@ -1,3 +1,4 @@
+import { findSimilarDishes } from './similarity.js';
 import {
   evaluateSubcategoryCoverage,
   normalizeName,
@@ -268,7 +269,19 @@ export async function writeAuditLog(db, actor, action, targetId, summary) {
     .run();
 }
 
-export async function createFood(db, data, actor) {
+export async function findSimilarFoodsInDb(db, name, { excludeId = null, maxResults = 5 } = {}) {
+  const clean = String(name || '').trim();
+  if (clean.length < 2) {
+    return { exactMatch: null, similarItems: [] };
+  }
+  const { results } = await db
+    .prepare('SELECT id, name, slug, category, is_active FROM foods ORDER BY id ASC')
+    .all();
+
+  return findSimilarDishes(clean, results, { excludeId, maxResults });
+}
+
+export async function createFood(db, data, actor, { forceCreate = false } = {}) {
   const existing = await db
     .prepare('SELECT id, name, category, is_active FROM foods WHERE name_normalized = ?')
     .bind(data.name_normalized)
@@ -279,6 +292,34 @@ export async function createFood(db, data, actor) {
     throw new HttpError(
       409,
       `Món "${existing.name}" đã tồn tại trong danh mục ${existing.category} (ID #${existing.id}, ${stateLabel}).`,
+      { code: 'EXACT_DUPLICATE', existing },
+    );
+  }
+
+  const similarity = await findSimilarFoodsInDb(db, data.name, { maxResults: 5 });
+  if (similarity.exactMatch) {
+    const ex = similarity.exactMatch;
+    const stateLabel = ex.is_active ? 'đang hiển thị' : 'đang bị ẩn';
+    throw new HttpError(
+      409,
+      `Món "${ex.name}" đã tồn tại trong danh mục ${ex.category} (ID #${ex.id}, ${stateLabel}).`,
+      { code: 'EXACT_DUPLICATE', existing: ex },
+    );
+  }
+
+  if (similarity.similarItems.length > 0 && !forceCreate) {
+    const namesPreview = similarity.similarItems
+      .slice(0, 3)
+      .map((item) => `"${item.name}"`)
+      .join(', ');
+    throw new HttpError(
+      409,
+      `Phát hiện ${similarity.similarItems.length} món tương tự đã tồn tại (${namesPreview}). Vui lòng xác nhận nếu bạn vẫn muốn thêm món này.`,
+      {
+        code: 'SIMILAR_FOODS_FOUND',
+        requiresConfirmation: true,
+        similarItems: similarity.similarItems,
+      },
     );
   }
 
@@ -306,7 +347,10 @@ export async function createFood(db, data, actor) {
     .run();
 
   const newId = Number(insertResult.meta?.last_row_id);
-  await writeAuditLog(db, actor, 'CREATE_FOOD', newId, `Thêm món "${data.name}" (${data.category})`);
+  const noteSuffix = forceCreate && similarity.similarItems.length > 0
+    ? ' (đã xác nhận thêm dù có món tương tự)'
+    : '';
+  await writeAuditLog(db, actor, 'CREATE_FOOD', newId, `Thêm món "${data.name}" (${data.category})${noteSuffix}`);
   return getFoodById(db, newId);
 }
 

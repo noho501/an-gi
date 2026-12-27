@@ -79,6 +79,12 @@ export const adminApi = {
   createFood(payload) {
     return requestJson('/api/admin/foods', { method: 'POST', body: payload });
   },
+  checkSimilar(name, excludeId = null) {
+    return requestJson('/api/admin/foods/check-similar', {
+      method: 'POST',
+      body: { name, ...(excludeId ? { excludeId } : {}) },
+    });
+  },
   updateFood(id, payload) {
     return requestJson(`/api/admin/foods/${id}`, { method: 'PUT', body: payload });
   },
@@ -101,6 +107,21 @@ export const adminApi = {
   getImages(q = '') {
     const suffix = q ? `?q=${encodeURIComponent(q)}` : '';
     return requestJson(`/api/admin/images${suffix}`);
+  },
+  uploadImage({ dataUrl, slug = '' }) {
+    return requestJson('/api/admin/upload', {
+      method: 'POST',
+      body: { dataUrl, slug },
+    });
+  },
+  getAiStyles() {
+    return requestJson('/api/admin/ai-styles');
+  },
+  generateAiImage(payload) {
+    return requestJson('/api/admin/generate-image', {
+      method: 'POST',
+      body: payload,
+    });
   },
   purgeCache() {
     return requestJson('/api/admin/cache/purge', { method: 'POST' });

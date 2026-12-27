@@ -1,3 +1,4 @@
+import { AI_STYLE_PRESETS, generateDishImage } from './aiImage.js';
 import {
   authenticateAdmin,
   buildClearSessionCookieHeader,
@@ -18,6 +19,7 @@ import {
 import {
   createFood,
   deleteFood,
+  findSimilarFoodsInDb,
   getFoodById,
   getHealthReport,
   getPublicFoods,
@@ -29,6 +31,12 @@ import {
   updateFood,
   writeAuditLog,
 } from './foodsRepo.js';
+import {
+  cleanupUnusedR2FoodImage,
+  handleAdminUploadImage,
+  handleMediaRequest,
+  listR2FoodImages,
+} from './media.js';
 import { validateFoodInput } from './validators.js';
 
 const MAX_JSON_BODY_BYTES = 64 * 1024;
@@ -290,14 +298,17 @@ async function handleAdminChangePassword(request, env, sessionUser) {
 }
 
 async function handleAdminImages(request, env, url) {
-  let indexData = { total: 0, images: [] };
+  let rawImages = [];
 
-  if (env.ASSETS) {
+  if (env.MEDIA_BUCKET) {
+    rawImages = await listR2FoodImages(env);
+  } else if (env.ASSETS) {
     try {
       const assetReq = new Request(`${url.origin}/admin/assets-index.json`, { method: 'GET' });
       const assetRes = await env.ASSETS.fetch(assetReq);
       if (assetRes.ok) {
-        indexData = await assetRes.json();
+        const indexData = await assetRes.json();
+        rawImages = indexData.images || [];
       }
     } catch {
       // keep empty fallback
@@ -307,7 +318,7 @@ async function handleAdminImages(request, env, url) {
   const usedMap = await getUsedImagesMap(env.DB);
   const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
 
-  let images = (indexData.images || []).map((img) => ({
+  let images = rawImages.map((img) => ({
     ...img,
     usedBy: usedMap.get(img.path) || [],
   }));
@@ -323,6 +334,7 @@ async function handleAdminImages(request, env, url) {
   return jsonResponse(
     {
       total: images.length,
+      storage: env.MEDIA_BUCKET ? 'r2' : 'assets',
       images,
     },
     200,
@@ -378,6 +390,14 @@ async function handleAdminApi(request, env, url) {
     return jsonResponse(data, 200, adminNoStoreHeaders());
   }
 
+  if (pathname === '/api/admin/foods/check-similar' && method === 'POST') {
+    const body = await readJsonBody(request);
+    const name = String(body.name || '').trim();
+    const excludeId = body.excludeId ? parseFoodId(body.excludeId) : null;
+    const result = await findSimilarFoodsInDb(env.DB, name, { excludeId, maxResults: 5 });
+    return jsonResponse(result, 200, adminNoStoreHeaders());
+  }
+
   if (pathname === '/api/admin/foods' && method === 'POST') {
     const body = await readJsonBody(request);
     const validated = validateFoodInput(body);
@@ -388,7 +408,9 @@ async function handleAdminApi(request, env, url) {
         adminNoStoreHeaders(),
       );
     }
-    const created = await createFood(env.DB, validated.data, sessionUser.username);
+    const created = await createFood(env.DB, validated.data, sessionUser.username, {
+      forceCreate: Boolean(body.forceCreate),
+    });
     await purgePublicFoodsCache(request.url, env);
     return jsonResponse({ item: created }, 201, adminNoStoreHeaders());
   }
@@ -427,22 +449,51 @@ async function handleAdminApi(request, env, url) {
           adminNoStoreHeaders(),
         );
       }
+      const before = await getFoodById(env.DB, id);
       const updated = await updateFood(env.DB, id, validated.data, sessionUser.username);
+      if (before?.image && before.image !== updated?.image) {
+        await cleanupUnusedR2FoodImage(env, env.DB, before.image, { excludeFoodId: id });
+      }
       await purgePublicFoodsCache(request.url, env);
       return jsonResponse({ item: updated }, 200, adminNoStoreHeaders());
     }
 
     if (method === 'DELETE') {
       const permanent = url.searchParams.get('permanent') === '1' || url.searchParams.get('permanent') === 'true';
+      const before = permanent ? await getFoodById(env.DB, id) : null;
       const result = await deleteFood(
         env.DB,
         id,
         { permanent, userRole: sessionUser.role },
         sessionUser.username,
       );
+      if (permanent && before?.image) {
+        await cleanupUnusedR2FoodImage(env, env.DB, before.image);
+      }
       await purgePublicFoodsCache(request.url, env);
       return jsonResponse(result, 200, adminNoStoreHeaders());
     }
+  }
+
+  if (pathname === '/api/admin/upload' && method === 'POST') {
+    const uploaded = await handleAdminUploadImage(request, env, sessionUser);
+    return jsonResponse(uploaded, 201, adminNoStoreHeaders());
+  }
+
+  if (pathname === '/api/admin/ai-styles' && method === 'GET') {
+    return jsonResponse(
+      {
+        styles: AI_STYLE_PRESETS.map(({ id, label, description }) => ({ id, label, description })),
+      },
+      200,
+      adminNoStoreHeaders(),
+    );
+  }
+
+  if (pathname === '/api/admin/generate-image' && method === 'POST') {
+    const body = await readJsonBody(request);
+    const result = await generateDishImage(env, body);
+    return jsonResponse(result, 200, adminNoStoreHeaders());
   }
 
   if (pathname === '/api/admin/health' && method === 'GET') {
@@ -522,6 +573,10 @@ export default {
 
       if (url.pathname.startsWith('/api/')) {
         return jsonResponse({ error: 'API endpoint không tồn tại.' }, 404);
+      }
+
+      if (url.pathname.startsWith('/media/')) {
+        return await handleMediaRequest(request, env, url);
       }
 
       if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {

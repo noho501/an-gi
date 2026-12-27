@@ -6,9 +6,9 @@
  * Xem hướng dẫn khi nào cần nâng từng version tại `.agent/versioning/version-bump-guide.md`.
  */
 (function initAnGiVersions(root) {
-  const APP_VERSION = '1.3.0';
-  const STATIC_CACHE_VERSION = 6;
-  const IMAGE_CACHE_VERSION = 2;
+  const APP_VERSION = '1.4.0';
+  const STATIC_CACHE_VERSION = 7;
+  const IMAGE_CACHE_VERSION = 3;
   const API_CACHE_VERSION = 1;
   const STORAGE_SCHEMA_VERSION = 2;
 

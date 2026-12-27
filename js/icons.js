@@ -1,4 +1,4 @@
-// Central Semantic Icon Registry for "Ăn Gì?" (67 Warm Kawaii SVG icons in assets/icons/)
+// Central Semantic Icon Registry for "Ăn Gì?" (67 Warm Kawaii SVG icons served from Cloudflare R2 at /media/icons/)
 
 export const ICON_META = {
   // 24 Chef-Cat Mood Icons
@@ -107,7 +107,7 @@ export function resolveIconKey(key, fallback = DEFAULT_ICON_KEY) {
 
 export function getIconUrl(key, fallback = DEFAULT_ICON_KEY) {
   const safeKey = resolveIconKey(key, fallback);
-  return `./assets/icons/${safeKey}.svg`;
+  return `/media/icons/${safeKey}.svg`;
 }
 
 export function renderIcon(key, { size = 22, className = '', label = '', decorative = true } = {}) {

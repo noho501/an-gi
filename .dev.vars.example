@@ -5,3 +5,12 @@ APP_ENV=local
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=
 SESSION_SECRET=
+
+# Optional: enables Gemini Free Vietnamese->English prompt translation for Admin AI Generate
+GEMINI_API_KEY=
+
+# Optional: REST fallback for Cloudflare Workers AI in local dev if `wrangler login` is not active
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+AI_IMAGE_MODEL=@cf/black-forest-labs/flux-1-schnell
+AI_IMAGE_STEPS=4

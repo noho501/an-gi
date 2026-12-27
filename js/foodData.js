@@ -23,7 +23,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-da-cua.webp"
+    "image": "/media/foods/banh-da-cua.webp"
   },
   {
     "id": 2,
@@ -40,7 +40,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tam-ca-ri.webp"
+    "image": "/media/foods/banh-tam-ca-ri.webp"
   },
   {
     "id": 3,
@@ -62,7 +62,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-bo-hue.webp"
+    "image": "/media/foods/bun-bo-hue.webp"
   },
   {
     "id": 4,
@@ -82,7 +82,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-bung.webp"
+    "image": "/media/foods/bun-bung.webp"
   },
   {
     "id": 5,
@@ -102,7 +102,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-ca.webp"
+    "image": "/media/foods/bun-ca.webp"
   },
   {
     "id": 6,
@@ -122,7 +122,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-cha.webp"
+    "image": "/media/foods/bun-cha.webp"
   },
   {
     "id": 7,
@@ -142,7 +142,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-mang-vit.webp"
+    "image": "/media/foods/bun-mang-vit.webp"
   },
   {
     "id": 8,
@@ -162,7 +162,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-cha-ca.webp"
+    "image": "/media/foods/bun-cha-ca.webp"
   },
   {
     "id": 9,
@@ -197,7 +197,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-dau-mam-tom.webp"
+    "image": "/media/foods/bun-dau-mam-tom.webp"
   },
   {
     "id": 11,
@@ -217,7 +217,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-mam.webp"
+    "image": "/media/foods/bun-mam.webp"
   },
   {
     "id": 12,
@@ -237,7 +237,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-moc.webp"
+    "image": "/media/foods/bun-moc.webp"
   },
   {
     "id": 13,
@@ -257,7 +257,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-oc.webp"
+    "image": "/media/foods/bun-oc.webp"
   },
   {
     "id": 14,
@@ -277,7 +277,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-rieu-cua.webp"
+    "image": "/media/foods/bun-rieu-cua.webp"
   },
   {
     "id": 15,
@@ -297,7 +297,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-thit-nuong.webp"
+    "image": "/media/foods/bun-thit-nuong.webp"
   },
   {
     "id": 16,
@@ -317,7 +317,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bun-thang.webp"
+    "image": "/media/foods/bun-thang.webp"
   },
   {
     "id": 17,
@@ -335,7 +335,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/cao-lau.webp"
+    "image": "/media/foods/cao-lau.webp"
   },
   {
     "id": 18,
@@ -355,7 +355,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/mi-quang.webp"
+    "image": "/media/foods/mi-quang.webp"
   },
   {
     "id": 19,
@@ -373,7 +373,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/mi-xao-gion.webp"
+    "image": "/media/foods/mi-xao-gion.webp"
   },
   {
     "id": 20,
@@ -393,7 +393,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/mien-luon.webp"
+    "image": "/media/foods/mien-luon.webp"
   },
   {
     "id": 21,
@@ -411,7 +411,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/mien-tron.webp"
+    "image": "/media/foods/mien-tron.webp"
   },
   {
     "id": 22,
@@ -446,7 +446,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-chay-ninh-binh.webp"
+    "image": "/media/foods/com-chay-ninh-binh.webp"
   },
   {
     "id": 24,
@@ -464,7 +464,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-hen.webp"
+    "image": "/media/foods/com-hen.webp"
   },
   {
     "id": 25,
@@ -482,7 +482,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-ga-quang-nam.webp"
+    "image": "/media/foods/com-ga-quang-nam.webp"
   },
   {
     "id": 26,
@@ -500,7 +500,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-lam.webp"
+    "image": "/media/foods/com-lam.webp"
   },
   {
     "id": 27,
@@ -518,7 +518,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-nam.webp"
+    "image": "/media/foods/com-nam.webp"
   },
   {
     "id": 28,
@@ -537,7 +537,7 @@ export const foods = [
       "rice",
       "vietnamese"
     ],
-    "image": "assets/foods/com-rang-dua-bo.webp"
+    "image": "/media/foods/com-rang-dua-bo.webp"
   },
   {
     "id": 29,
@@ -556,7 +556,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/com-ruou.webp"
+    "image": "/media/foods/com-ruou.webp"
   },
   {
     "id": 30,
@@ -573,7 +573,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/ca-kho-to.webp"
+    "image": "/media/foods/ca-kho-to.webp"
   },
   {
     "id": 31,
@@ -590,7 +590,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/kho-quet.webp"
+    "image": "/media/foods/kho-quet.webp"
   },
   {
     "id": 32,
@@ -607,7 +607,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/mam-chung.webp"
+    "image": "/media/foods/mam-chung.webp"
   },
   {
     "id": 33,
@@ -625,7 +625,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/long-non-luoc.webp"
+    "image": "/media/foods/long-non-luoc.webp"
   },
   {
     "id": 34,
@@ -642,7 +642,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/rau-muong-xao-toi.webp"
+    "image": "/media/foods/rau-muong-xao-toi.webp"
   },
   {
     "id": 35,
@@ -662,7 +662,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/canh-chua-ca.webp"
+    "image": "/media/foods/canh-chua-ca.webp"
   },
   {
     "id": 36,
@@ -679,7 +679,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/thit-kho-tau.webp"
+    "image": "/media/foods/thit-kho-tau.webp"
   },
   {
     "id": 37,
@@ -697,7 +697,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-chien.webp"
+    "image": "/media/foods/xoi-chien.webp"
   },
   {
     "id": 38,
@@ -715,7 +715,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-dau-xanh.webp"
+    "image": "/media/foods/xoi-dau-xanh.webp"
   },
   {
     "id": 39,
@@ -733,7 +733,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-ga.webp"
+    "image": "/media/foods/xoi-ga.webp"
   },
   {
     "id": 40,
@@ -751,7 +751,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-gac.webp"
+    "image": "/media/foods/xoi-gac.webp"
   },
   {
     "id": 41,
@@ -769,7 +769,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-la-cam.webp"
+    "image": "/media/foods/xoi-la-cam.webp"
   },
   {
     "id": 42,
@@ -787,7 +787,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-dau-phong.webp"
+    "image": "/media/foods/xoi-dau-phong.webp"
   },
   {
     "id": 43,
@@ -805,7 +805,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-ngu-sac.webp"
+    "image": "/media/foods/xoi-ngu-sac.webp"
   },
   {
     "id": 44,
@@ -823,7 +823,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-san.webp"
+    "image": "/media/foods/xoi-san.webp"
   },
   {
     "id": 45,
@@ -841,7 +841,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-trang-ruoc-lap-xuong.webp"
+    "image": "/media/foods/xoi-trang-ruoc-lap-xuong.webp"
   },
   {
     "id": 46,
@@ -859,7 +859,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-vo.webp"
+    "image": "/media/foods/xoi-vo.webp"
   },
   {
     "id": 47,
@@ -877,7 +877,7 @@ export const foods = [
       "sticky-rice",
       "vietnamese"
     ],
-    "image": "assets/foods/xoi-xeo.webp"
+    "image": "/media/foods/xoi-xeo.webp"
   },
   {
     "id": 48,
@@ -898,7 +898,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/chao-long.webp"
+    "image": "/media/foods/chao-long.webp"
   },
   {
     "id": 49,
@@ -919,7 +919,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/chao-trang-hot-vit-muoi.webp"
+    "image": "/media/foods/chao-trang-hot-vit-muoi.webp"
   },
   {
     "id": 50,
@@ -939,7 +939,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/canh-kho-qua-nhoi-thit.webp"
+    "image": "/media/foods/canh-kho-qua-nhoi-thit.webp"
   },
   {
     "id": 51,
@@ -956,7 +956,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/oc-nau-chuoi-dau.webp"
+    "image": "/media/foods/oc-nau-chuoi-dau.webp"
   },
   {
     "id": 52,
@@ -976,7 +976,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/sup-cua.webp"
+    "image": "/media/foods/sup-cua.webp"
   },
   {
     "id": 53,
@@ -996,7 +996,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/sup-yen.webp"
+    "image": "/media/foods/sup-yen.webp"
   },
   {
     "id": 54,
@@ -1016,7 +1016,7 @@ export const foods = [
       "soup",
       "vietnamese"
     ],
-    "image": "assets/foods/bo-kho.webp"
+    "image": "/media/foods/bo-kho.webp"
   },
   {
     "id": 55,
@@ -1035,7 +1035,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-cuon.webp"
+    "image": "/media/foods/banh-cuon.webp"
   },
   {
     "id": 56,
@@ -1054,7 +1054,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/bo-bia.webp"
+    "image": "/media/foods/bo-bia.webp"
   },
   {
     "id": 57,
@@ -1072,7 +1072,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/cha-gio.webp"
+    "image": "/media/foods/cha-gio.webp"
   },
   {
     "id": 58,
@@ -1089,7 +1089,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/goi-ca-mai.webp"
+    "image": "/media/foods/goi-ca-mai.webp"
   },
   {
     "id": 59,
@@ -1108,7 +1108,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/goi-cuon.webp"
+    "image": "/media/foods/goi-cuon.webp"
   },
   {
     "id": 60,
@@ -1125,7 +1125,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/nem-chua.webp"
+    "image": "/media/foods/nem-chua.webp"
   },
   {
     "id": 61,
@@ -1142,7 +1142,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-ba-trang.webp"
+    "image": "/media/foods/banh-ba-trang.webp"
   },
   {
     "id": 62,
@@ -1160,7 +1160,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tieu.webp"
+    "image": "/media/foods/banh-tieu.webp"
   },
   {
     "id": 63,
@@ -1177,7 +1177,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-beo.webp"
+    "image": "/media/foods/banh-beo.webp"
   },
   {
     "id": 64,
@@ -1194,7 +1194,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-can.webp"
+    "image": "/media/foods/banh-can.webp"
   },
   {
     "id": 65,
@@ -1211,7 +1211,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-chung.webp"
+    "image": "/media/foods/banh-chung.webp"
   },
   {
     "id": 66,
@@ -1228,7 +1228,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-cong.webp"
+    "image": "/media/foods/banh-cong.webp"
   },
   {
     "id": 67,
@@ -1245,7 +1245,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-duc-lac-cham-tuong.webp"
+    "image": "/media/foods/banh-duc-lac-cham-tuong.webp"
   },
   {
     "id": 68,
@@ -1263,7 +1263,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-goi.webp"
+    "image": "/media/foods/banh-goi.webp"
   },
   {
     "id": 69,
@@ -1280,7 +1280,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-hoi.webp"
+    "image": "/media/foods/banh-hoi.webp"
   },
   {
     "id": 70,
@@ -1297,7 +1297,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-it.webp"
+    "image": "/media/foods/banh-it.webp"
   },
   {
     "id": 71,
@@ -1314,7 +1314,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-it-tran.webp"
+    "image": "/media/foods/banh-it-tran.webp"
   },
   {
     "id": 72,
@@ -1331,7 +1331,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-khot.webp"
+    "image": "/media/foods/banh-khot.webp"
   },
   {
     "id": 73,
@@ -1348,7 +1348,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-nam.webp"
+    "image": "/media/foods/banh-nam.webp"
   },
   {
     "id": 74,
@@ -1365,7 +1365,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-quai-vac.webp"
+    "image": "/media/foods/banh-quai-vac.webp"
   },
   {
     "id": 75,
@@ -1382,7 +1382,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-hon-tai.webp"
+    "image": "/media/foods/banh-hon-tai.webp"
   },
   {
     "id": 76,
@@ -1399,7 +1399,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-te.webp"
+    "image": "/media/foods/banh-te.webp"
   },
   {
     "id": 77,
@@ -1416,7 +1416,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tet.webp"
+    "image": "/media/foods/banh-tet.webp"
   },
   {
     "id": 78,
@@ -1434,7 +1434,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tom-ho-tay.webp"
+    "image": "/media/foods/banh-tom-ho-tay.webp"
   },
   {
     "id": 79,
@@ -1451,7 +1451,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-xeo.webp"
+    "image": "/media/foods/banh-xeo.webp"
   },
   {
     "id": 80,
@@ -1469,7 +1469,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/bot-chien.webp"
+    "image": "/media/foods/bot-chien.webp"
   },
   {
     "id": 81,
@@ -1487,7 +1487,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-phong-tom.webp"
+    "image": "/media/foods/banh-phong-tom.webp"
   },
   {
     "id": 82,
@@ -1506,7 +1506,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-bo.webp"
+    "image": "/media/foods/banh-bo.webp"
   },
   {
     "id": 83,
@@ -1525,7 +1525,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-cay.webp"
+    "image": "/media/foods/banh-cay.webp"
   },
   {
     "id": 84,
@@ -1562,7 +1562,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-com.webp"
+    "image": "/media/foods/banh-com.webp"
   },
   {
     "id": 86,
@@ -1581,7 +1581,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-giay-dau.webp"
+    "image": "/media/foods/banh-giay-dau.webp"
   },
   {
     "id": 87,
@@ -1600,7 +1600,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-da-lon.webp"
+    "image": "/media/foods/banh-da-lon.webp"
   },
   {
     "id": 88,
@@ -1637,7 +1637,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-flan.webp"
+    "image": "/media/foods/banh-flan.webp"
   },
   {
     "id": 90,
@@ -1656,7 +1656,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-gai.webp"
+    "image": "/media/foods/banh-gai.webp"
   },
   {
     "id": 91,
@@ -1675,7 +1675,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tro.webp"
+    "image": "/media/foods/banh-tro.webp"
   },
   {
     "id": 92,
@@ -1712,7 +1712,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-kep-la-dua.webp"
+    "image": "/media/foods/banh-kep-la-dua.webp"
   },
   {
     "id": 94,
@@ -1731,7 +1731,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-khoai-mi.webp"
+    "image": "/media/foods/banh-khoai-mi.webp"
   },
   {
     "id": 95,
@@ -1750,7 +1750,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-khao.webp"
+    "image": "/media/foods/banh-khao.webp"
   },
   {
     "id": 96,
@@ -1787,7 +1787,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-nhan.webp"
+    "image": "/media/foods/banh-nhan.webp"
   },
   {
     "id": 98,
@@ -1806,7 +1806,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-pia.webp"
+    "image": "/media/foods/banh-pia.webp"
   },
   {
     "id": 99,
@@ -1825,7 +1825,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-phu-the.webp"
+    "image": "/media/foods/banh-phu-the.webp"
   },
   {
     "id": 100,
@@ -1844,7 +1844,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-re.webp"
+    "image": "/media/foods/banh-re.webp"
   },
   {
     "id": 101,
@@ -1862,7 +1862,7 @@ export const foods = [
       "snack",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-ran.webp"
+    "image": "/media/foods/banh-ran.webp"
   },
   {
     "id": 102,
@@ -1881,7 +1881,7 @@ export const foods = [
       "sweet",
       "vietnamese"
     ],
-    "image": "assets/foods/banh-tai-heo.webp"
+    "image": "/media/foods/banh-tai-heo.webp"
   },
   {
     "id": 103,
@@ -6998,7 +6998,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/com-suon-trung-op-la.webp"
+    "image": "/media/foods/com-suon-trung-op-la.webp"
   },
   {
     "id": 391,
@@ -7018,7 +7018,7 @@ export const foods = [
       "real-dish",
       "vietnamese"
     ],
-    "image": "assets/foods/com-chien-trung-toi.webp"
+    "image": "/media/foods/com-chien-trung-toi.webp"
   }
 ];
 

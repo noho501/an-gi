@@ -27,7 +27,8 @@ const VALID_CATEGORIES = new Set(Object.keys(QUESTION_FLOW));
 const VALID_STYLES = new Set(['Món nước', 'Món khô']);
 const VALID_MEALS = new Set(MEAL_PERIODS.map((period) => period.id));
 const MIN_ITEMS_PER_SUBCATEGORY = 5;
-const IMAGE_PATH_PATTERN = /^assets\/foods\/[a-z0-9-]+\.webp$/;
+const LOCAL_IMAGE_PATH_PATTERN = /^assets\/foods\/[a-z0-9-]+\.webp$/;
+const R2_IMAGE_PATH_PATTERN = /^\/media\/foods\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/i;
 const IMAGE_WARN_BYTES = 60 * 1024;
 const IMAGE_MAX_BYTES = 120 * 1024;
 
@@ -84,20 +85,25 @@ for (let index = 0; index < foods.length; index += 1) {
 
   if (item.image !== undefined && item.image !== null && item.image !== '') {
     foodsWithImage += 1;
-    if (typeof item.image !== 'string' || !IMAGE_PATH_PATTERN.test(item.image)) {
-      errors.push(`Đường dẫn image không hợp lệ ở ID ${item.id}: "${item.image}" (yêu cầu assets/foods/<slug>.webp)`);
+    const isLocalPath = typeof item.image === 'string' && LOCAL_IMAGE_PATH_PATTERN.test(item.image);
+    const isR2Path = typeof item.image === 'string' && R2_IMAGE_PATH_PATTERN.test(item.image);
+
+    if (!isLocalPath && !isR2Path) {
+      errors.push(`Đường dẫn image không hợp lệ ở ID ${item.id}: "${item.image}" (yêu cầu /media/foods/<slug>.webp hoặc assets/foods/<slug>.webp)`);
     } else {
-      const absPath = path.join(REPO_ROOT, item.image);
-      if (!fs.existsSync(absPath)) {
-        errors.push(`File ảnh không tồn tại cho ID ${item.id} ("${item.name}"): ${item.image}`);
-      } else {
-        const size = fs.statSync(absPath).size;
-        if (size < 100) {
-          errors.push(`File ảnh quá nhỏ/hỏng (${size} B) ở ID ${item.id}: ${item.image}`);
-        } else if (size > IMAGE_MAX_BYTES) {
-          errors.push(`File ảnh vượt ngân sách ${Math.round(IMAGE_MAX_BYTES / 1024)} KB (${Math.round(size / 1024)} KB) ở ID ${item.id}: ${item.image}`);
-        } else if (size > IMAGE_WARN_BYTES) {
-          warnings.push(`File ảnh hơi lớn (${Math.round(size / 1024)} KB > ${Math.round(IMAGE_WARN_BYTES / 1024)} KB) ở ID ${item.id}: ${item.image}`);
+      if (isLocalPath && fs.existsSync(FOOD_IMAGES_DIR)) {
+        const absPath = path.join(REPO_ROOT, item.image);
+        if (!fs.existsSync(absPath)) {
+          errors.push(`File ảnh không tồn tại cho ID ${item.id} ("${item.name}"): ${item.image}`);
+        } else {
+          const size = fs.statSync(absPath).size;
+          if (size < 100) {
+            errors.push(`File ảnh quá nhỏ/hỏng (${size} B) ở ID ${item.id}: ${item.image}`);
+          } else if (size > IMAGE_MAX_BYTES) {
+            errors.push(`File ảnh vượt ngân sách ${Math.round(IMAGE_MAX_BYTES / 1024)} KB (${Math.round(size / 1024)} KB) ở ID ${item.id}: ${item.image}`);
+          } else if (size > IMAGE_WARN_BYTES) {
+            warnings.push(`File ảnh hơi lớn (${Math.round(size / 1024)} KB > ${Math.round(IMAGE_WARN_BYTES / 1024)} KB) ở ID ${item.id}: ${item.image}`);
+          }
         }
       }
 
@@ -110,13 +116,14 @@ for (let index = 0; index < foods.length; index += 1) {
   }
 }
 
-// 1b. Check orphan files inside assets/foods/
+// 1b. Check orphan files inside assets/foods/ (only if local assets/foods/ still exists)
 if (fs.existsSync(FOOD_IMAGES_DIR)) {
   const entries = fs.readdirSync(FOOD_IMAGES_DIR, { withFileTypes: true });
   for (const entry of entries) {
     if (!entry.isFile() || entry.name === '.gitkeep') continue;
     const relPath = `assets/foods/${entry.name}`;
-    if (!seenImages.has(relPath)) {
+    const r2Path = `/media/foods/${entry.name}`;
+    if (!seenImages.has(relPath) && !seenImages.has(r2Path)) {
       warnings.push(`Ảnh mồ côi chưa được món nào tham chiếu: ${relPath}`);
     }
   }

@@ -13,8 +13,10 @@ const APP_SHELL = [
   './index.html',
   './manifest.json',
   './css/style.css',
-  './assets/logo.svg',
+  '/media/logo.svg',
+  '/media/mascot-chef.svg',
   './js/version.js',
+  './js/icons.js',
   './js/app.js',
   './js/filter.js',
   './js/foodData.js',
@@ -70,7 +72,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.includes('/assets/foods/')) {
+  if (url.pathname.startsWith('/media/foods/') || url.pathname.includes('/assets/foods/')) {
     event.respondWith(handleFoodImageRequest(event.request));
     return;
   }

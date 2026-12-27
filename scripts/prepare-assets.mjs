@@ -15,7 +15,6 @@ const WHITELIST_FILES = [
 const WHITELIST_DIRS = [
   'css',
   'js',
-  'assets',
   'admin',
 ];
 
@@ -150,11 +149,10 @@ function main() {
     );
   }
 
-  const imageCount = buildFoodAssetsIndex(expectedRelPaths);
   const removed = pruneStaleFiles(OUTPUT_DIR, expectedRelPaths);
 
   console.log(
-    `[prepare-assets] Synced ${expectedRelPaths.size} public asset(s) to .wrangler-assets/ (updated=${copied}, removed=${removed}, foodWebp=${imageCount}).`,
+    `[prepare-assets] Synced ${expectedRelPaths.size} public asset(s) to .wrangler-assets/ (updated=${copied}, removed=${removed}, media=R2).`,
   );
 }
 

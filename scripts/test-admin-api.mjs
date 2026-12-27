@@ -54,6 +54,21 @@ async function run() {
   assert.ok(initialCount >= 391, `Expected >= 391 foods, got ${initialCount}`);
   console.log(`  [PASS] GET /api/foods (${initialCount} active dishes)`);
 
+  // 1b. Cloudflare R2 media delivery (logo, mascot, icon, food photo)
+  for (const mediaPath of [
+    '/media/logo.svg',
+    '/media/mascot-chef.svg',
+    '/media/icons/mood-happy.svg',
+    '/media/foods/bun-bo-hue.webp',
+  ]) {
+    const mRes = await req(mediaPath);
+    assert.equal(mRes.status, 200, `R2 media ${mediaPath} should return 200 (got ${mRes.status})`);
+    assert.ok(mRes.headers.get('etag'), `R2 media ${mediaPath} should include ETag`);
+  }
+  const badMedia = await req('/media/foods/../../secret.txt');
+  assert.equal(badMedia.status, 404, 'Path traversal on /media/* must return 404');
+  console.log('  [PASS] Cloudflare R2 /media/* serves logo, mascot, icons, and food images safely');
+
   // 2. Unauthenticated admin guard
   const unauthMe = await req('/api/admin/me');
   assert.equal(unauthMe.status, 401, 'GET /api/admin/me without cookie should be 401');
@@ -164,7 +179,82 @@ async function run() {
   assert.ok(pubAfterCreate.json.some((item) => item.id === createdId));
   console.log(`  [PASS] Create food (#${createdId}), duplicate check (409), and instant /api/foods reflection`);
 
-  // 9. Update food
+  // 8b. Similar dish warning (409 requiresConfirmation) + forceCreate override + cleanup
+  const simCheck = await req('/api/admin/foods/check-similar', {
+    method: 'POST',
+    cookie,
+    body: { name: 'Bún bò' },
+  });
+  assert.equal(simCheck.status, 200);
+  assert.ok(
+    Array.isArray(simCheck.json.similarItems) && simCheck.json.similarItems.some((s) => s.slug === 'bun-bo-hue'),
+    'check-similar should detect Bún bò Huế for "Bún bò"',
+  );
+
+  const similarBlocked = await req('/api/admin/foods', {
+    method: 'POST',
+    cookie,
+    body: {
+      name: 'Bún bò',
+      category: 'Ăn no',
+      style: 'Món nước',
+      meal: ['breakfast', 'lunch'],
+      tags: ['broth', 'noodle'],
+    },
+  });
+  assert.equal(similarBlocked.status, 409, 'Similar dish without forceCreate must return 409');
+  assert.equal(similarBlocked.json?.details?.requiresConfirmation, true);
+
+  const similarForced = await req('/api/admin/foods', {
+    method: 'POST',
+    cookie,
+    body: {
+      name: 'Bún bò',
+      category: 'Ăn no',
+      style: 'Món nước',
+      meal: ['breakfast', 'lunch'],
+      tags: ['broth', 'noodle'],
+      forceCreate: true,
+    },
+  });
+  assert.equal(similarForced.status, 201, `forceCreate should succeed: ${similarForced.text}`);
+  const forcedId = similarForced.json.item.id;
+  await req(`/api/admin/foods/${forcedId}/status`, { method: 'PATCH', cookie, body: { is_active: false } });
+  await req(`/api/admin/foods/${forcedId}?permanent=1`, { method: 'DELETE', cookie });
+  console.log('  [PASS] Similar dish check, 409 confirmation gate, and forceCreate work cleanly');
+
+  // 8c. R2 Upload validation (reject fake SVG/HTML bytes, accept valid PNG bytes, verify served + cleaned up)
+  const fakeSvgUpload = await req('/api/admin/upload', {
+    method: 'POST',
+    cookie,
+    body: {
+      slug: 'fake-xss',
+      dataUrl: `data:image/png;base64,${Buffer.from('<svg onload=alert(1)></svg>').toString('base64')}`,
+    },
+  });
+  assert.equal(fakeSvgUpload.status, 400, 'Upload must reject fake PNG with SVG magic bytes');
+
+  // Valid 1x1 PNG binary
+  const validPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const uploadOk = await req('/api/admin/upload', {
+    method: 'POST',
+    cookie,
+    body: {
+      slug: 'test-upload-r2',
+      dataUrl: `data:image/png;base64,${validPngBase64}`,
+    },
+  });
+  assert.equal(uploadOk.status, 201, `R2 upload failed: ${uploadOk.text}`);
+  assert.ok(uploadOk.json.path.startsWith('/media/foods/test-upload-r2-'));
+  const uploadedMediaRes = await req(uploadOk.json.path);
+  assert.equal(uploadedMediaRes.status, 200, 'Uploaded R2 image must be immediately retrievable via /media/foods/*');
+
+  const aiStylesRes = await req('/api/admin/ai-styles', { cookie });
+  assert.equal(aiStylesRes.status, 200);
+  assert.equal(aiStylesRes.json.styles.length, 4, 'Should expose 4 AI style presets');
+  console.log('  [PASS] R2 upload (magic-bytes guard + live serve) and AI style presets verified');
+
+  // 9. Update food (attaches uploaded R2 image, then permanent delete cleans it up!)
   const updatedName = `${testName} (Sửa)`;
   const updateRes = await req(`/api/admin/foods/${createdId}`, {
     method: 'PUT',
@@ -175,7 +265,7 @@ async function run() {
       style: 'Món nước',
       meal: ['breakfast', 'lunch'],
       tags: ['milk-tea', 'drink', 'beverage', 'sweet'],
-      image: 'assets/foods/bun-bo-hue.webp',
+      image: uploadOk.json.path,
       is_active: true,
     },
   });
@@ -224,7 +314,10 @@ async function run() {
 
   const pubFinal = await req('/api/foods');
   assert.equal(pubFinal.json.length, initialCount);
-  console.log('  [PASS] Soft delete, restore, 2-step permanent delete guard & cleanup');
+
+  const cleanedR2Res = await req(uploadOk.json.path);
+  assert.equal(cleanedR2Res.status, 404, 'Unused R2 image should be auto-deleted after permanent food delete');
+  console.log('  [PASS] Soft delete, restore, 2-step permanent delete guard & R2 orphan cleanup');
 
   // 12. Health, images, and audit logs
   const health = await req('/api/admin/health', { cookie });

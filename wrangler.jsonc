@@ -11,7 +11,6 @@
 			"sw.js",
 			"css",
 			"js",
-			"assets",
 			"admin"
 		]
 	},
@@ -21,7 +20,8 @@
 		"run_worker_first": [
 			"/api/*",
 			"/admin",
-			"/admin/*"
+			"/admin/*",
+			"/media/*"
 		]
 	},
 	"d1_databases": [
@@ -31,5 +31,15 @@
 			"database_id": "95e8aaca-e1cf-414b-8a73-4e48128456df",
 			"migrations_dir": "migrations"
 		}
-	]
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA_BUCKET",
+			"bucket_name": "an-gi-media"
+		}
+	],
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	}
 }

@@ -103,19 +103,23 @@ function buildSyncSql() {
   for (const food of foods) {
     const name = String(food.name || '').trim().replace(/\s+/g, ' ');
     const nameNormalized = normalizeName(name);
-    const hasLiveImage = Boolean(
-      typeof food.image === 'string'
-      && /^assets\/foods\/[a-z0-9-]+\.webp$/.test(food.image)
-      && fs.existsSync(path.join(REPO_ROOT, food.image)),
+    const rawImage = typeof food.image === 'string' ? food.image.trim() : '';
+    const r2Match = rawImage.match(/^\/media\/foods\/([a-z0-9-]+)\.(webp|jpg|jpeg|png)$/i);
+    const localMatch = rawImage.match(/^assets\/foods\/([a-z0-9-]+)\.webp$/);
+
+    const hasValidImage = Boolean(
+      r2Match || (localMatch && fs.existsSync(path.join(REPO_ROOT, rawImage))),
     );
 
-    const slug = hasLiveImage
-      ? food.image.match(/^assets\/foods\/([a-z0-9-]+)\.webp$/)[1]
-      : (slugifyVietnamese(name) || `dish-${food.id}`);
+    const slug = r2Match
+      ? r2Match[1]
+      : (localMatch ? localMatch[1] : (slugifyVietnamese(name) || `dish-${food.id}`));
 
     const mealJson = JSON.stringify(Array.isArray(food.meal) ? food.meal : []);
     const tagsJson = JSON.stringify(Array.isArray(food.tags) ? food.tags : []);
-    const imageVal = hasLiveImage ? food.image : null;
+    const imageVal = hasValidImage
+      ? (r2Match ? rawImage : `/media/foods/${localMatch[1]}.webp`)
+      : null;
 
     // 1. Insert new dish ONLY if neither name_normalized nor slug already exists in D1
     lines.push(
@@ -123,8 +127,8 @@ function buildSyncSql() {
     );
     insertStatements += 1;
 
-    // 2. For existing dishes in D1, update ONLY the image field when a live WebP file exists
-    if (hasLiveImage) {
+    // 2. For existing dishes in D1, update ONLY the image field when a live WebP/R2 image exists
+    if (hasValidImage) {
       lines.push(
         `UPDATE foods SET image = ${sqlQuote(imageVal)}, updated_at = ${sqlQuote(now)} WHERE (slug = ${sqlQuote(slug)} OR name_normalized = ${sqlQuote(nameNormalized)}) AND (image IS NULL OR image != ${sqlQuote(imageVal)});`,
       );
@@ -138,9 +142,10 @@ function buildSyncSql() {
       const selections = JSON.parse(fs.readFileSync(SELECTIONS_PATH, 'utf8'));
       for (const [slug, entry] of Object.entries(selections || {})) {
         if (entry?.status === 'skipped' && /^[a-z0-9-]+$/.test(slug)) {
-          const expectedPath = `assets/foods/${slug}.webp`;
+          const legacyPath = `assets/foods/${slug}.webp`;
+          const r2Path = `/media/foods/${slug}.webp`;
           lines.push(
-            `UPDATE foods SET image = NULL, updated_at = ${sqlQuote(now)} WHERE slug = ${sqlQuote(slug)} AND image = ${sqlQuote(expectedPath)};`,
+            `UPDATE foods SET image = NULL, updated_at = ${sqlQuote(now)} WHERE slug = ${sqlQuote(slug)} AND image IN (${sqlQuote(legacyPath)}, ${sqlQuote(r2Path)});`,
           );
           skippedImageClears += 1;
         }

@@ -397,7 +397,7 @@ function bindEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    for (const id of ['confirm-modal', 'password-modal', 'food-modal', 'health-modal', 'audit-modal']) {
+    for (const id of ['similar-confirm-modal', 'confirm-modal', 'password-modal', 'food-modal', 'health-modal', 'audit-modal']) {
       const modal = document.getElementById(id);
       if (modal?.classList.contains('open')) {
         closeModal(id);

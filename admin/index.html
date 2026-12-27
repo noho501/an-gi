@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#ff7055" />
   <title>Ăn Gì? Admin — Quản Lý Món Ăn</title>
-  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="/media/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/admin/css/admin.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
     <!-- Loading splash -->
     <div id="view-loading" class="center-screen">
       <div class="loading-card">
-        <img src="/assets/logo.svg" alt="Ăn Gì logo" width="48" height="48" />
+        <img src="/media/logo.svg" alt="Ăn Gì logo" width="48" height="48" />
         <p>Đang kiểm tra phiên đăng nhập…</p>
       </div>
     </div>
@@ -23,7 +23,7 @@
     <main id="view-login" class="center-screen" hidden>
       <section class="login-card" aria-labelledby="login-title">
         <div class="login-brand">
-          <img src="/assets/logo.svg" alt="Ăn Gì logo" width="44" height="44" />
+          <img src="/media/logo.svg" alt="Ăn Gì logo" width="44" height="44" />
           <div>
             <h1 id="login-title">Ăn Gì? Admin</h1>
             <p>Quản lý thực đơn &amp; dữ liệu D1 SQLite</p>
@@ -94,7 +94,7 @@
       <header class="admin-header">
         <div class="admin-header__inner">
           <div class="admin-brand">
-            <img src="/assets/logo.svg" alt="Ăn Gì logo" width="34" height="34" />
+            <img src="/media/logo.svg" alt="Ăn Gì logo" width="34" height="34" />
             <div>
               <strong>Ăn Gì? Admin</strong>
               <span class="admin-brand__sub">D1 SQLite · Quản lý món ăn</span>
@@ -289,6 +289,7 @@
               placeholder="VD: Bún đậu mắm tôm, Trà sữa ô long nướng…"
               required
             />
+            <div id="food-similar-warning" class="similar-inline-box" role="status" hidden></div>
           </div>
 
           <div class="form-grid-2">
@@ -338,16 +339,55 @@
           </div>
 
           <div class="field">
-            <label>Hình ảnh món ăn (tùy chọn)</label>
+            <label>Hình ảnh món ăn (tùy chọn — lưu trên Cloudflare R2)</label>
             <div class="image-mode-tabs" role="tablist">
-              <button type="button" class="tab-btn active" data-image-mode="asset" role="tab">Kho ảnh có sẵn</button>
-              <button type="button" class="tab-btn" data-image-mode="url" role="tab">Dán URL https://</button>
-              <button type="button" class="tab-btn" data-image-mode="none" role="tab">Không dùng ảnh (SVG)</button>
+              <button type="button" class="tab-btn active" data-image-mode="ai" role="tab">✨ Tạo bằng AI</button>
+              <button type="button" class="tab-btn" data-image-mode="upload" role="tab">☁️ Tải ảnh lên R2</button>
+              <button type="button" class="tab-btn" data-image-mode="asset" role="tab">Kho ảnh R2</button>
+              <button type="button" class="tab-btn" data-image-mode="url" role="tab">Dán URL</button>
+              <button type="button" class="tab-btn" data-image-mode="none" role="tab">Không dùng ảnh</button>
             </div>
 
             <div class="image-editor-layout">
               <div class="image-editor-controls">
-                <div id="image-panel-asset" class="image-panel">
+                <div id="image-panel-ai" class="image-panel">
+                  <div class="ai-controls-stack">
+                    <div class="ai-control-row">
+                      <label for="ai-style-select" class="ai-sublabel">Phong cách ảnh AI</label>
+                      <select id="ai-style-select" aria-label="Chọn phong cách ảnh AI">
+                        <option value="clean-menu">Menu tối giản (Sạch sẽ · dĩa trắng)</option>
+                        <option value="warm-promo">Quảng cáo ấm áp (Bắt mắt · cận cảnh)</option>
+                        <option value="authentic-table">Bàn ăn tự nhiên (Gần gũi · quán Việt)</option>
+                        <option value="top-down">Góc chụp từ trên (Flat-lay · rõ topping)</option>
+                      </select>
+                    </div>
+                    <div class="ai-control-row">
+                      <label for="ai-extra-hint" class="ai-sublabel">Gợi ý thêm (tùy chọn)</label>
+                      <input
+                        id="ai-extra-hint"
+                        type="text"
+                        maxlength="180"
+                        placeholder="VD: đựng trong tô sứ trắng, có hành lá và lát ớt đỏ…"
+                      />
+                    </div>
+                    <div class="ai-action-row">
+                      <button type="button" id="btn-ai-generate" class="btn btn-primary btn-sm">✨ Tạo ảnh AI</button>
+                      <span id="ai-gen-status" class="field__hint">Dùng Workers AI Free (có thể tạo lại nhiều lần trước khi lưu).</span>
+                    </div>
+                    <div id="ai-history-strip" class="ai-history-strip" hidden></div>
+                  </div>
+                </div>
+
+                <div id="image-panel-upload" class="image-panel" hidden>
+                  <input
+                    id="food-image-file"
+                    type="file"
+                    accept="image/webp,image/png,image/jpeg"
+                  />
+                  <p id="food-upload-status" class="field__hint">Chọn ảnh WebP / PNG / JPEG từ máy — trình duyệt sẽ tự nén về chuẩn WebP 640×480 và tải lên R2 khi bấm Lưu.</p>
+                </div>
+
+                <div id="image-panel-asset" class="image-panel" hidden>
                   <div class="search-wrap">
                     <span class="search-icon" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -359,8 +399,8 @@
                       id="asset-search-input"
                       class="search-input"
                       type="search"
-                      placeholder="Tìm ảnh trong assets/foods/ (vd: bun-bo, com-tam…)"
-                      aria-label="Tìm ảnh trong kho"
+                      placeholder="Tìm ảnh trong kho R2 (vd: bun-bo, com-tam…)"
+                      aria-label="Tìm ảnh trong kho R2"
                     />
                   </div>
                   <div id="asset-picker-list" class="asset-picker-list"></div>
@@ -370,9 +410,9 @@
                   <input
                     id="food-image-url"
                     type="url"
-                    placeholder="https://example.com/mon-an.webp"
+                    placeholder="/media/foods/bun-bo-hue.webp hoặc https://..."
                   />
-                  <p class="field__hint">Chỉ chấp nhận đường dẫn <code>assets/foods/*.webp</code>, <code>/media/foods/*</code> hoặc URL <code>https://</code>.</p>
+                  <p class="field__hint">Chỉ chấp nhận đường dẫn <code>/media/foods/*</code> hoặc URL <code>https://</code> an toàn.</p>
                 </div>
 
                 <div id="image-panel-none" class="image-panel" hidden>
@@ -399,6 +439,26 @@
         <footer class="modal__footer">
           <button type="button" class="btn btn-secondary" data-close-modal="food-modal">Hủy</button>
           <button type="submit" form="food-form" id="btn-save-food" class="btn btn-primary">Lưu món ăn</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Similar Dish Warning Confirmation -->
+    <div id="similar-confirm-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="similar-confirm-title">
+      <div class="modal__backdrop" data-close-modal="similar-confirm-modal"></div>
+      <div class="modal__sheet modal__sheet--sm" role="document">
+        <header class="modal__header">
+          <h2 id="similar-confirm-title">⚠️ Cảnh báo món ăn tương tự</h2>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="similar-confirm-modal" aria-label="Đóng">✕</button>
+        </header>
+        <div class="modal__body">
+          <p id="similar-confirm-intro" style="margin-top:0;"></p>
+          <div id="similar-confirm-list" class="similar-confirm-list"></div>
+          <p class="field__hint" style="margin-bottom:0;">Bạn có chắc chắn muốn vẫn thêm món mới này vào danh sách không?</p>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="similar-confirm-modal">Quay lại kiểm tra</button>
+          <button type="button" id="btn-similar-force-add" class="btn btn-primary">Vẫn thêm món này</button>
         </footer>
       </div>
     </div>
